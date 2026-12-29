@@ -1,0 +1,163 @@
+// The Proposed Programs page. Neutral containers, like the Redesign Plan it hangs from; the
+// only color is the yes, maybe, or no badge. Every value is a token.
+
+@use '../../shared/reading-table' as *;
+
+:host {
+  display: block;
+}
+
+.pp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-700);
+}
+
+.pp__header,
+.pp__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  min-width: 0;
+}
+
+.pp__title,
+.pp__h2,
+.pp__h3,
+.pp__text,
+.pp__summary {
+  margin: 0;
+  color: var(--color-content-default);
+}
+
+.pp__h3 {
+  margin-top: var(--spacing-400);
+}
+
+.pp__text,
+.pp__summary {
+  max-width: 80ch;
+}
+
+.pp__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-200) var(--spacing-600);
+  margin: 0;
+
+  dt {
+    color: var(--color-content-default-secondary);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-content-default);
+  }
+}
+
+.pp__meta-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+  min-width: 0;
+}
+
+.pp__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-400) var(--spacing-500);
+  --stat-value-size: var(--typography-heading-lg-font-size);
+}
+
+.pp__sources {
+  padding-top: var(--spacing-400);
+  border-top: var(--border-width-default) solid var(--color-border-default-subtle);
+  color: var(--color-content-default-secondary);
+  // A source names a file and an address, each one long word that must break on a phone.
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-050);
+    margin: var(--spacing-100) 0 0;
+    padding-left: var(--spacing-400);
+  }
+}
+
+// ---- the tables ----
+
+@include reading-table;
+
+// Six columns, two of them prose, so the programs table needs more room than the others.
+.ptable__table--programs {
+  min-width: 68rem;
+}
+
+.ptable__table--pages th[scope='row'] {
+  min-width: 14rem;
+}
+
+// A category or group row: its name, then how many rows it holds.
+.pp-count {
+  margin-left: var(--spacing-200);
+  color: var(--color-content-default-secondary);
+  font-weight: var(--typography-font-weight-regular);
+}
+
+.pp-program {
+  min-width: 18rem;
+  max-width: 30rem;
+}
+
+// A note is prose under the program's name, not part of the name.
+.pp-note {
+  margin-top: var(--spacing-050);
+  font-weight: var(--typography-font-weight-regular);
+}
+
+.pp-program .ptable__sub {
+  font-weight: var(--typography-font-weight-regular);
+}
+
+.pp-sandbox {
+  min-width: 16rem;
+}
+
+.pp-state {
+  display: block;
+  color: var(--color-content-default-secondary);
+}
+
+.pp-pages,
+.pp-plain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-050);
+  margin: 0;
+  padding-left: var(--spacing-400);
+  color: var(--color-content-default);
+}
+
+.pp-plain {
+  gap: var(--spacing-100);
+  max-width: 80ch;
+}
+
+// ---- narrow screens ----
+
+@media (max-width: 64rem) {
+  .pp__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .pp__tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

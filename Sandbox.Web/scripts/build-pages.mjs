@@ -37,6 +37,7 @@ const routes = [
   'about',
   'data-model',
   'project-plan',
+  'proposed-programs',
   ...(await snapshot('monitoring-programs')).map((p) => `programs/${p.MonitoringProgramID}`),
   ...(await snapshot('categories')).map((c) => `category/${c.Folder}`),
 ];

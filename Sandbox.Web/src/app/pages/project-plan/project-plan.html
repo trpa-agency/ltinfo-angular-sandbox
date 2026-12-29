@@ -17,6 +17,10 @@
         <dd>{{ plan.workOrder }}, {{ plan.contract }}, signed {{ date(plan.signed, true) }}</dd>
       </div>
       <div class="plan__meta-pair">
+        <dt>Program list</dt>
+        <dd><a class="plan__list-link" routerLink="/proposed-programs">Proposed Programs</a> (the Draft Master List)</dd>
+      </div>
+      <div class="plan__meta-pair">
         <dt>Links</dt>
         <dd class="plan__links">
           @for (link of links; track link.href) {

@@ -180,8 +180,9 @@ test.describe('Redesign Plan page', () => {
     const meta = page.locator('.plan__meta');
     await expect(meta).toContainText('Nov. 16, 2026');
     await expect(meta).toContainText('ESA Work Order 004, 27C00005, signed Oct. 22, 2026');
-    await expect(meta.getByRole('link')).toHaveText(LINKS.map((link) => link.label));
-    await expect(meta.getByRole('link').last()).toHaveAttribute('href', 'https://monitoring-new.laketahoeinfo.org');
+    const links = meta.locator('.plan__links').getByRole('link');
+    await expect(links).toHaveText(LINKS.map((link) => link.label));
+    await expect(links.last()).toHaveAttribute('href', 'https://monitoring-new.laketahoeinfo.org');
     await expect(page.locator('.plan__summary')).toHaveText(PLAN.summary);
     const tiles = page.locator('.plan__tiles esa-stat');
     await expect(tiles).toHaveCount(3);
@@ -291,6 +292,12 @@ test.describe('Redesign Plan page', () => {
   test('uses no dashes or percent signs in its text', async ({ page }) => {
     const text = await page.locator('.plan').innerText();
     expect(text).not.toMatch(/[–—%]/);
+  });
+
+  test('links to the Proposed Programs page from its header', async ({ page }) => {
+    await page.locator('.plan__meta').getByRole('link', { name: 'Proposed Programs' }).click();
+    await expect(page).toHaveURL(/\/proposed-programs$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Proposed Programs' })).toBeVisible();
   });
 
   test('About Monitoring links to the page', async ({ page }) => {

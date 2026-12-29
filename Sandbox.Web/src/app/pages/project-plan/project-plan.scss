@@ -2,6 +2,8 @@
 // workstream's dot (the same data color as its timeline markers) and the status badges.
 // Every value is a token.
 
+@use '../../shared/reading-table' as *;
+
 :host {
   display: block;
 }
@@ -325,46 +327,8 @@
 
 // ---- reading tables: milestones, meetings, action items ----
 
-.ptable {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-card);
-  background: var(--color-background-default);
-
-  &:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring-color);
-    outline-offset: calc(-1 * var(--focus-ring-width));
-  }
-}
-
-.ptable__table {
-  width: 100%;
-  min-width: 52rem;
-  border-collapse: collapse;
-  color: var(--color-content-default);
-
-  th,
-  td {
-    padding: var(--spacing-200) var(--spacing-300);
-    text-align: left;
-    vertical-align: top;
-    border-bottom: var(--border-width-default) solid var(--color-border-default-subtle);
-  }
-
-  thead th {
-    background: var(--color-background-elevation-sunken);
-    white-space: nowrap;
-  }
-
-  tbody th {
-    font-weight: var(--typography-font-weight-semibold);
-  }
-
-  tbody:last-child tr:last-child > * {
-    border-bottom: 0;
-  }
-}
+// The table itself is shared with the Proposed Programs page (shared/_reading-table.scss).
+@include reading-table;
 
 // The milestones table has short rows and reads fine narrower than the other two.
 .ptable__table--milestones {
@@ -373,19 +337,6 @@
 
 .ptable__table--actions td:first-child {
   min-width: 22rem;
-}
-
-.ptable__group th {
-  background: var(--color-background-elevation-raised);
-}
-
-.ptable__nowrap {
-  white-space: nowrap;
-}
-
-.ptable__sub {
-  display: block;
-  color: var(--color-content-default-secondary);
 }
 
 // ---- data stewards ----

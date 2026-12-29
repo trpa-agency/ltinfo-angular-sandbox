@@ -66,6 +66,12 @@ export const routes: Routes = [
     data: { wide: true },
     loadComponent: () => import('./pages/project-plan/project-plan').then((m) => m.ProjectPlan),
   },
+  {
+    path: 'proposed-programs',
+    title: 'Proposed Programs | Monitoring Dashboard | LT Info sandbox',
+    data: { wide: true },
+    loadComponent: () => import('./pages/proposed-programs/proposed-programs').then((m) => m.ProposedPrograms),
+  },
   // Test pages for the two data panels, loaded only when visited.
   {
     path: 'dev/charts',
