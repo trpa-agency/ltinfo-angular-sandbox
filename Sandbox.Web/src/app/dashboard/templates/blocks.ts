@@ -74,6 +74,9 @@ export class Band {
     @if (data().measures.length > 0) {
       <div class="measures">
         @for (measure of data().measures; track $index) {
+          @if (measure.heading) {
+            <h4 class="measures__heading typography-label-md-strong">{{ measure.heading }}</h4>
+          }
           <app-chart-panel
             [class]="data().spans[$index]"
             [measure]="measure"

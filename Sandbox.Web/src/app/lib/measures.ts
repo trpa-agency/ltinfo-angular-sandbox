@@ -38,6 +38,12 @@ export type MeasureSpan = 'span-12' | 'span-8' | 'span-6' | 'span-4';
 export interface Measure {
   title: string;
   sub?: string;
+  /**
+   * A heading above this chart that starts a group of charts, for a page that reports more than
+   * one network: "State count stations", then "SMART cameras". The charts after it belong to it
+   * until the next heading.
+   */
+  heading?: string;
   /** Layer or table ID in the service. Omitted when csv is set. */
   layer?: number | string;
   /** The map service the layer is in; the LTInfo_Monitoring service when omitted. */
@@ -89,6 +95,15 @@ export interface Measure {
   pick?: string;
   pickLabel?: string;
   pickDefault?: string;
+  /**
+   * Ask the service for one pick value at a time, for a table too large to total across every
+   * pick value in one request (the SMART 15-minute counts hold 1.5 million rows: all cameras at
+   * once takes over a minute, one camera a few seconds). The choices, and the record length that
+   * decides which is shown first, are counted on `layer`: a smaller table with the same pick
+   * field and values, in the measure's service unless `service` names another. Without `layer`
+   * they are counted on the measure's own layer. Needs pick and stat.
+   */
+  pickQuery?: { layer?: number | string; service?: string; where?: string };
   type?: ChartType;
   orientation?: 'v' | 'h';
   sort?: 'asc' | 'desc';
@@ -263,10 +278,56 @@ export function shapeRows(m: Measure, rows: Attributes[]): Attributes[] {
   return out;
 }
 
-/** Rows for a measure from the map service, long and normalized. */
-export async function queryMeasure(m: Measure, opts: ServiceOptions = {}): Promise<Attributes[]> {
+/** True when the measure's rows are asked for one pick value at a time (pickQuery). */
+export function picksOneAtATime(m: Measure): boolean {
+  return !!(m.pickQuery && m.pick && m.stat && m.layer != null && !m.csv && !m.json);
+}
+
+/** One pick value of a pickQuery measure, with the rows it has on the layer the choices are counted on. */
+export interface PickCount {
+  value: string;
+  count: number;
+}
+
+/** The pick values of a pickQuery measure and how many rows each has, sorted by value. One small request. */
+export async function queryPickCounts(m: Measure, opts: ServiceOptions = {}): Promise<PickCount[]> {
+  const from = m.pickQuery ?? {};
+  const pick = m.pick ?? '';
+  const service = from.service ?? m.service;
+  const rows = await queryStatistics(
+    from.layer ?? m.layer ?? '',
+    // The measure's own filter applies only when the choices are counted on its own layer.
+    { where: from.where ?? (from.layer == null ? m.where : undefined), groupBy: [pick], statisticType: 'count', onField: pick, outName: 'n' },
+    service ? { ...opts, service } : opts,
+  );
+  return rows
+    .filter((r) => r[pick] != null && r[pick] !== '')
+    .map((r) => ({ value: String(r[pick]), count: toNumber(r['n']) ?? 0 }))
+    .sort((a, b) => a.value.localeCompare(b.value));
+}
+
+/** pickDefault when it is a choice, else the choice with the most rows, as defaultPick chooses. */
+export function defaultPickOf(m: Measure, counts: PickCount[]): string | undefined {
+  if (!counts.length) return undefined;
+  if (m.pickDefault && counts.some((c) => c.value === m.pickDefault)) return m.pickDefault;
+  return counts.reduce((best, c) => (c.count > best.count ? c : best), counts[0]).value;
+}
+
+/** The measure's filter narrowed to one pick value. */
+function pickedWhere(m: Measure, picked: string): string {
+  const clause = `${m.pick} = '${picked.replace(/'/g, "''")}'`;
+  const base = (m.where ?? '').trim();
+  return base ? `(${base}) AND (${clause})` : clause;
+}
+
+/**
+ * Rows for a measure from the map service, long and normalized. With `picked`, a statistics
+ * measure asks only for that pick value's rows (pickQuery).
+ */
+export async function queryMeasure(m: Measure, opts: ServiceOptions = {}, picked?: string): Promise<Attributes[]> {
   const groups = [m.x, m.seriesBy, m.pick].filter((f): f is string => !!f);
   const layer = m.layer ?? '';
+  const where = picked != null && m.pick ? pickedWhere(m, picked) : m.where;
   let rows: Attributes[];
   if (m.csv) {
     const response = await fetch(m.csv);
@@ -284,9 +345,9 @@ export async function queryMeasure(m: Measure, opts: ServiceOptions = {}): Promi
     rows = await queryStatistics(
       layer,
       ys
-        ? { where: m.where, groupBy: groups, statisticType: m.stat, onField: ys[0].field, outName: ys[0].field,
+        ? { where, groupBy: groups, statisticType: m.stat, onField: ys[0].field, outName: ys[0].field,
             more: ys.slice(1).map((y) => ({ onField: y.field, outName: y.field })) }
-        : { where: m.where, groupBy: groups, statisticType: m.stat, onField: m.y as string, outName: 'value' },
+        : { where, groupBy: groups, statisticType: m.stat, onField: m.y as string, outName: 'value' },
       opts,
     );
   } else if (m.unpivot) {
@@ -555,10 +616,15 @@ export async function querySitesPerYear(cfg: SitesPerYearConfig, opts: ServiceOp
 /** What ChartPanel passes as data-source when a panel's rows come from somewhere other than queryMeasure. */
 export type PanelSource = { kind: 'sites-per-year'; config: SitesPerYearConfig };
 
-/** The rows for a panel: its source when it has one, else the measure query. */
-export function queryPanelRows(measure: Measure, source: PanelSource | null, opts: ServiceOptions = {}): Promise<Attributes[]> {
+/** The rows for a panel: its source when it has one, else the measure query (for one pick value when `picked` is given). */
+export function queryPanelRows(
+  measure: Measure,
+  source: PanelSource | null,
+  opts: ServiceOptions = {},
+  picked?: string,
+): Promise<Attributes[]> {
   const service = source?.kind === 'sites-per-year' ? source.config.service : measure.service;
   const options = service ? { ...opts, service } : opts;
   if (source?.kind === 'sites-per-year') return querySitesPerYear(source.config, options);
-  return queryMeasure(measure, options);
+  return queryMeasure(measure, options, picked);
 }

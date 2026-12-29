@@ -45,6 +45,16 @@
   grid-column: span 12;
 }
 
+// A heading that starts a group of charts (Measure.heading): a full row above its first chart.
+.measures > .measures__heading {
+  margin: var(--spacing-300) 0 0;
+  color: var(--color-content-default-secondary);
+}
+
+.measures > .measures__heading:first-child {
+  margin-top: 0;
+}
+
 @media (min-width: 48rem) {
   .measures > .span-6 {
     grid-column: span 6;

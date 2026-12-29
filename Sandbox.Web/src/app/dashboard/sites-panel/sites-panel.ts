@@ -37,6 +37,7 @@ import {
   featureKey,
   fetchGeoJson,
   fetchGeoJsonFile,
+  fileSites,
   INACTIVE_COLOR,
   overlayQueryParams,
   overlaySpec,
@@ -48,6 +49,7 @@ import {
   siteStatus,
   sitesCsv,
   sitesLayerSpec,
+  sitesPanelMoreSources,
   sitesPanelSource,
   sitesPanelTitle,
   sitesPanelUnit,
@@ -157,6 +159,7 @@ export class SitesPanel {
     return (layer?.unitPlural || plural(2, this.unit())).toLowerCase();
   });
   protected readonly source = computed(() => sitesPanelSource(this.config()));
+  protected readonly moreSources = computed(() => sitesPanelMoreSources(this.config()));
   /** false only for an area layer with list: false; the map then fills the card. */
   protected readonly showList = computed(() => this.config().mapLayer?.list !== false);
   protected readonly pickLabel = computed(() => {
@@ -214,6 +217,25 @@ export class SitesPanel {
   protected readonly subject = signal<ProfileSubject | null>(null);
   /** The program's site profile settings, once known; null when it has none. */
   protected readonly profileConfig = signal<SiteProfileConfig | null>(null);
+  /** The moreSites entry the open profile's site came from; null for one of the program's own. */
+  private readonly subjectMore = signal<number | null>(null);
+  /**
+   * What the open profile reads. A site of a moreSites entry is read as if that entry were the
+   * page's sites layer, with the entry's own profile, so its record and photos come from its layer.
+   */
+  protected readonly subjectPanel = computed<SitesPanelConfig>(() => {
+    const cfg = this.config();
+    const index = this.subjectMore();
+    const more = index == null ? undefined : cfg.moreSites?.[index];
+    if (!more) return cfg;
+    const { group: _group, profile, ...sitesLayer } = more;
+    return { program: cfg.program, color: cfg.color, sitesLayer, siteProfile: profile ?? null };
+  });
+  protected readonly subjectProfile = computed<SiteProfileConfig | null>(() => {
+    const index = this.subjectMore();
+    const more = index == null ? undefined : this.config().moreSites?.[index];
+    return more ? (more.profile ?? null) : this.profileConfig();
+  });
   /** The map is narrower than DOCK_BELOW_PX. */
   private readonly narrow = signal(false);
   /** Where an open profile goes: the list column, or the dock under the map. */
@@ -295,7 +317,11 @@ export class SitesPanel {
   private subjectFor(key: string): ProfileSubject | null {
     const cfg = this.config();
     const site = this.sitesByKey.get(key);
-    if (site) return siteSubject(site, this.siteColors[siteStatus(site)] || INACTIVE_COLOR, this.unit());
+    if (site) {
+      // A site of a second set is called what its own layer calls it: a camera, not a station.
+      const unit = (site.source == null ? undefined : cfg.moreSites?.[site.source]?.unit) || this.unit();
+      return siteSubject(site, this.siteColors[siteStatus(site)] || INACTIVE_COLOR, unit);
+    }
     const feature = this.areasByKey.get(key);
     if (feature && cfg.mapLayer) return areaSubject(cfg.mapLayer, feature, key, cfg.color);
     return null;
@@ -316,6 +342,7 @@ export class SitesPanel {
         : this.mapColumn().nativeElement.querySelector<HTMLElement>('.leaflet-container');
     // From the list the map flies to the site; from the map it is already in view and marked.
     if (from === 'list') map?.focusFeature(key);
+    this.subjectMore.set(this.sitesByKey.get(key)?.source ?? null);
     this.subject.set(subject);
     this.placeCard();
     afterNextRender(
@@ -363,6 +390,7 @@ export class SitesPanel {
   private resetProfile(): void {
     if (this.viewReady) this.dock().nativeElement.append(this.card().nativeElement);
     this.subject.set(null);
+    this.subjectMore.set(null);
     this.opener = null;
   }
 
@@ -449,6 +477,23 @@ export class SitesPanel {
     return out;
   }
 
+  /**
+   * The second sets of sites (moreSites), each from its own layer. One that fails is logged and
+   * left off, as an overlay is: the program's own sites still show.
+   */
+  private async loadMoreSites(cfg: SitesPanelConfig, http: FetchLike): Promise<{ source: number; group: string; sites: Site[] }[]> {
+    const configs = cfg.moreSites ?? [];
+    const results = await Promise.allSettled(
+      configs.map((m) => fetchGeoJson(http, m.layer, sitesQueryParams(m), { service: m.service }).then((f) => collapseSites(f, m))),
+    );
+    const out: { source: number; group: string; sites: Site[] }[] = [];
+    results.forEach((result, source) => {
+      if (result.status === 'fulfilled') out.push({ source, group: configs[source].group, sites: result.value });
+      else if (!this.abort?.signal.aborted) console.warn(`Sites layer ${configs[source].layer} (${configs[source].group}) did not load: ${String(result.reason)}`);
+    });
+    return out;
+  }
+
   /** Shows the count of features so far once a layer needs a second request. */
   private onPage(isCurrent: () => boolean): (count: number) => void {
     let pages = 0;
@@ -465,13 +510,21 @@ export class SitesPanel {
     this.setState('loading');
     try {
       // The profile settings arrive with the sites, so the first click already has them.
-      const [features, overlays] = await Promise.all([
+      const [features, overlays, more] = await Promise.all([
         fetchGeoJson(http, layer.layer, sitesQueryParams(layer), { service: layer.service, onPage: this.onPage(current) }),
         this.loadOverlays(cfg, http),
+        this.loadMoreSites(cfg, http),
         this.profileReady,
       ]);
       if (!current()) return;
-      this.showSites(cfg, collapseSites(features, layer), overlays);
+      const sites = fileSites(collapseSites(features, layer), layer.group);
+      const taken = new Set(sites.map((s) => s.key));
+      for (const set of more) {
+        const filed = fileSites(set.sites, set.group, set.source, taken);
+        for (const site of filed) taken.add(site.key);
+        sites.push(...filed);
+      }
+      this.showSites(cfg, sites, overlays);
     } catch (error) {
       if (!current()) return;
       console.warn(`Sites layer ${layer.layer} did not load: ${String(error)}`);

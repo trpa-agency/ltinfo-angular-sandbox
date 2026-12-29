@@ -5,7 +5,7 @@
 import type { PageFilter } from '../lib/page-filters';
 import type { Measure, SitesPerYearConfig } from '../lib/measures';
 import type { SiteProfileConfig } from '../lib/site-profile';
-import type { MapLayerConfig, OverlayConfig, SitesLayerConfig } from '../lib/sites';
+import type { MapLayerConfig, MoreSitesConfig, OverlayConfig, SitesLayerConfig } from '../lib/sites';
 
 /** The three page layouts a program can use. */
 export type Template = 'map' | 'charts' | 'context';
@@ -28,6 +28,8 @@ export interface ProgramImage {
 export interface DashboardConfig {
   measures?: Measure[];
   sitesLayer?: SitesLayerConfig;
+  /** A second set of sites on the same map, each with its own group and profile; see lib/sites.ts. */
+  moreSites?: MoreSitesConfig[];
   sitesPerYear?: SitesPerYearConfig;
   mapLayer?: MapLayerConfig;
   overlays?: OverlayConfig[];

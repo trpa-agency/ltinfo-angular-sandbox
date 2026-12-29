@@ -14001,7 +14001,7 @@
  },
  {
   "MonitoringSiteID": 80826,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "Hwy 267 at Brockway Summit",
   "SiteKind": "site",
   "Latitude": 39.260702,
@@ -14009,7 +14009,7 @@
  },
  {
   "MonitoringSiteID": 80827,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "Hwy 28 at Hwy 267 Kings Beach",
   "SiteKind": "site",
   "Latitude": 39.237984,
@@ -14017,7 +14017,7 @@
  },
  {
   "MonitoringSiteID": 80828,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "Hwy 50 and Lake Pkwy",
   "SiteKind": "site",
   "Latitude": 38.963811,
@@ -14025,7 +14025,7 @@
  },
  {
   "MonitoringSiteID": 80829,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "Hwy 50 at Hwy 89",
   "SiteKind": "site",
   "Latitude": 38.913468,
@@ -14033,7 +14033,7 @@
  },
  {
   "MonitoringSiteID": 80830,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "Hwy 50 at Meyers (roundabout)",
   "SiteKind": "site",
   "Latitude": 38.850992,
@@ -14041,7 +14041,7 @@
  },
  {
   "MonitoringSiteID": 80831,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "Hwy 50 at Pioneer Trail (Meyers)",
   "SiteKind": "site",
   "Latitude": 38.859545,
@@ -14049,7 +14049,7 @@
  },
  {
   "MonitoringSiteID": 80832,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "Hwy 50 at Ski Run Blvd",
   "SiteKind": "site",
   "Latitude": 38.948562,
@@ -14057,7 +14057,7 @@
  },
  {
   "MonitoringSiteID": 80833,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "Hwy 89 at Hwy 28",
   "SiteKind": "site",
   "Latitude": 39.164205,
@@ -14065,7 +14065,7 @@
  },
  {
   "MonitoringSiteID": 80834,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "Hwy 89 at Rampart",
   "SiteKind": "site",
   "Latitude": 39.165279,
@@ -14073,7 +14073,7 @@
  },
  {
   "MonitoringSiteID": 80835,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "SR 89 and Eagle Falls",
   "SiteKind": "site",
   "Latitude": 38.95191,
@@ -14081,7 +14081,7 @@
  },
  {
   "MonitoringSiteID": 80836,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "SR-28 @ Sand Harbor",
   "SiteKind": "site",
   "Latitude": 39.1948,
@@ -14089,7 +14089,7 @@
  },
  {
   "MonitoringSiteID": 80837,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "US 50/Pioneer Trail WB",
   "SiteKind": "site",
   "Latitude": 38.953799,
@@ -14097,7 +14097,7 @@
  },
  {
   "MonitoringSiteID": 80838,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "US 50/Wildwood WB",
   "SiteKind": "site",
   "Latitude": 38.950375,
@@ -14105,7 +14105,7 @@
  },
  {
   "MonitoringSiteID": 80839,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "US50 @ Cave Rock",
   "SiteKind": "site",
   "Latitude": 39.04809,
@@ -14113,7 +14113,7 @@
  },
  {
   "MonitoringSiteID": 80840,
-  "MonitoringProgramID": 9931,
+  "MonitoringProgramID": 64,
   "SiteName": "US50 @ Zephyr Cove",
   "SiteKind": "site",
   "Latitude": 39.00244,

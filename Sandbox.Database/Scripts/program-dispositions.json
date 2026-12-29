@@ -1,0 +1,135 @@
+{
+  "_about": "The Draft Master List for the new Monitoring Dashboard, as data: the 48 proposed programs and what happens to every page in this sandbox. Nothing reads this file yet. Keys starting with _ are notes.",
+  "_sources": [
+    "Monitoring Dashboard, Proposed Program Changes by Category (Dec. 11, 2026), from LTInfo_Indicators_and_Programs_Compiled_Notes_and_Master_List.xlsx, Draft Master List and Not Included tabs",
+    "LT Info program ids and names: internalapi.laketahoeinfo.org/monitoring-programs, read Dec. 29, 2026 (77 programs)"
+  ],
+  "_status": "Draft. The list is due to be final on Jan. 14, 2027.",
+  "_fields": {
+    "onDashboard": "yes or maybe, as the list has it",
+    "featured": "yes, maybe, or no, as the list has it",
+    "kind": "new or existing (an LT Info program today)",
+    "ended": "true when the list marks the program as ended",
+    "page": "the sandbox page the program lives on, or null when no one page is it yet",
+    "ltinfoId": "the LT Info program the list reuses, when the sandbox has no page for it",
+    "absorbs": "sandbox pages combined into the program",
+    "rename": "the name the list says the program will take later",
+    "reading": "set to mine where the list does not say it and the mapping is a judgment made here"
+  },
+
+  "programs": [
+    { "key": "criteria-pollutants", "name": "Criteria Pollutants", "category": "Air Quality", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": null, "ltinfoId": 67, "absorbs": [41, 46, 45, 26, 73, 42], "buildStatus": "Pending data steward review", "note": "The LT Info Air Quality page (67) renamed. Daily NO2 values only for nitrogen oxides. Open: what the featured page shows for six pollutants at six stations." },
+    { "key": "visibility", "name": "Visibility", "category": "Air Quality", "onDashboard": "maybe", "featured": "maybe", "kind": "existing", "page": 43, "absorbs": [44], "buildStatus": "Pending internal contact review", "note": "One value per year; may go to the Threshold Dashboard. The doc also lists it under proposed featured programs; its table says Maybe." },
+
+    { "key": "aquatic-invasive-species", "name": "Aquatic Invasive Species", "category": "Aquatic Invasive Species", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 14, "absorbs": [], "buildStatus": "Pending internal contact review" },
+    { "key": "aquatic-plant-monitoring", "name": "Lake Tahoe Aquatic Plant Monitoring Program", "category": "Aquatic Invasive Species", "onDashboard": "yes", "featured": "maybe", "kind": "existing", "page": 78, "absorbs": [9034], "buildStatus": "Pending data steward review", "note": "Submerged Aquatic Vegetation (layer 34) sits here for now; what that data is remains open." },
+    { "key": "watercraft-inspection", "name": "Watercraft inspection & decontamination", "category": "Aquatic Invasive Species", "onDashboard": "maybe", "featured": "maybe", "kind": "new", "page": 9093, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "tahoe-keys-ais", "name": "Tahoe Keys AIS", "category": "Aquatic Invasive Species", "onDashboard": "maybe", "featured": "maybe", "kind": "new", "page": 9787, "absorbs": [], "buildStatus": "Pending data steward review", "reading": "mine", "note": "The sandbox page is built from the threshold indicator, not TKPOA bioscan data." },
+    { "key": "ais-fish-impact-study", "name": "AIS fish ecological impact study", "category": "Aquatic Invasive Species", "onDashboard": "maybe", "featured": "no", "kind": "new", "page": null, "absorbs": [], "buildStatus": "Not ready yet", "note": "One-off study; no data yet." },
+    { "key": "ais-edna-studies", "name": "AIS eDNA studies", "category": "Aquatic Invasive Species", "onDashboard": "maybe", "featured": "no", "kind": "new", "page": 9932, "absorbs": [], "buildStatus": "Pending data steward review", "reading": "mine", "note": "One-off studies. The sandbox page pairs the eDNA samples with calcium sampling." },
+    { "key": "eyes-on-the-lake", "name": "Eyes on the Lake / EDRR", "category": "Aquatic Invasive Species", "onDashboard": "maybe", "featured": "no", "kind": "new", "page": null, "absorbs": [], "buildStatus": "Pending internal contact review" },
+
+    { "key": "demographics", "name": "Demographics", "category": "Demographics and Socioeconomics", "onDashboard": "maybe", "featured": "maybe", "kind": "new", "page": null, "ltinfoId": 68, "absorbs": [9901, 9902, 9903], "buildStatus": "Pending data steward review", "note": "Reuses the Socio-Economic page (68). The sandbox splits it into three pages." },
+
+    { "key": "fire-dynamics", "name": "Fire Dynamics", "category": "Fire Dynamics", "onDashboard": "yes", "featured": "yes", "kind": "new", "page": 9797, "absorbs": [9796, 9798], "buildStatus": "Pending data steward review", "reading": "mine", "note": "The list names the flame-length probability raster and Beneficial Fire. Folding burn probability and area burned in is a judgment made here. PROTECT fire data: Dan said yes on Dec. 14." },
+    { "key": "forest-treatments", "name": "Forest Treatments (fuels reduction)", "category": "Fire Dynamics", "onDashboard": "maybe", "featured": "maybe", "kind": "new", "page": null, "absorbs": [], "buildStatus": "Pending data steward review", "note": "From the EIP tracker; waiting on a cleaned indicator." },
+
+    { "key": "stream-habitat-condition", "name": "Stream Habitat Condition", "category": "Fisheries", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 63, "absorbs": [32], "buildStatus": "Pending data re-structuring", "note": "The LT Info Streams page renamed and moved from Water Quality." },
+    { "key": "fish-habitat-mapping", "name": "Fish Habitat Mapping", "category": "Fisheries", "onDashboard": "maybe", "featured": "no", "kind": "existing", "ended": true, "page": 27, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "lahontan-cutthroat-trout", "name": "Lahontan Cutthroat Trout Recovery", "category": "Fisheries", "onDashboard": "maybe", "featured": "no", "kind": "existing", "page": 74, "absorbs": [], "buildStatus": "Not ready yet" },
+
+    { "key": "stand-density", "name": "Stand Density", "category": "Forest Structure", "onDashboard": "yes", "featured": "yes", "kind": "new", "page": 9789, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "seral-stage-and-canopy-cover", "name": "Seral Stage and Canopy Cover", "category": "Forest Structure", "onDashboard": "yes", "featured": "yes", "kind": "new", "page": 9790, "absorbs": [58, 18, 20, 17, 21, 19, 9794], "buildStatus": "Pending data steward review", "note": "Reuses the Deciduous Riparian page (19). Large Trees (9794) is folded in because the list names the large trees dataset as part of this page." },
+
+    { "key": "noise-highways", "name": "Noise - Highways", "category": "Noise", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 65, "absorbs": [], "buildStatus": "Pending data re-structuring" },
+    { "key": "noise-shorezone", "name": "Noise - Shorezone", "category": "Noise", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 62, "absorbs": [], "buildStatus": "Pending data re-structuring" },
+    { "key": "noise-plan-areas", "name": "Noise - Plan Areas", "category": "Noise", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 61, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "aircraft-noise", "name": "Aircraft Departures/Arrivals Noise", "category": "Noise", "onDashboard": "maybe", "featured": "no", "kind": "existing", "ended": true, "page": 60, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "watercraft-noise", "name": "Watercraft Noise", "category": "Noise", "onDashboard": "maybe", "featured": "no", "kind": "existing", "ended": true, "page": 8, "absorbs": [], "buildStatus": "Pending data steward review" },
+
+    { "key": "sez", "name": "SEZ Basin-wide Monitoring and Assessment Plan", "category": "Soils", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 49, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "land-capability-and-impervious-coverage", "name": "Land Capability and Impervious Coverage", "category": "Soils", "onDashboard": "maybe", "featured": "maybe", "kind": "existing", "page": 48, "absorbs": [], "buildStatus": "Pending data steward review", "note": "Land Coverage Monitoring renamed." },
+
+    { "key": "bicycle-and-pedestrian", "name": "Bicycle and Pedestrian", "category": "Transportation", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 33, "absorbs": [], "rename": "Active Transportation Volumes", "buildStatus": "Pending data steward review" },
+    { "key": "travel-behavior", "name": "Travel Behavior", "category": "Transportation", "onDashboard": "maybe", "featured": "maybe", "kind": "existing", "page": 69, "absorbs": [9935], "buildStatus": "Pending data steward review", "reading": "mine", "note": "The list says the mode-share indicators are combined here; folding in the sandbox's Travel Mode Share page follows from that." },
+    { "key": "transit", "name": "Transit", "category": "Transportation", "onDashboard": "maybe", "featured": "maybe", "kind": "existing", "page": 36, "absorbs": [9934], "buildStatus": "Pending data steward review", "reading": "mine", "note": "The sandbox's Transit Ridership page charts the same ridership." },
+    { "key": "traffic-volumes", "name": "Traffic Volumes", "category": "Transportation", "onDashboard": "maybe", "featured": "maybe", "kind": "existing", "page": 64, "absorbs": [], "buildStatus": "Pending data steward review", "note": "Includes the SMART grant sensors, combined Dec. 7. In the sandbox the SMART Traffic Cameras page (9931) was folded into this page on Dec. 29, 2026 and no longer exists." },
+    { "key": "safety", "name": "Safety", "category": "Transportation", "onDashboard": "maybe", "featured": "maybe", "kind": "existing", "page": 34, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "congestion-travel-time", "name": "Congestion-Travel Time", "category": "Transportation", "onDashboard": "maybe", "featured": "maybe", "kind": "existing", "page": 77, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "east-shore-parking-counts", "name": "East Shore Parking Counts", "category": "Transportation", "onDashboard": "maybe", "featured": "no", "kind": "existing", "ended": true, "page": null, "ltinfoId": 28, "absorbs": [], "buildStatus": "Pending data steward review", "note": "One-off study; could go to Tahoe Open Data." },
+    { "key": "winter-traffic-volume", "name": "Average Daily Winter Traffic Volume, Presidents' Weekend", "category": "Transportation", "onDashboard": "maybe", "featured": "no", "kind": "existing", "page": 40, "absorbs": [], "buildStatus": "Pending data steward review", "note": "The sandbox files this page under Air Quality." },
+
+    { "key": "tahoe-yellow-cress", "name": "Tahoe Yellow Cress", "category": "Uncommon & Sensitive Plants", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 39, "absorbs": [], "buildStatus": "Pending data re-structuring" },
+    { "key": "uncommon-and-sensitive-plants", "name": "Uncommon & Sensitive Plants", "category": "Uncommon & Sensitive Plants", "onDashboard": "maybe", "featured": "no", "kind": "existing", "page": 54, "absorbs": [56, 57, 55, 53, 22, 52, 51, 50, 25, 24, 23], "buildStatus": "Pending internal contact review", "note": "Lives on the Tahoe Draba page. The six fen, marsh, and swamp projects are ended and folded in as history." },
+
+    { "key": "tributaries-ltimp", "name": "Tributaries (LTIMP)", "category": "Water Quality", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 15, "absorbs": [], "buildStatus": "Pending internal contact review" },
+    { "key": "harmful-algae-bloom", "name": "Harmful Algae Bloom (HAB)", "category": "Water Quality", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 82, "absorbs": [], "buildStatus": "Pending internal contact review" },
+    { "key": "nearshore-e-coli", "name": "Nearshore Human Health, E. coli", "category": "Water Quality", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 76, "absorbs": [], "buildStatus": "Pending internal contact review" },
+    { "key": "pelagic-water-clarity", "name": "Pelagic Water Clarity", "category": "Water Quality", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 66, "absorbs": [11], "buildStatus": "Pending data steward review" },
+    { "key": "periphyton", "name": "Periphyton", "category": "Water Quality", "onDashboard": "yes", "featured": "yes", "kind": "existing", "page": 13, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "phytoplankton", "name": "Phytoplankton", "category": "Water Quality", "onDashboard": "yes", "featured": "maybe", "kind": "existing", "page": 10, "absorbs": [], "buildStatus": "Pending internal contact review" },
+    { "key": "nearshore-turbidity", "name": "Nearshore Turbidity", "category": "Water Quality", "onDashboard": "maybe", "featured": "maybe", "kind": "existing", "page": 12, "absorbs": [], "buildStatus": "Pending internal contact review" },
+    { "key": "regional-stormwater", "name": "Regional Stormwater", "category": "Water Quality", "onDashboard": "maybe", "featured": "no", "kind": "existing", "page": 16, "absorbs": [], "buildStatus": "Pending internal contact review" },
+
+    { "key": "bald-eagle", "name": "Bald Eagle Population", "category": "Wildlife", "onDashboard": "yes", "featured": "maybe", "kind": "existing", "page": 4, "absorbs": [3], "buildStatus": "Pending data re-structuring", "note": "Nest locations are sensitive; how to show them is open." },
+    { "key": "peregrine-falcon", "name": "Peregrine Falcon Population", "category": "Wildlife", "onDashboard": "yes", "featured": "maybe", "kind": "existing", "page": 6, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "osprey", "name": "Osprey Population", "category": "Wildlife", "onDashboard": "yes", "featured": "maybe", "kind": "existing", "page": 2, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "american-goshawk", "name": "American Goshawk Population", "category": "Wildlife", "onDashboard": "yes", "featured": "no", "kind": "existing", "page": 29, "absorbs": [], "buildStatus": "Pending internal contact review", "note": "Northern Goshawk renamed." },
+    { "key": "waterfowl", "name": "Waterfowl Population", "category": "Wildlife", "onDashboard": "maybe", "featured": "no", "kind": "existing", "page": 7, "absorbs": [], "buildStatus": "Pending data steward review" },
+    { "key": "golden-eagle", "name": "Golden Eagle Population", "category": "Wildlife", "onDashboard": "maybe", "featured": "no", "kind": "existing", "page": 5, "absorbs": [], "buildStatus": "Pending internal contact review" }
+  ],
+
+  "_leaving": "Sandbox pages the list takes off the Monitoring Dashboard without folding them into a program.",
+  "leaving": {
+    "1": { "action": "remove", "reason": "A shell: the recreation surveys are stale and LT Info holds no data. A program can be added after the consultant reports in fall 2027." },
+    "9": { "action": "remove", "reason": "Likely a shell copy. Its two indicators move to Noise - Highways and Noise - Plan Areas.", "indicatorsTo": [65, 61] },
+    "47": { "action": "move", "to": "Threshold Dashboard", "reason": "Total VMT and VMT per capita live on the Threshold Dashboard." },
+    "59": { "action": "move", "to": "Threshold Dashboard", "reason": "Scenic data is updated every four years; its six indicators go with it." },
+    "81": { "action": "remove", "reason": "A shell; would fall under Seral Stage and Canopy Cover." },
+    "83": { "action": "remove", "reason": "A shell; its unlinked indicator is now part of Forest Health." }
+  },
+
+  "_leavingLtinfoOnly": "LT Info programs the list removes that the sandbox never carried.",
+  "leavingLtinfoOnly": {
+    "31": "Nearshore Resource Allocation Program: not a monitoring program.",
+    "37": "Infrastructure: a shell.",
+    "75": "bike ped test: a test record.",
+    "79": "iNaturalist: a shell with nothing linked.",
+    "80": "Effective Population: a shell. The sandbox built its own page on the topic (9936, below)."
+  },
+
+  "_notOnList": "Sandbox pages the list has no row for. Each needs a decision: take it to the list, fold it into a program, or leave it off. The reason says which acceptance criterion or open question is in play, as read here.",
+  "notOnList": {
+    "9786": { "group": "Threshold standard page", "reason": "Built from a threshold indicator. The list asks whether it comes from the underwater survey." },
+    "9621": { "group": "Threshold standard page", "reason": "Built from a threshold indicator; shows a standard, not raw monitoring data." },
+    "9622": { "group": "Threshold standard page", "reason": "Built from a threshold indicator; shows a standard, not raw monitoring data." },
+    "9680": { "group": "Threshold standard page", "reason": "Built from a threshold indicator; shows a standard, not raw monitoring data." },
+    "9681": { "group": "Threshold standard page", "reason": "Built from a threshold indicator; shows a standard, not raw monitoring data." },
+    "9682": { "group": "Threshold standard page", "reason": "Built from a threshold indicator; shows a standard, not raw monitoring data." },
+    "9683": { "group": "Threshold standard page", "reason": "Built from a threshold indicator; shows a standard, not raw monitoring data." },
+    "9684": { "group": "Threshold standard page", "reason": "Built from a threshold indicator; shows a standard, not raw monitoring data." },
+    "9756": { "group": "Threshold standard page", "reason": "Built from a threshold indicator; shows a standard, not raw monitoring data." },
+    "9765": { "group": "Threshold standard page", "reason": "Built from a threshold indicator; shows a standard, not raw monitoring data." },
+    "9777": { "group": "Load reduction", "reason": "Modeled load reduction, which the acceptance criteria leave out." },
+    "9778": { "group": "Load reduction", "reason": "Modeled load reduction, which the acceptance criteria leave out." },
+    "9779": { "group": "Load reduction", "reason": "Modeled load reduction, which the acceptance criteria leave out." },
+    "9795": { "group": "Forest health", "reason": "Tree Mortality has data but no row on the list." },
+    "9938": { "group": "Forest health", "reason": "Forest Plot Network reports a design, not measurements; no plot is installed yet." },
+    "9911": { "group": "Climate and Lake Conditions", "reason": "Open question on the list: measures stored twice with the Climate Resilience Dashboard." },
+    "9912": { "group": "Climate and Lake Conditions", "reason": "Open question on the list: measures stored twice with the Climate Resilience Dashboard." },
+    "9913": { "group": "Climate and Lake Conditions", "reason": "Open question on the list: measures stored twice with the Climate Resilience Dashboard." },
+    "9914": { "group": "Climate and Lake Conditions", "reason": "Open question on the list: measures stored twice with the Climate Resilience Dashboard." },
+    "9915": { "group": "Climate and Lake Conditions", "reason": "Open question on the list: measures stored twice with the Climate Resilience Dashboard." },
+    "9916": { "group": "Climate and Lake Conditions", "reason": "Open question on the list: measures stored twice with the Climate Resilience Dashboard." },
+    "9904": { "group": "Housing and Economy", "reason": "The list's Socioeconomics category has nine indicators and no program yet." },
+    "9905": { "group": "Housing and Economy", "reason": "The list's Socioeconomics category has nine indicators and no program yet." },
+    "9921": { "group": "Housing and Economy", "reason": "The list's Socioeconomics category has nine indicators and no program yet." },
+    "9922": { "group": "Housing and Economy", "reason": "The list's Socioeconomics category has nine indicators and no program yet." },
+    "9924": { "group": "Housing and Economy", "reason": "The list's Socioeconomics category has nine indicators and no program yet." },
+    "9925": { "group": "Housing and Economy", "reason": "The list's Socioeconomics category has nine indicators and no program yet." },
+    "9926": { "group": "Housing and Economy", "reason": "The list's Socioeconomics category has nine indicators and no program yet." },
+    "9933": { "group": "Housing and Economy", "reason": "The list's Socioeconomics category has nine indicators and no program yet." },
+    "9936": { "group": "Transportation", "reason": "Effective Population: the list removes LT Info's shell (80); this page has Placer.ai data behind it." },
+    "9937": { "group": "Transportation", "reason": "Bicycle and Pedestrian Network maps facilities, not counts; no row on the list." }
+  }
+}

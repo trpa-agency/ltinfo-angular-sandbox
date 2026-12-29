@@ -52,8 +52,11 @@ function raisedRadius(zoom: number): number {
   if (zoom < 11.5) return 2.5;
   return zoom < 13 ? 3.5 : 5;
 }
-/** The outline of a selected area, read from the text color token so it follows the theme. */
-const SELECTED_STROKE = 'var(--color-content-default, #333333)';
+/**
+ * The outline of a selected area: the Monitoring Dashboard's orange ring when that style is on,
+ * else the text color token, so it follows the theme.
+ */
+const SELECTED_STROKE = 'var(--mon-selection, var(--color-content-default, #333333))';
 
 let leafletPromise: Promise<LeafletModule> | null = null;
 

@@ -11,7 +11,7 @@
 // shadow roots. Playwright locators reach into open shadow roots, so they are
 // found by role and name like any other control.
 //
-// The app follows Ecology's default theme (no data-theme attribute, DM Sans):
+// The app follows Ecology's LT Info theme (data-theme="ltinfo", Lexend Deca):
 // neutral containers and badges, and no category colors anywhere on the page.
 //
 // The chart and map panels read the TRPA map service, a live server outside
@@ -27,6 +27,7 @@ import {
   FONT_PATTERN,
   PANEL_TIMEOUT_MS,
   TEMPLATE_LABELS,
+  THEME,
   expect,
   fontLoaded,
   resolvedColor,
@@ -167,9 +168,12 @@ test.describe('All Programs list', () => {
     await openList(page);
   });
 
-  test("applies Ecology's default theme, DM Sans, and the page background", async ({ page }) => {
-    // No theme attribute: the default theme from tokens.css.
-    expect(await page.locator('html').getAttribute('data-theme')).toBeNull();
+  test("applies Ecology's LT Info theme, Lexend Deca, and the page background", async ({ page }) => {
+    // The theme attribute switches on theme-ltinfo.css and the Monitoring Dashboard chart colors.
+    expect(await page.locator('html').getAttribute('data-theme')).toBe(THEME);
+    expect(await resolvedColor(page, '--color-background-dataviz-categorical-1')).toBe(
+      await resolvedColor(page, '--color-background-brand'),
+    );
     await expect(page.locator('body')).toHaveCSS(
       'background-color',
       await resolvedColor(page, '--color-background-default'),

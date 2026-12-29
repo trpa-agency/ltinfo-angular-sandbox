@@ -77,8 +77,8 @@
           <div #card class="sites-panel__card">
             <app-site-profile
               [subject]="subject()"
-              [profile]="profileConfig()"
-              [panel]="config()"
+              [profile]="subjectProfile()"
+              [panel]="subjectPanel()"
               mode="docked"
               (closed)="closeProfile()"
               (zoom)="onZoom($event)"
@@ -111,7 +111,8 @@
 
     @if (source(); as link) {
       <p slot="footer" class="sites-panel__source">
-        Source: <a [href]="link.href" target="_blank" rel="noopener">{{ link.label }}</a>
+        Source: <a [href]="link.href" target="_blank" rel="noopener">{{ link.label }}</a
+        >@for (more of moreSources(); track more.href) {; <a [href]="more.href" target="_blank" rel="noopener">{{ more.label }}</a>}
       </p>
     }
   </esa-card>

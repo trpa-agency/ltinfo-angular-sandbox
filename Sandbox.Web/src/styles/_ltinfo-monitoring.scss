@@ -1,0 +1,121 @@
+// The LT Info Monitoring Dashboard style: section 19 of the TRPA design system
+// (trpa-agency.github.io/tools/qa/data/design-system.html#ltinfo-monitoring), as it stood on
+// Dec. 22, 2026. It applies on top of Ecology's LT Info theme (data-theme="ltinfo" on <html>,
+// src/ecology/css/theme-ltinfo.css), which already carries the accent green #789440, the #f7f7f7
+// page, white cards, #333333 text, #337ab7 links, and Lexend Deca.
+//
+// What this file adds is the dashboard's chart and map colors, from the design system's
+// assets/ltinfo-monitoring-palettes.json (built Nov. 18, 2026). The palettes in _palettes.scss
+// keep their names, because page configs name them (var(--mon-turbid-3)); under the theme each
+// name points at the design system palette that does the same job. Without the theme, the
+// Phosphor palettes in _palettes.scss stand as they were.
+
+[data-theme='ltinfo'] {
+  // Qualitative, 10 classes: lead with the accent green, take the rest in order.
+  --mon-category-1: #789440;
+  --mon-category-2: #6a4c9c;
+  --mon-category-3: #3592c7;
+  --mon-category-4: #d4862a;
+  --mon-category-5: #2f5f9e;
+  --mon-category-6: #b09a1e;
+  --mon-category-7: #c2627a;
+  --mon-category-8: #87520a;
+  --mon-category-9: #a8458f;
+  --mon-category-10: #4e7d2f;
+
+  // Ecology's dataviz roles: category, the green ramp, and blue to orange.
+  --color-background-dataviz-categorical-1: var(--mon-category-1);
+  --color-background-dataviz-categorical-2: var(--mon-category-2);
+  --color-background-dataviz-categorical-3: var(--mon-category-3);
+  --color-background-dataviz-categorical-4: var(--mon-category-4);
+  --color-background-dataviz-categorical-5: var(--mon-category-5);
+  --color-background-dataviz-categorical-6: var(--mon-category-6);
+  --color-background-dataviz-categorical-7: var(--mon-category-7);
+  --color-background-dataviz-categorical-8: var(--mon-category-8);
+  --color-background-dataviz-sequential-1: #e4ecca;
+  --color-background-dataviz-sequential-2: #bad08a;
+  --color-background-dataviz-sequential-3: #95b05c;
+  --color-background-dataviz-sequential-4: #75903f;
+  --color-background-dataviz-sequential-5: #596f34;
+  --color-background-dataviz-sequential-6: #3f5023;
+  --color-background-dataviz-sequential-7: #26330f;
+  --color-background-dataviz-diverging-1: #1f3d63;
+  --color-background-dataviz-diverging-2: #4274b1;
+  --color-background-dataviz-diverging-3: #96b0d2;
+  --color-background-dataviz-diverging-4: #ededed;
+  --color-background-dataviz-diverging-5: #e9a95d;
+  --color-background-dataviz-diverging-6: #b57426;
+  --color-background-dataviz-diverging-7: #7a4610;
+
+  // Stevens 4 is used as slots 4, 2, 1, 3 (strongest first): those become category 1 to 4.
+  --mon-stevens4-4: var(--mon-category-1);
+  --mon-stevens4-2: var(--mon-category-2);
+  --mon-stevens4-1: var(--mon-category-3);
+  --mon-stevens4-3: var(--mon-category-4);
+
+  // Stevens 9 is used as slots 3, 5, 7, 9, 1, 2, 6, 8, then 4: those become category 1 to 9.
+  --mon-stevens9-3: var(--mon-category-1);
+  --mon-stevens9-5: var(--mon-category-2);
+  --mon-stevens9-7: var(--mon-category-3);
+  --mon-stevens9-9: var(--mon-category-4);
+  --mon-stevens9-1: var(--mon-category-5);
+  --mon-stevens9-2: var(--mon-category-6);
+  --mon-stevens9-6: var(--mon-category-7);
+  --mon-stevens9-8: var(--mon-category-8);
+  --mon-stevens9-4: var(--mon-category-9);
+
+  // Turbid (sequential, 7) becomes sequential green, 7 classes.
+  --mon-turbid-1: #e4ecca;
+  --mon-turbid-2: #bad08a;
+  --mon-turbid-3: #95b05c;
+  --mon-turbid-4: #75903f;
+  --mon-turbid-5: #596f34;
+  --mon-turbid-6: #3f5023;
+  --mon-turbid-7: #26330f;
+
+  // Greens (sequential, 6, no near-white stop) becomes sequential green without its lightest class.
+  --mon-greens-1: #bad08a;
+  --mon-greens-2: #95b05c;
+  --mon-greens-3: #75903f;
+  --mon-greens-4: #596f34;
+  --mon-greens-5: #3f5023;
+  --mon-greens-6: #26330f;
+
+  // Chlorophyll (diverging, light midpoint) becomes diverging blue to orange.
+  --mon-chlorophyll-1: #1f3d63;
+  --mon-chlorophyll-2: #4274b1;
+  --mon-chlorophyll-3: #96b0d2;
+  --mon-chlorophyll-4: #ededed;
+  --mon-chlorophyll-5: #e9a95d;
+  --mon-chlorophyll-6: #b57426;
+  --mon-chlorophyll-7: #7a4610;
+
+  // Frostfire (the second diverging palette) becomes diverging teal to brown.
+  --mon-frostfire-1: #163b47;
+  --mon-frostfire-2: #407688;
+  --mon-frostfire-3: #77b7c7;
+  --mon-frostfire-4: #ededed;
+  --mon-frostfire-5: #cda270;
+  --mon-frostfire-6: #9c5a17;
+  --mon-frostfire-7: #4d2c08;
+
+  // Bivariate gold-purple, 3 by 3: first digit the x class (gold), second the y class (purple).
+  --mon-goldpurple-11: #e8e8e8;
+  --mon-goldpurple-21: #e5c69a;
+  --mon-goldpurple-31: #e0a33a;
+  --mon-goldpurple-12: #b1a4c9;
+  --mon-goldpurple-22: #9e868b;
+  --mon-goldpurple-32: #8b674e;
+  --mon-goldpurple-13: #7d63a8;
+  --mon-goldpurple-23: #5d4776;
+  --mon-goldpurple-33: #3f2d47;
+
+  // Charts: label, grid, and axis grays, and the dashed line of a standard or target.
+  --mon-chart-text: #333333;
+  --mon-chart-grid: #dcdcdc;
+  --mon-chart-axis: #bdbdbd;
+  --mon-standard: #4e4e4e;
+
+  // Maps: one orange ring on the selected site or area.
+  --mon-selection: #e49937;
+}
