@@ -34,6 +34,13 @@
   />
 </app-band>
 
+<!-- Pages hosted elsewhere, each in a frame; only for a program that has any. -->
+@if (data().embeds.length > 0) {
+  <app-band data-section="embeds" title="Interactive Views">
+    <app-embeds-block [embeds]="data().embeds" />
+  </app-band>
+}
+
 <app-band data-section="about" title="About This Program">
   <div class="split">
     <app-program-story class="split__main" [description]="restOfDescription()" [approach]="approach()" />

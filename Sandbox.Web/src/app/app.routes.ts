@@ -31,6 +31,9 @@ export const routes: Routes = [
   { path: 'about', pathMatch: 'full', redirectTo: toSection('about') },
   // SMART Traffic Cameras was its own page until Dec. 29, 2026; it is part of Traffic Volumes now.
   { path: 'programs/9931', pathMatch: 'full', redirectTo: 'programs/64' },
+  // Lake Level and Lake Surface Temperature were their own pages until Dec. 29, 2026; both are on Lake Conditions now.
+  { path: 'programs/9913', pathMatch: 'full', redirectTo: 'programs/9939' },
+  { path: 'programs/9914', pathMatch: 'full', redirectTo: 'programs/9939' },
   { path: 'programs/:id', component: ProgramDetail, title: 'Program | LT Info sandbox', data: { wide: true } },
   {
     path: 'data-model',

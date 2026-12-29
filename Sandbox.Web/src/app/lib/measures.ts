@@ -9,6 +9,8 @@
  */
 
 import type { Attributes, ServiceOptions } from './map-service';
+import type { MeasureLive } from './live-readings';
+import { withLiveReadings } from './live-readings';
 import { normalizeDate, queryFeatures, queryStatistics, unpivot } from './map-service';
 import { parseCsv } from './csv';
 import type { AxisKind, ChartSpec, ChartType } from './chart/types';
@@ -58,6 +60,12 @@ export interface Measure {
    * rows key holds them. Charted as they are, like csv.
    */
   json?: string;
+  /**
+   * Recent readings from an outside service, added after the last date of a csv or json file;
+   * documented in lib/live-readings.ts. Needs xType "date". When the service does not answer,
+   * the chart shows the file alone.
+   */
+  live?: MeasureLive;
   /** Where a csv or json file's numbers were published, for the source line under the chart. */
   sourceHref?: string;
   sourceLabel?: string;
@@ -357,6 +365,15 @@ export async function queryMeasure(m: Measure, opts: ServiceOptions = {}, picked
     const fields = measureSourceFields(m);
     // The server sorts by x when x is one of its fields; a part read from a date is sorted here.
     rows = await queryFeatures(layer, { where: m.where, outFields: fields, orderByFields: fields.includes(m.x) ? m.x : undefined }, opts);
+  }
+  if (m.live && (m.csv || m.json)) {
+    // The file is the record; the live readings only extend it. A service that is down costs the
+    // recent readings, not the chart.
+    try {
+      rows = await withLiveReadings(m.live, m.x, rows);
+    } catch (err: unknown) {
+      console.warn(`${m.title}: live readings not loaded, showing the file alone. ${err instanceof Error ? err.message : String(err)}`);
+    }
   }
   return shapeRows(m, rows);
 }

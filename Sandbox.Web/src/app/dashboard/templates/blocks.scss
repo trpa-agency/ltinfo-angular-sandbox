@@ -72,6 +72,48 @@
   }
 }
 
+// ---- app-embeds-block ----
+// The frame, and its text beside it where the card is wide enough for both; the text drops
+// under the frame on a narrow card.
+.embed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-400) var(--spacing-500);
+}
+
+.embed__frame {
+  flex: 1 1 24rem;
+  min-width: 0;
+  border: var(--border-width-default) solid var(--color-border-default-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.embed__page {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.embed__text {
+  flex: 1 1 16rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  max-width: 68ch;
+  color: var(--color-content-default);
+}
+
+.embed__text p {
+  margin: 0;
+}
+
+.embed__note,
+.embed__source {
+  color: var(--color-content-default-secondary);
+}
+
 // ---- app-filter-bar ----
 // One row of controls on a raised surface; they wrap on a phone.
 .filters {

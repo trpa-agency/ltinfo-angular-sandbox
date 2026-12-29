@@ -5556,30 +5556,46 @@
           ]
         },
         {
-          "id": 9913,
-          "name": "Lake Level",
+          "id": 9939,
+          "name": "Lake Conditions",
           "template": "charts",
           "partners": [
             "Tahoe Regional Planning Agency"
           ],
           "ltinfo": false,
           "relatedIndicators": [
-            264
+            264,
+            265
           ],
           "description": [
-            "Lake Tahoe's surface rises with snowmelt and falls through dry years. Below the natural rim, 6,223 feet, no water flows out into the Truckee River. Above it, the dam at Tahoe City holds the lake no higher than the legal limit of 6,229.1 feet.",
-            "A warmer climate shifts precipitation from snow to rain and lengthens droughts, which makes the swings between full and low lake more extreme."
+            "Lake Tahoe's level and its surface temperature are two of the clearest signs of how a changing climate is reaching the lake. This page shows them together.",
+            "The lake's surface rises with snowmelt and falls through dry years. Below the natural rim, 6,223 feet, no water flows out into the Truckee River. Above it, the dam at Tahoe City holds the lake no higher than the legal limit of 6,229.1 feet. A warmer climate shifts precipitation from snow to rain and lengthens droughts, which makes the swings between full and low lake more extreme.",
+            "The lake's surface water has warmed over the last half century. Warmer water mixes less often, holds less oxygen at depth, and favors algae and warm-water invasive species."
           ],
           "approach": [
-            "The U.S. Geological Survey gauges the lake level at Tahoe City. The chart shows the weekly mean against the natural rim and the legal limit."
+            "The U.S. Geological Survey gauges the lake level at Tahoe City. The lake level chart shows the weekly mean against the natural rim and the legal limit, and its most recent weeks are read live from the gauge, whose height above a datum of 6,220 feet is the elevation of the lake surface.",
+            "A buoy at mid-lake records the surface temperature through the year. The temperature chart shows the daily mean in degrees Fahrenheit for the most recent year published."
           ],
           "measures": [
             {
               "title": "Lake Tahoe water level",
-              "sub": "Weekly mean elevation of the lake surface, feet above sea level, 2007 to 2025.",
+              "sub": "Weekly mean elevation of the lake surface, feet above sea level, since 2007. The most recent weeks are read live from the U.S. Geological Survey gauge at Tahoe City and are provisional until the Survey approves them.",
               "json": "data/climate/lake-level.json",
-              "sourceHref": "https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.a_Lake_Level.html",
-              "sourceLabel": "Climate Resilience Dashboard",
+              "live": {
+                "kind": "usgs-daily",
+                "site": "USGS-10337000",
+                "parameter": "00065",
+                "statistic": "32400",
+                "field": "Water level",
+                "add": 6220,
+                "every": "week",
+                "carry": [
+                  "Legal high water",
+                  "Natural rim"
+                ]
+              },
+              "sourceHref": "https://waterdata.usgs.gov/monitoring-location/USGS-10337000/",
+              "sourceLabel": "U.S. Geological Survey gauge 10337000, Lake Tahoe at Tahoe City",
               "x": "Date",
               "xType": "date",
               "xLabel": "Date",
@@ -5601,27 +5617,7 @@
               "type": "line",
               "zero": false,
               "span": "span-12"
-            }
-          ]
-        },
-        {
-          "id": 9914,
-          "name": "Lake Surface Temperature",
-          "template": "charts",
-          "partners": [
-            "Tahoe Regional Planning Agency"
-          ],
-          "ltinfo": false,
-          "relatedIndicators": [
-            265
-          ],
-          "description": [
-            "Lake Tahoe's surface water has warmed over the last half century. Warmer water mixes less often, holds less oxygen at depth, and favors algae and warm-water invasive species."
-          ],
-          "approach": [
-            "A buoy at mid-lake records the surface temperature through the year. The chart shows the daily mean in degrees Fahrenheit for the most recent year published."
-          ],
-          "measures": [
+            },
             {
               "title": "Mid-lake surface temperature",
               "sub": "Daily mean surface temperature at mid-lake, degrees Fahrenheit, January 2024 to January 2025.",
@@ -5637,6 +5633,21 @@
               "type": "line",
               "zero": false,
               "span": "span-12"
+            }
+          ],
+          "embeds": [
+            {
+              "title": "Lake Tahoe Currents",
+              "sub": "Surface currents and water temperature across Lake Tahoe, animated from the UC Davis Tahoe Environmental Research Center (TERC) lake model. The archive covers the last three weeks and a short forecast, and refreshes every day.",
+              "url": "https://trpa-agency.github.io/Monitoring/Currents/#layout=reel&color=temp",
+              "openUrl": "https://trpa-agency.github.io/Monitoring/Currents/",
+              "height": 760,
+              "maxWidth": 620,
+              "notes": [
+                "Model surface temperatures can run several degrees warmer than TERC's nearshore sensors. Read the colors as warmer and cooler water, not as exact temperatures."
+              ],
+              "sourceLabel": "UC Davis TERC Forecasted Conditions",
+              "sourceHref": "https://tahoe.ucdavis.edu/forecasted-conditions"
             }
           ]
         },

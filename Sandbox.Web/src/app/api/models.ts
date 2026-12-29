@@ -2,6 +2,7 @@
 // real LT Info API serializes that way. In ESA's repository these types come
 // from an OpenAPI-generated client; here they are written by hand.
 
+import type { EmbedConfig } from '../lib/embeds';
 import type { PageFilter } from '../lib/page-filters';
 import type { Measure, SitesPerYearConfig } from '../lib/measures';
 import type { SiteProfileConfig } from '../lib/site-profile';
@@ -37,6 +38,8 @@ export interface DashboardConfig {
   siteProfile?: SiteProfileConfig;
   /** Filters shown once above the map and charts; documented in lib/page-filters.ts. */
   filters?: PageFilter[];
+  /** Pages hosted elsewhere, each shown in a frame; documented in lib/embeds.ts. */
+  embeds?: EmbedConfig[];
 }
 
 export interface HealthStatus {

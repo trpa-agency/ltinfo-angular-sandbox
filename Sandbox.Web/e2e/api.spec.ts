@@ -479,8 +479,8 @@ test.describe('Sandbox.API contract', () => {
       expect(new Set(program.RelatedLinks.map((link) => link.Url)).size).toBe(program.RelatedLinks.length);
     }
     // The climate pages link back to their Climate Resilience Dashboard outcome.
-    const lakeLevel = details.find((program) => program.MonitoringProgramID === seed.lakeLevel.id)!;
-    expect(lakeLevel.RelatedLinks).toContainEqual({
+    const lakeConditions = details.find((program) => program.MonitoringProgramID === seed.lakeConditions.id)!;
+    expect(lakeConditions.RelatedLinks).toContainEqual({
       Dashboard: 'Climate Resilience Dashboard',
       Label: 'Lake Conditions',
       Url: 'https://climate.laketahoeinfo.org/lake-conditions',

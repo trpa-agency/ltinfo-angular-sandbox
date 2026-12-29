@@ -1,4 +1,5 @@
 import type { DashboardConfig } from '../../api/models';
+import type { EmbedConfig } from '../../lib/embeds';
 import {
   Measure,
   MeasureSpan,
@@ -56,6 +57,8 @@ export interface ProgramData {
   chartKeys: string[];
   /** The filters shown once above the map and charts; empty when the program has none. */
   filters: PageFilter[];
+  /** Pages hosted elsewhere, each shown in a frame; empty when the program has none. */
+  embeds: EmbedConfig[];
 }
 
 export function programData(
@@ -96,5 +99,6 @@ export function programData(
     perYear,
     chartKeys: [...measures.map((_, index) => measureKey(index)), ...(perYear ? [SITES_PER_YEAR_KEY] : [])],
     filters,
+    embeds: config?.embeds ?? [],
   };
 }

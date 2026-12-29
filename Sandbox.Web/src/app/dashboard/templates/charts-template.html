@@ -22,6 +22,13 @@
   />
 </app-band>
 
+<!-- Pages hosted elsewhere, each in a frame; only for a program that has any. -->
+@if (data().embeds.length > 0) {
+  <app-band data-section="embeds" title="Interactive Views">
+    <app-embeds-block [embeds]="data().embeds" />
+  </app-band>
+}
+
 <!-- Only for a program with sites or areas to map: one with none has no Sites section. -->
 @if (data().sites) {
   <app-band data-section="sites" title="Sites">
