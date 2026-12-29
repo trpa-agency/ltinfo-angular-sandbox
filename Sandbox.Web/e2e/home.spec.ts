@@ -165,7 +165,9 @@ nodeTest.describe('Home page topics', () => {
     nodeExpect(topicOf('water-quality').id).toBe('lake-and-water');
     nodeExpect(topicOf('forest-structure').id).toBe('land-and-forest');
     nodeExpect(topicOf('noise').id).toBe('air-climate-and-noise');
-    nodeExpect(topicOf('demographics').id).toBe('people-and-communities');
+    nodeExpect(topicOf('demographics-and-socioeconomics').id).toBe('people-and-communities');
+    nodeExpect(topicOf('fisheries').id).toBe('lake-and-water');
+    nodeExpect(topicOf('wildlife').id).toBe('land-and-forest');
     nodeExpect(topicOf('scenic-resources').id).toBe('recreation-and-scenery');
     nodeExpect(topicOf('a-new-category')).toBe(OTHER_TOPIC);
   });
@@ -407,6 +409,20 @@ test.describe('Home page', () => {
     await openHome(page, '/category/not-a-category');
     await expect(page.locator('.cat__head[aria-expanded="true"]')).toHaveCount(0);
     await expectHighlighted(page, seed.sites.total);
+  });
+
+  test('the address of a renamed or merged category opens the category that holds its programs now', async ({ page }) => {
+    for (const [from, to] of Object.entries(seed.movedCategories)) {
+      await page.goto(`/category/${from}`);
+      await expect(page, from).toHaveURL(new RegExp(`/category/${to}$`));
+      await expect(cardHead(page, to), from).toHaveAttribute('aria-expanded', 'true');
+    }
+
+    // Biodiversity was split four ways, so its address goes to the topics with nothing selected.
+    await page.goto(`/category/${seed.splitCategory}`);
+    await expect(page).toHaveURL(/\/#categories$/);
+    await expect(cards(page)).toHaveCount(seed.categories);
+    await expect(page.locator('.cat__head[aria-expanded="true"]')).toHaveCount(0);
   });
 
   test('the site map draws all 1,842 sites in their topic colors, and the rest gray when a category is open', async ({

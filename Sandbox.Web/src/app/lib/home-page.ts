@@ -26,13 +26,13 @@ export const TOPICS: readonly Topic[] = [
     id: 'lake-and-water',
     name: 'Lake and Water',
     color: slot(1),
-    folders: ['water-quality', 'aquatic-invasive-species'],
+    folders: ['water-quality', 'aquatic-invasive-species', 'fisheries'],
   },
   {
     id: 'land-and-forest',
     name: 'Land and Forest',
     color: slot(2),
-    folders: ['forest-structure', 'fire-dynamics', 'biodiversity', 'soil-conservation'],
+    folders: ['forest-structure', 'fire-dynamics', 'uncommon-and-sensitive-plants', 'wildlife', 'soils'],
   },
   {
     id: 'air-climate-and-noise',
@@ -44,7 +44,7 @@ export const TOPICS: readonly Topic[] = [
     id: 'people-and-communities',
     name: 'People and Communities',
     color: slot(3),
-    folders: ['transportation-and-sustainable-communities', 'housing-and-economy', 'demographics'],
+    folders: ['transportation', 'demographics-and-socioeconomics'],
   },
   {
     id: 'recreation-and-scenery',

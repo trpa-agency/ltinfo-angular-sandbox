@@ -10,7 +10,7 @@ Sources, all public:
   - the TRPA LTInfo_Monitoring map service, for one point per area or line
   - site-profiles.json beside this file: each program's site profile settings, merged into
     its DashboardConfig as siteProfile (keys are program ids; keys starting with _ are notes)
-  - extra-categories.json beside this file: categories removed and added on top of
+  - extra-categories.json beside this file: categories removed, renamed, and added on top of
     programs.json, the programs placed under the new ones, and pages built from threshold
     indicators that have no monitoring program (from the Threshold Dashboard record). A page
     written there with a sitesLayer gets its mapped sites from that layer. Its extend key adds
@@ -195,6 +195,12 @@ def merged_categories(data):
     additions = extra.get("add", {})
     categories = [dict(c, programs=[p for p in c["programs"] if p["id"] not in moved | drop] + [resolve(e) for e in additions.get(c["folder"], []) if e["id"] not in drop])
                   for c in data["categories"] if c["folder"] not in removed]
+    # rename gives a kept category a new name and address. Its card text, goal, and icon are still
+    # found under the folder programs.json gives it (sourceFolder), and add still names that folder.
+    for c in categories:
+        new = extra.get("rename", {}).get(c["folder"])
+        if new:
+            c.update(sourceFolder=c["folder"], name=new.get("name", c["name"]), folder=new.get("folder", c["folder"]))
     for c in extra.get("categories", []):
         categories.append({"thresholdCategoryId": c["id"], "name": c["name"], "folder": c["folder"],
                            "themeColor": c.get("themeColor") or "#7c7c7c", "blurb": c.get("blurb"),
@@ -354,11 +360,13 @@ def main():
         return True
 
     for ci, c in enumerate(categories, 1):
-        sc = snap_categories.get(c["folder"], {})
+        # A renamed category keeps the copy and icon of the folder programs.json gives it.
+        source = c.get("sourceFolder") or c["folder"]
+        sc = snap_categories.get(source, {})
         lines.append(
             "INSERT INTO dbo.MonitoringProgramCategory (MonitoringProgramCategoryID, MonitoringProgramCategoryName, Folder, ThemeColor, SortOrder, Blurb, CategoryDescription, IconName) "
             f"VALUES ({c['thresholdCategoryId']}, {q(c['name'])}, {q(c['folder'])}, {q(c['themeColor'])}, {ci * 10}, "
-            f"{q(blurbs.get(c['folder']) or c.get('blurb'))}, {q(sc.get('description') or c.get('goal'))}, {q(sc.get('apiName') or c.get('icon'))});"
+            f"{q(blurbs.get(source) or c.get('blurb'))}, {q(sc.get('description') or c.get('goal'))}, {q(sc.get('apiName') or c.get('icon'))});"
         )
         for p in c["programs"]:
             desc, appr = text(p.get("description")), text(p.get("approach"))

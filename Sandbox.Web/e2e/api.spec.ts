@@ -273,6 +273,25 @@ test.describe('Sandbox.API contract', () => {
     );
   });
 
+  test('the categories follow the Draft Master List, and the regrouped pages sit under them', async ({ request }) => {
+    const categories = (await (await request.get('categories')).json()) as Category[];
+    const names = categories.map((category) => category.CategoryName);
+    for (const gone of ['Biodiversity', 'Housing and Economy', 'Demographics', 'Soil Conservation', 'Transportation and Sustainable Communities']) {
+      expect(names).not.toContain(gone);
+    }
+    const folders = categories.map((category) => category.Folder);
+    for (const folder of Object.values(seed.movedCategories)) expect(folders).toContain(folder);
+    expect(folders).not.toContain(seed.splitCategory);
+
+    const programs = (await (await request.get('monitoring-programs')).json()) as {
+      MonitoringProgramID: number;
+      CategoryName: string;
+    }[];
+    for (const [id, category] of Object.entries(seed.regrouped)) {
+      expect(programs.find((program) => program.MonitoringProgramID === Number(id))?.CategoryName, id).toBe(category);
+    }
+  });
+
   test('GET /monitoring-programs returns 90 programs in the documented shape', async ({
     request,
   }) => {

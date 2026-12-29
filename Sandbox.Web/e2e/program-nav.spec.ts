@@ -25,7 +25,7 @@ test.describe('Program page topic switcher', () => {
     await expect(panel(page).locator('.pnav__topic')).toHaveText('Air Quality');
     await expect(panel(page).locator('.pnav__link')).toHaveCount(seed.airQualityPrograms);
     await expect(current(page)).toHaveText('Ozone (O3)');
-    // The way out to every other topic is the home page, not a list of 14 categories here.
+    // The way out to every other topic is the home page, not a list of 15 categories here.
     await expect(panel(page).getByRole('link', { name: 'All topics' })).toHaveAttribute('href', /\/#categories$/);
   });
 

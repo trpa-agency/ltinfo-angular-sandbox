@@ -1,5 +1,5 @@
 {
-  "_about": "Category changes make-seed.py applies on top of the dashboard repo's programs.json. remove drops categories by folder; drop leaves programs out by id, wherever they come from (68 Socio-Economic, Nov. 12, 2026); add appends programs to kept categories, by folder; their programs are placed again under the new categories by id. A program entry is one of: {id} for a program from programs.json or LT Info (name overrides the LT Info name); {id, indicator} for a threshold indicator with no monitoring program, built from its Threshold Dashboard record, id 9600 plus its threshold indicator id; or {id, ltinfo: false, ...} written here, with description and approach as lists of paragraphs. Category ids from 11. relatedIndicators on an entry, and related (program id to LT Info indicator ids) for programs from programs.json, name the LT Info indicators whose pages on the other dashboards the program links to, besides the ones LT Info links it to. organizations gives short names for partners LT Info does not have. icon is a path in Sandbox.Web/public for categories the Threshold Dashboard has no icon for.",
+  "_about": "Category changes make-seed.py applies on top of the dashboard repo's programs.json. remove drops categories by folder; drop leaves programs out by id, wherever they come from (68 Socio-Economic, Nov. 12, 2026); add appends programs to kept categories, by folder; their programs are placed again under the new categories by id. A program entry is one of: {id} for a program from programs.json or LT Info (name overrides the LT Info name); {id, indicator} for a threshold indicator with no monitoring program, built from its Threshold Dashboard record, id 9600 plus its threshold indicator id; or {id, ltinfo: false, ...} written here, with description and approach as lists of paragraphs. Category ids from 11. relatedIndicators on an entry, and related (program id to LT Info indicator ids) for programs from programs.json, name the LT Info indicators whose pages on the other dashboards the program links to, besides the ones LT Info links it to. organizations gives short names for partners LT Info does not have. icon is a path in Sandbox.Web/public for categories the Threshold Dashboard has no icon for. rename gives a category of programs.json a new name and address, by its folder there; add still names the folder programs.json uses. The categories follow the Draft Master List of Dec. 11, 2026 (regrouped Dec. 29, 2026): Fisheries, Wildlife, and Uncommon and Sensitive Plants replace Biodiversity, Housing and Economy is part of Demographics and Socioeconomics, and Soil Conservation and Transportation and Sustainable Communities take the list's shorter names. Recreation, Scenic Resources, and Climate and Lake Conditions are not categories on the list; they stay until their pages are decided.",
   "_sources": "Forest Structure and Fire Dynamics: the Forest Health Threshold Standards Update story map collection (https://storymaps.arcgis.com/collections/d89adce0aa9047efb018e49a6f8eff87) for the standards and their background, and the monitoring approach sections of the ForestHealth repo's monitoring/forest-structure.html and monitoring/fire-dynamics.html. Biodiversity's goal joins the adopted Threshold Dashboard descriptions of the three categories it replaces (Vegetation Preservation, Fisheries, and Wildlife). Indicator pages: the Threshold Dashboard records at internalapi.laketahoeinfo.org/threshold-indicators/{id}. Added programs: the LT Info monitoring programs not in programs.json that have a monitoring approach, partners, and usually threshold indicators, reviewed Nov. 11, 2026. Left out: 67 Air Quality (umbrella of the five pollutant programs), 37 Infrastructure (empty), 75 bike ped test, 80 Effective Population (one line), 28 East Shore Parking Counts (no partners or indicators), and 31 Nearshore Resource Allocation Program (coordination umbrella). Demographics: the Tahoe Open Data demographics page (https://www.tahoeopendata.org/pages/demographics) for the text, its figures for the age, race, occupancy, and county income charts, and the Demographics map service (Demographic Summaries table and community change layer) for the rest. Affordable and Workforce Housing: TRPA Long Range Planning's parcel inventory, read from the copy behind the Housing Progress page (https://trpa-agency.github.io/Planning/LongRange/html/multifamily-housing.html) by tools/extract-housing-inventory.py. SMART Traffic Cameras: the Transportation_SMART feature service and the README, config.yaml, and metadata/field_descriptions.yaml of the SMART_Phase1 folder in TRPA's Transportation repository on GitHub (https://github.com/trpa-agency/Transportation/tree/main/SMART_Phase1) for how the data is collected and loaded, and for the event names. Calcium and eDNA Sampling: the Calcium_Sites, Calcium_Survey, and eDNA_Samples map services; the site names on its calcium chart were read from Calcium_Sites on Nov. 13, 2026. Visitation and Lodging: the Occupancy Rates table of the Transportation_Planning map service and the Visitation Numbers table of the Demographics map service; the Campground Visitation table is left out, because most of its 2022 values repeat a 2018 estimate. Transit Ridership: table 131 (Transit Monthly Ridership by Route) of the LTinfo_Climate_Resilience_Dashboard map service; the service directory has no description of it, so who runs each service and when TART Connect and Lake Link started are from the operators' public information and the first month each column holds a value. Travel Mode Share: table 136 (Mode Share) of the same service, also undescribed; what the survey, Replica, and LOCUS rows count is read from the table's own values and is not confirmed with TRPA transportation staff. Effective Population: table 27 (Average Daily People) of the DataDownloader_Transportation map service and its description in the service directory, which names Placer.ai; what happened in April 2020 and September 2021 is general knowledge, not in the table. Bicycle and Pedestrian Network: layers 3 and 4 of the same service and their descriptions, and the description of layer 22 for the proposed classes. Forest Plot Network: the plot-network-design folder of TRPA's ForestHealth repository on GitHub, read by tools/extract-plot-network-design.py from config.yaml, with the design decisions from docs/SAMPLE-DESIGN-2026-10-19.md (https://github.com/trpa-agency/ForestHealth/blob/main/plot-network-design/docs/SAMPLE-DESIGN-2026-10-19.md). No plot coordinates are published: the site list is not final until the field contract is signed.",
   "remove": [
     "fisheries",
@@ -9,6 +9,10 @@
   "drop": [
     68
   ],
+  "rename": {
+    "soil-conservation": { "name": "Soils", "folder": "soils" },
+    "transportation-and-sustainable-communities": { "name": "Transportation", "folder": "transportation" }
+  },
   "organizations": {
     "Tahoe Fire and Fuels Team": "TFFT",
     "Reno-Sparks Convention and Visitors Authority": "RSCVA",
@@ -465,33 +469,6 @@
           "site": "Site",
           "where": "Pollutant = 'NO2'",
           "unit": "station"
-        }
-      },
-      {
-        "id": 40,
-        "name": "Winter Traffic Volume, Presidents' Weekend",
-        "template": "charts",
-        "measures": [
-          {
-            "title": "Presidents' Weekend traffic volume",
-            "sub": "Average daily traffic over Presidents' Weekend at the Park Avenue count site in South Lake Tahoe. The threshold is a ceiling of 24,000 vehicles.",
-            "layer": 97,
-            "x": "Year",
-            "y": "Value",
-            "yName": "Vehicles",
-            "yLabel": "Vehicles per day",
-            "type": "bar",
-            "standard": {
-              "field": "Threshold",
-              "label": "Threshold"
-            },
-            "span": "span-12"
-          }
-        ],
-        "sitesLayer": {
-          "layer": 105,
-          "name": "id",
-          "unit": "count site"
         }
       }
     ],
@@ -1375,6 +1352,33 @@
             "orientation": "h"
           }
         ]
+      },
+      {
+        "id": 40,
+        "name": "Winter Traffic Volume, Presidents' Weekend",
+        "template": "charts",
+        "measures": [
+          {
+            "title": "Presidents' Weekend traffic volume",
+            "sub": "Average daily traffic over Presidents' Weekend at the Park Avenue count site in South Lake Tahoe. The threshold is a ceiling of 24,000 vehicles.",
+            "layer": 97,
+            "x": "Year",
+            "y": "Value",
+            "yName": "Vehicles",
+            "yLabel": "Vehicles per day",
+            "type": "bar",
+            "standard": {
+              "field": "Threshold",
+              "label": "Threshold"
+            },
+            "span": "span-12"
+          }
+        ],
+        "sitesLayer": {
+          "layer": 105,
+          "name": "id",
+          "unit": "count site"
+        }
       }
     ],
     "soil-conservation": [
@@ -1940,7 +1944,7 @@
       "name": "Forest Structure",
       "folder": "forest-structure",
       "themeColor": "#415414",
-      "blurb": "Seral stage, canopy cover, and stand density of the conifer forest.",
+      "blurb": "Seral stage, canopy cover, and stand density of the conifer forest, and the vegetation communities around it.",
       "goal": "Restore a balanced mosaic of forest ages, from young trees to old growth, and of open and closed canopies, and keep stands at densities that leave forests less vulnerable to drought, insects, disease, and severe wildfire.",
       "icon": "category-icons/ForestStructure-white-icon.svg",
       "programs": [
@@ -2777,6 +2781,346 @@
               "span": "span-12"
             }
           ]
+        },
+        {
+          "id": 17,
+          "name": "Vegetation Type",
+          "template": "charts",
+          "measures": [
+            {
+              "title": "Undisturbed acres by vegetation community",
+              "sub": "Acres of each vegetation community outside developed land, from the 2010 vegetation map.",
+              "layer": 91,
+              "where": "Development = 'Undeveloped' AND TRPA_VegType <> ''",
+              "x": "TRPA_VegType",
+              "xType": "category",
+              "xLabel": "Vegetation community",
+              "y": "SUM_Acres",
+              "stat": "sum",
+              "yName": "Acres",
+              "yLabel": "Acres",
+              "type": "bar",
+              "orientation": "h",
+              "sort": "desc",
+              "span": "span-12"
+            },
+            {
+              "title": "Habitat types within each community",
+              "sub": "Undisturbed acres of each California Wildlife Habitat Relationships type within each community (2010).",
+              "layer": 91,
+              "where": "Development = 'Undeveloped' AND TRPA_VegType <> ''",
+              "x": "TRPA_VegType",
+              "xType": "category",
+              "xLabel": "Vegetation community",
+              "y": "SUM_Acres",
+              "stat": "sum",
+              "seriesBy": "WHRTYPE",
+              "seriesLabel": "Habitat type",
+              "seriesNames": {
+                "ADS": "Alpine dwarf shrub",
+                "MCP": "Montane chaparral",
+                "ASP": "Aspen",
+                "MHC": "Montane hardwood-conifer",
+                "MRI": "Montane riparian",
+                "PGS": "Perennial grassland",
+                "WTM": "Wet meadow",
+                "EPN": "Eastside pine",
+                "JPN": "Jeffrey pine",
+                "LPN": "Lodgepole pine",
+                "SMC": "Sierran mixed conifer",
+                "WFR": "White fir",
+                "RFR": "Red fir",
+                "JUN": "Juniper",
+                "SCN": "Subalpine conifer",
+                "BAR": "Barren",
+                "BBR": "Bitterbrush",
+                "LSG": "Low sage",
+                "SGB": "Sagebrush",
+                "LAC": "Lacustrine"
+              },
+              "yLabel": "Acres",
+              "type": "stacked",
+              "orientation": "h",
+              "span": "span-12"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "Meadow and Wetland Vegetation",
+          "template": "charts",
+          "measures": [
+            {
+              "title": "Meadow and wetland acres",
+              "sub": "Undisturbed and disturbed acres (2010), with the minimum of 4 percent of undisturbed vegetation (6,858 acres).",
+              "layer": 91,
+              "where": "TRPA_VegType IN ('Meadow','Wetland')",
+              "x": "Development",
+              "xType": "category",
+              "xLabel": "Condition",
+              "y": "SUM_Acres",
+              "stat": "sum",
+              "seriesBy": "TRPA_VegType",
+              "seriesLabel": "Type",
+              "yLabel": "Acres",
+              "type": "stacked",
+              "standard": {
+                "value": 6857.5,
+                "label": "Threshold minimum"
+              }
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "Deciduous Riparian Vegetation",
+          "template": "charts",
+          "measures": [
+            {
+              "title": "Deciduous riparian acres",
+              "sub": "Undisturbed and disturbed acres by habitat type (2010), with the minimum of 4 percent of undisturbed vegetation (6,858 acres).",
+              "layer": 91,
+              "where": "TRPA_VegType = 'Deciduous Riparian'",
+              "x": "Development",
+              "xType": "category",
+              "xLabel": "Condition",
+              "y": "SUM_Acres",
+              "stat": "sum",
+              "seriesBy": "WHRTYPE",
+              "seriesLabel": "Habitat type",
+              "seriesNames": {
+                "ADS": "Alpine dwarf shrub",
+                "MCP": "Montane chaparral",
+                "ASP": "Aspen",
+                "MHC": "Montane hardwood-conifer",
+                "MRI": "Montane riparian",
+                "PGS": "Perennial grassland",
+                "WTM": "Wet meadow",
+                "EPN": "Eastside pine",
+                "JPN": "Jeffrey pine",
+                "LPN": "Lodgepole pine",
+                "SMC": "Sierran mixed conifer",
+                "WFR": "White fir",
+                "RFR": "Red fir",
+                "JUN": "Juniper",
+                "SCN": "Subalpine conifer",
+                "BAR": "Barren",
+                "BBR": "Bitterbrush",
+                "LSG": "Low sage",
+                "SGB": "Sagebrush",
+                "LAC": "Lacustrine"
+              },
+              "yLabel": "Acres",
+              "type": "stacked",
+              "standard": {
+                "value": 6857.5,
+                "label": "Threshold minimum"
+              }
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "Shrub Abundance",
+          "template": "charts",
+          "measures": [
+            {
+              "title": "Shrub acres",
+              "sub": "Undisturbed and disturbed acres by habitat type (2010), with the maximum of 25 percent of undisturbed vegetation (42,860 acres).",
+              "layer": 91,
+              "where": "TRPA_VegType = 'Shrub'",
+              "x": "Development",
+              "xType": "category",
+              "xLabel": "Condition",
+              "y": "SUM_Acres",
+              "stat": "sum",
+              "seriesBy": "WHRTYPE",
+              "seriesLabel": "Habitat type",
+              "seriesNames": {
+                "ADS": "Alpine dwarf shrub",
+                "MCP": "Montane chaparral",
+                "ASP": "Aspen",
+                "MHC": "Montane hardwood-conifer",
+                "MRI": "Montane riparian",
+                "PGS": "Perennial grassland",
+                "WTM": "Wet meadow",
+                "EPN": "Eastside pine",
+                "JPN": "Jeffrey pine",
+                "LPN": "Lodgepole pine",
+                "SMC": "Sierran mixed conifer",
+                "WFR": "White fir",
+                "RFR": "Red fir",
+                "JUN": "Juniper",
+                "SCN": "Subalpine conifer",
+                "BAR": "Barren",
+                "BBR": "Bitterbrush",
+                "LSG": "Low sage",
+                "SGB": "Sagebrush",
+                "LAC": "Lacustrine"
+              },
+              "yLabel": "Acres",
+              "type": "stacked",
+              "standard": {
+                "value": 42859.5,
+                "label": "Threshold maximum"
+              }
+            }
+          ]
+        },
+        {
+          "id": 9682,
+          "indicator": 82,
+          "name": "Stream Environment Zone Vegetation",
+          "template": "map",
+          "measures": [
+            {
+              "title": "Riparian, meadow, and wetland acres by condition",
+              "sub": "Undisturbed and disturbed acres of each community (2010).",
+              "layer": 91,
+              "where": "TRPA_VegType IN ('Deciduous Riparian','Meadow','Wetland')",
+              "x": "TRPA_VegType",
+              "xType": "category",
+              "xLabel": "Community",
+              "y": "SUM_Acres",
+              "stat": "sum",
+              "seriesBy": "Development",
+              "seriesLabel": "Condition",
+              "yLabel": "Acres",
+              "type": "stacked"
+            },
+            {
+              "title": "SEZ acres restored by project year",
+              "sub": "Acres of stream environment zone restored by completed projects, by year.",
+              "layer": 77,
+              "x": "YearCompleted",
+              "y": "AcresRestored",
+              "stat": "sum",
+              "yName": "Acres restored",
+              "yLabel": "Acres",
+              "type": "bar"
+            }
+          ],
+          "mapLayer": {
+            "service": "https://maps.trpa.org/server/rest/services/SEZ_Viewer_Base_Data/MapServer",
+            "layer": 7,
+            "title": "Riparian areas",
+            "unit": "riparian area",
+            "unitPlural": "Riparian areas",
+            "name": "Class_name",
+            "countAsSites": false,
+            "meta": [
+              {
+                "field": "Acres",
+                "suffix": " acres"
+              }
+            ],
+            "fields": [
+              {
+                "field": "Acres",
+                "label": "Acres"
+              }
+            ]
+          },
+          "overlays": [
+            {
+              "service": "https://maps.trpa.org/server/rest/services/DataDownloader_SoilsandHydro/MapServer",
+              "layer": 42,
+              "title": "Aspen stands (USFS)",
+              "name": "Acres",
+              "geometry": "fill",
+              "color": "var(--mon-stevens4-4)",
+              "fields": [
+                {
+                  "field": "Acres",
+                  "label": "Acres"
+                }
+              ]
+            },
+            {
+              "service": "https://maps.trpa.org/server/rest/services/DataDownloader_SoilsandHydro/MapServer",
+              "layer": 40,
+              "title": "Meadows (UC Davis and USFS)",
+              "name": "ID",
+              "geometry": "fill",
+              "color": "var(--mon-stevens4-2)",
+              "fields": [
+                {
+                  "field": "AREA_ACRE",
+                  "label": "Acres"
+                }
+              ]
+            },
+            {
+              "service": "https://maps.trpa.org/server/rest/services/DataDownloader_SoilsandHydro/MapServer",
+              "layer": 41,
+              "title": "Fens (USFS)",
+              "name": "LOCATION_N",
+              "geometry": "fill",
+              "color": "var(--mon-stevens4-1)",
+              "fields": [
+                {
+                  "field": "PERC_FEN",
+                  "label": "Percent fen"
+                },
+                {
+                  "field": "DESCRIPTIO",
+                  "label": "Description"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 9683,
+          "indicator": 83,
+          "name": "Native Vegetation and Land Capability",
+          "template": "charts",
+          "measures": [
+            {
+              "title": "Land capability district acres",
+              "sub": "Acres in each land capability district (NRCS 2007 mapping).",
+              "service": "https://maps.trpa.org/server/rest/services/Soils_and_Land_Capability/MapServer",
+              "layer": 6,
+              "where": "Land_Capab <> ' '",
+              "x": "Land_Capab",
+              "xType": "category",
+              "xLabel": "Land capability district",
+              "y": "GISAcre",
+              "stat": "sum",
+              "yName": "Acres",
+              "yLabel": "Acres",
+              "type": "bar"
+            },
+            {
+              "title": "Impervious cover by land capability district, 2019",
+              "sub": "Acres of impervious surface in each district, by surface type.",
+              "layer": 81,
+              "where": "Feature IS NOT NULL AND Land_Capab IS NOT NULL",
+              "x": "Land_Capab",
+              "xType": "category",
+              "xLabel": "Land capability district",
+              "y": "GISAcre",
+              "stat": "sum",
+              "seriesBy": "Feature",
+              "seriesLabel": "Surface",
+              "yLabel": "Acres",
+              "type": "stacked"
+            },
+            {
+              "title": "Coverage allowed under Bailey (1974) coefficients",
+              "sub": "District acres times the Bailey coverage coefficient for each district.",
+              "layer": 81,
+              "where": "Land_Capab IS NOT NULL",
+              "x": "Land_Capab",
+              "xType": "category",
+              "xLabel": "Land capability district",
+              "y": "GISAcre * Bailey_Co",
+              "stat": "sum",
+              "yName": "Allowed acres",
+              "yLabel": "Acres",
+              "type": "bar"
+            }
+          ]
         }
       ]
     },
@@ -3083,13 +3427,454 @@
       ]
     },
     {
-      "id": 13,
-      "name": "Biodiversity",
-      "folder": "biodiversity",
+      "id": 2,
+      "name": "Fisheries",
+      "folder": "fisheries",
+      "themeColor": "#B94F41",
+      "blurb": "Stream habitat and fish populations.",
+      "goal": "Maintain and improve the condition of stream habitat, prevent diversions of stream flows, and achieve nearly 6,000 acres of excellent lake habitat.",
+      "icon": "Fisheries",
+      "programs": [
+        {
+          "id": 63
+        },
+        {
+          "id": 32,
+          "name": "Stream Habitat Condition",
+          "template": "map",
+          "measures": [
+            {
+              "title": "Stream miles by rating",
+              "sub": "Miles of stream in each habitat condition rating, by rating year.",
+              "layer": 32,
+              "x": "Final_Rating",
+              "xType": "category",
+              "xLabel": "Rating",
+              "y": "Stream_Miles",
+              "stat": "sum",
+              "yLabel": "Stream miles",
+              "type": "bar",
+              "seriesBy": "Rating_Year",
+              "seriesLabel": "Rating year"
+            },
+            {
+              "title": "Streams by condition class",
+              "sub": "Share of sampled streams in each CSCI condition class, by sampling period.",
+              "layer": 83,
+              "x": "Year",
+              "xType": "category",
+              "xLabel": "Period",
+              "y": "Value",
+              "yLabel": "Share of streams",
+              "format": ".0%",
+              "type": "stacked",
+              "seriesBy": "Condition_Class",
+              "seriesLabel": "Condition class"
+            }
+          ],
+          "mapLayer": {
+            "layer": 32,
+            "title": "Stream habitat condition",
+            "unit": "stream reach",
+            "unitPlural": "Stream reaches",
+            "name": "Assessment",
+            "colorBy": "Final_Rating",
+            "colorByLabel": "Rating",
+            "colors": {
+              "A": "var(--mon-chlorophyll-6)",
+              "B": "var(--mon-chlorophyll-5)",
+              "C": "var(--mon-chlorophyll-3)",
+              "D": "var(--mon-chlorophyll-2)",
+              "Not Assessed": "var(--color-content-disabled)"
+            },
+            "pick": "Rating_Year",
+            "pickLabel": "Rating year",
+            "meta": [
+              {
+                "field": "Stream_Miles",
+                "suffix": " miles"
+              }
+            ],
+            "fields": [
+              {
+                "field": "Final_Rating",
+                "label": "Rating"
+              },
+              {
+                "field": "Stream_Condition",
+                "label": "Condition"
+              },
+              {
+                "field": "Stream_Miles",
+                "label": "Miles"
+              },
+              {
+                "field": "Ownership",
+                "label": "Owner"
+              }
+            ]
+          }
+        },
+        {
+          "id": 27,
+          "template": "charts",
+          "measures": [
+            {
+              "title": "Lake Tahoe fish habitat by type",
+              "sub": "Acres of nearshore fish habitat by type, from 2015 mapping. Feed and cover plus spawning habitat count as excellent habitat; the standard is 5,948 acres.",
+              "layer": 104,
+              "x": "Habitat2015",
+              "xType": "category",
+              "xLabel": "Habitat type",
+              "xNames": {
+                "1": "Marginal",
+                "2": "Feed and cover",
+                "3": "Spawning"
+              },
+              "y": "Acres",
+              "stat": "sum",
+              "yName": "Acres",
+              "yLabel": "Acres",
+              "type": "bar"
+            },
+            {
+              "title": "Lakebed substrate",
+              "sub": "Acres of each lakebed substrate type in the nearshore, from 2015 mapping.",
+              "layer": 104,
+              "x": "Substrate2015",
+              "xType": "category",
+              "xLabel": "Substrate",
+              "xNames": {
+                "1": "Sand",
+                "2": "Cobble",
+                "3": "Boulder",
+                "4": "Sand, cobble, and boulder",
+                "5": "Gravel to large boulder",
+                "6": "Cobble, boulder, and bedrock",
+                "7": "Periphyton",
+                "11": "Gravel",
+                "13": "Gravel to small boulder"
+              },
+              "y": "Acres",
+              "stat": "sum",
+              "yLabel": "Acres",
+              "type": "bar",
+              "orientation": "h",
+              "sort": "desc"
+            }
+          ]
+        },
+        {
+          "id": 74,
+          "name": "Lahontan Cutthroat Trout Recovery"
+        },
+        {
+          "id": 9621,
+          "indicator": 21,
+          "name": "Instream Flow"
+        },
+        {
+          "id": 9622,
+          "indicator": 22,
+          "name": "Stream Intakes Diverted to Lake Sources",
+          "template": "map",
+          "sitesLayer": {
+            "service": "https://maps.trpa.org/server/rest/services/Shoreline_Resources/MapServer",
+            "layer": 4,
+            "name": "SITE_NAME",
+            "code": "SID",
+            "status": "STATUS",
+            "unit": "intake"
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Wildlife",
+      "folder": "wildlife",
+      "themeColor": "#9E2220",
+      "blurb": "Special-interest species and their habitat.",
+      "goal": "Provide and protect suitable habitat for special interest species to maintain populations of special interest species.",
+      "icon": "Wildlife",
+      "programs": [
+        {
+          "id": 2,
+          "mapLayer": {
+            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Activity/MapServer",
+            "layer": 3,
+            "title": "Osprey nest buffers",
+            "unit": "nest",
+            "unitPlural": "Nests",
+            "name": "NEST_ID",
+            "countAsSites": false,
+            "colorBy": "NEST_STATUS",
+            "colorByLabel": "Nest status",
+            "colors": {
+              "Active, Successful": "var(--mon-stevens4-2)",
+              "Active, Not Successful": "var(--mon-stevens4-3)",
+              "Not Active, Not Successful": "var(--mon-stevens4-1)",
+              "Nest Gone": "var(--mon-stevens4-4)"
+            },
+            "pick": "Year",
+            "pickLabel": "Survey year",
+            "fields": [
+              {
+                "field": "NEST_STATUS",
+                "label": "Status"
+              },
+              {
+                "field": "Year",
+                "label": "Year"
+              }
+            ]
+          },
+          "template": "charts"
+        },
+        {
+          "id": 4,
+          "name": "Nesting Bald Eagle",
+          "mapLayer": {
+            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Activity/MapServer",
+            "layer": 0,
+            "title": "Bald eagle nest buffers",
+            "unit": "nest",
+            "unitPlural": "Nests",
+            "name": "Nest_Name",
+            "countAsSites": false,
+            "meta": [
+              {
+                "field": "Years_Active"
+              }
+            ],
+            "fields": [
+              {
+                "field": "Years_Active",
+                "label": "Years active"
+              },
+              {
+                "field": "Years_Reproductive",
+                "label": "Years reproductive"
+              }
+            ]
+          },
+          "template": "charts"
+        },
+        {
+          "id": 3,
+          "name": "Wintering Bald Eagle",
+          "template": "charts",
+          "measures": [
+            {
+              "title": "Wintering bald eagles",
+              "sub": "Bald eagles counted in the annual winter survey, with the threshold of 2.",
+              "layer": 96,
+              "where": "Wildlife_Species = 'Bald Eagle - winter'",
+              "x": "Year",
+              "y": "Total",
+              "yName": "Individuals",
+              "yLabel": "Individuals",
+              "type": "bar",
+              "span": "span-12",
+              "standard": {
+                "value": 2
+              }
+            }
+          ],
+          "mapLayer": {
+            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Habitat/MapServer",
+            "layer": 1,
+            "title": "Bald eagle winter habitat",
+            "unit": "habitat area",
+            "unitPlural": "Habitat areas",
+            "name": "WINTER_HABITAT",
+            "countAsSites": false,
+            "fields": [
+              {
+                "field": "WINTER_HABITAT",
+                "label": "Area"
+              }
+            ]
+          }
+        },
+        {
+          "id": 5,
+          "name": "Golden Eagle",
+          "template": "map",
+          "mapLayer": {
+            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Activity/MapServer",
+            "layer": 1,
+            "title": "Golden eagle nest buffers",
+            "unit": "nest buffer",
+            "unitPlural": "Nest buffers",
+            "name": "Species",
+            "list": false,
+            "countAsSites": false,
+            "fields": [
+              {
+                "field": "Buffer_Distance",
+                "label": "Buffer (m)"
+              }
+            ]
+          }
+        },
+        {
+          "id": 6,
+          "mapLayer": {
+            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Activity/MapServer",
+            "layer": 2,
+            "title": "Peregrine falcon nest buffers",
+            "unit": "nest",
+            "unitPlural": "Nests",
+            "name": "SITE_NAME",
+            "countAsSites": false,
+            "meta": [
+              {
+                "field": "Years_Used"
+              }
+            ],
+            "fields": [
+              {
+                "field": "Years_Used",
+                "label": "Years used"
+              }
+            ]
+          },
+          "template": "charts"
+        },
+        {
+          "id": 29,
+          "mapLayer": {
+            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Habitat/MapServer",
+            "layer": 0,
+            "title": "Goshawk threshold zones",
+            "unit": "territory",
+            "unitPlural": "Territories",
+            "name": "Territory",
+            "countAsSites": false,
+            "meta": [
+              {
+                "field": "Acres",
+                "suffix": " acres"
+              }
+            ],
+            "fields": [
+              {
+                "field": "Acres",
+                "label": "Acres"
+              }
+            ]
+          }
+        },
+        {
+          "id": 7,
+          "mapLayer": {
+            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Habitat/MapServer",
+            "layer": 2,
+            "title": "Waterfowl habitat",
+            "unit": "site",
+            "unitPlural": "Sites",
+            "name": "NAME",
+            "countAsSites": false,
+            "fields": [
+              {
+                "field": "NAME",
+                "label": "Site"
+              }
+            ]
+          }
+        },
+        {
+          "id": 9765,
+          "indicator": 165,
+          "name": "Deer Disturbance-Free Zone",
+          "template": "map",
+          "measures": [
+            {
+              "title": "Fawning habitat by vegetation type",
+              "sub": "Acres of mapped deer fawning habitat (1996), the disturbance-free zone, by vegetation type.",
+              "layer": 45,
+              "x": "WHRTYPE",
+              "xType": "category",
+              "xLabel": "Vegetation type",
+              "xNames": {
+                "KMC": "Klamath mixed conifer",
+                "JPN": "Jeffrey pine",
+                "WFR": "White fir",
+                "LPN": "Lodgepole pine",
+                "RFR": "Red fir",
+                "SCN": "Subalpine conifer"
+              },
+              "y": "ACRES",
+              "stat": "sum",
+              "yName": "Acres",
+              "yLabel": "Acres",
+              "type": "bar",
+              "orientation": "h",
+              "sort": "desc"
+            }
+          ],
+          "mapLayer": {
+            "layer": 45,
+            "title": "Deer fawning habitat",
+            "unit": "habitat area",
+            "unitPlural": "Habitat areas",
+            "name": "WHRTYPE",
+            "list": false,
+            "countAsSites": false,
+            "fields": [
+              {
+                "field": "WHRTYPE",
+                "label": "Habitat type"
+              },
+              {
+                "field": "ACRES",
+                "label": "Acres"
+              },
+              {
+                "field": "SUITBILTY",
+                "label": "Suitability"
+              }
+            ]
+          }
+        },
+        {
+          "id": 9756,
+          "indicator": 156,
+          "name": "Riparian Habitat",
+          "template": "context",
+          "mapLayer": {
+            "service": "https://maps.trpa.org/server/rest/services/SEZ_Viewer_Base_Data/MapServer",
+            "layer": 7,
+            "title": "Riparian areas",
+            "unit": "riparian area",
+            "unitPlural": "Riparian areas",
+            "name": "Class_name",
+            "countAsSites": false,
+            "meta": [
+              {
+                "field": "Acres",
+                "suffix": " acres"
+              }
+            ],
+            "fields": [
+              {
+                "field": "Acres",
+                "label": "Acres"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Uncommon and Sensitive Plants",
+      "folder": "uncommon-and-sensitive-plants",
       "themeColor": "#4A6118",
-      "blurb": "Sensitive and uncommon plants, native vegetation, fish, and special interest wildlife.",
-      "goal": "Maintain vegetation community richness and diversity, preserve uncommon plant communities and sustainable populations of sensitive plants, maintain and improve stream and lake fish habitat, and provide and protect suitable habitat for special interest species.",
-      "icon": "category-icons/Biodiversity-white-icon.svg",
+      "blurb": "Tahoe yellow cress, other sensitive plants, and uncommon plant communities.",
+      "goal": "Preserve the Region's uncommon plant communities, including deep water plants, and maintain sustainable populations of its sensitive plants.",
+      "icon": "category-icons/UncommonAndSensitivePlants-white-icon.svg",
       "programs": [
         {
           "id": 39
@@ -4334,775 +5119,16 @@
               ]
             }
           ]
-        },
-        {
-          "id": 17,
-          "name": "Vegetation Type",
-          "template": "charts",
-          "measures": [
-            {
-              "title": "Undisturbed acres by vegetation community",
-              "sub": "Acres of each vegetation community outside developed land, from the 2010 vegetation map.",
-              "layer": 91,
-              "where": "Development = 'Undeveloped' AND TRPA_VegType <> ''",
-              "x": "TRPA_VegType",
-              "xType": "category",
-              "xLabel": "Vegetation community",
-              "y": "SUM_Acres",
-              "stat": "sum",
-              "yName": "Acres",
-              "yLabel": "Acres",
-              "type": "bar",
-              "orientation": "h",
-              "sort": "desc",
-              "span": "span-12"
-            },
-            {
-              "title": "Habitat types within each community",
-              "sub": "Undisturbed acres of each California Wildlife Habitat Relationships type within each community (2010).",
-              "layer": 91,
-              "where": "Development = 'Undeveloped' AND TRPA_VegType <> ''",
-              "x": "TRPA_VegType",
-              "xType": "category",
-              "xLabel": "Vegetation community",
-              "y": "SUM_Acres",
-              "stat": "sum",
-              "seriesBy": "WHRTYPE",
-              "seriesLabel": "Habitat type",
-              "seriesNames": {
-                "ADS": "Alpine dwarf shrub",
-                "MCP": "Montane chaparral",
-                "ASP": "Aspen",
-                "MHC": "Montane hardwood-conifer",
-                "MRI": "Montane riparian",
-                "PGS": "Perennial grassland",
-                "WTM": "Wet meadow",
-                "EPN": "Eastside pine",
-                "JPN": "Jeffrey pine",
-                "LPN": "Lodgepole pine",
-                "SMC": "Sierran mixed conifer",
-                "WFR": "White fir",
-                "RFR": "Red fir",
-                "JUN": "Juniper",
-                "SCN": "Subalpine conifer",
-                "BAR": "Barren",
-                "BBR": "Bitterbrush",
-                "LSG": "Low sage",
-                "SGB": "Sagebrush",
-                "LAC": "Lacustrine"
-              },
-              "yLabel": "Acres",
-              "type": "stacked",
-              "orientation": "h",
-              "span": "span-12"
-            }
-          ]
-        },
-        {
-          "id": 18,
-          "name": "Meadow and Wetland Vegetation",
-          "template": "charts",
-          "measures": [
-            {
-              "title": "Meadow and wetland acres",
-              "sub": "Undisturbed and disturbed acres (2010), with the minimum of 4 percent of undisturbed vegetation (6,858 acres).",
-              "layer": 91,
-              "where": "TRPA_VegType IN ('Meadow','Wetland')",
-              "x": "Development",
-              "xType": "category",
-              "xLabel": "Condition",
-              "y": "SUM_Acres",
-              "stat": "sum",
-              "seriesBy": "TRPA_VegType",
-              "seriesLabel": "Type",
-              "yLabel": "Acres",
-              "type": "stacked",
-              "standard": {
-                "value": 6857.5,
-                "label": "Threshold minimum"
-              }
-            }
-          ]
-        },
-        {
-          "id": 19,
-          "name": "Deciduous Riparian Vegetation",
-          "template": "charts",
-          "measures": [
-            {
-              "title": "Deciduous riparian acres",
-              "sub": "Undisturbed and disturbed acres by habitat type (2010), with the minimum of 4 percent of undisturbed vegetation (6,858 acres).",
-              "layer": 91,
-              "where": "TRPA_VegType = 'Deciduous Riparian'",
-              "x": "Development",
-              "xType": "category",
-              "xLabel": "Condition",
-              "y": "SUM_Acres",
-              "stat": "sum",
-              "seriesBy": "WHRTYPE",
-              "seriesLabel": "Habitat type",
-              "seriesNames": {
-                "ADS": "Alpine dwarf shrub",
-                "MCP": "Montane chaparral",
-                "ASP": "Aspen",
-                "MHC": "Montane hardwood-conifer",
-                "MRI": "Montane riparian",
-                "PGS": "Perennial grassland",
-                "WTM": "Wet meadow",
-                "EPN": "Eastside pine",
-                "JPN": "Jeffrey pine",
-                "LPN": "Lodgepole pine",
-                "SMC": "Sierran mixed conifer",
-                "WFR": "White fir",
-                "RFR": "Red fir",
-                "JUN": "Juniper",
-                "SCN": "Subalpine conifer",
-                "BAR": "Barren",
-                "BBR": "Bitterbrush",
-                "LSG": "Low sage",
-                "SGB": "Sagebrush",
-                "LAC": "Lacustrine"
-              },
-              "yLabel": "Acres",
-              "type": "stacked",
-              "standard": {
-                "value": 6857.5,
-                "label": "Threshold minimum"
-              }
-            }
-          ]
-        },
-        {
-          "id": 20,
-          "name": "Shrub Abundance",
-          "template": "charts",
-          "measures": [
-            {
-              "title": "Shrub acres",
-              "sub": "Undisturbed and disturbed acres by habitat type (2010), with the maximum of 25 percent of undisturbed vegetation (42,860 acres).",
-              "layer": 91,
-              "where": "TRPA_VegType = 'Shrub'",
-              "x": "Development",
-              "xType": "category",
-              "xLabel": "Condition",
-              "y": "SUM_Acres",
-              "stat": "sum",
-              "seriesBy": "WHRTYPE",
-              "seriesLabel": "Habitat type",
-              "seriesNames": {
-                "ADS": "Alpine dwarf shrub",
-                "MCP": "Montane chaparral",
-                "ASP": "Aspen",
-                "MHC": "Montane hardwood-conifer",
-                "MRI": "Montane riparian",
-                "PGS": "Perennial grassland",
-                "WTM": "Wet meadow",
-                "EPN": "Eastside pine",
-                "JPN": "Jeffrey pine",
-                "LPN": "Lodgepole pine",
-                "SMC": "Sierran mixed conifer",
-                "WFR": "White fir",
-                "RFR": "Red fir",
-                "JUN": "Juniper",
-                "SCN": "Subalpine conifer",
-                "BAR": "Barren",
-                "BBR": "Bitterbrush",
-                "LSG": "Low sage",
-                "SGB": "Sagebrush",
-                "LAC": "Lacustrine"
-              },
-              "yLabel": "Acres",
-              "type": "stacked",
-              "standard": {
-                "value": 42859.5,
-                "label": "Threshold maximum"
-              }
-            }
-          ]
-        },
-        {
-          "id": 9682,
-          "indicator": 82,
-          "name": "Stream Environment Zone Vegetation",
-          "template": "map",
-          "measures": [
-            {
-              "title": "Riparian, meadow, and wetland acres by condition",
-              "sub": "Undisturbed and disturbed acres of each community (2010).",
-              "layer": 91,
-              "where": "TRPA_VegType IN ('Deciduous Riparian','Meadow','Wetland')",
-              "x": "TRPA_VegType",
-              "xType": "category",
-              "xLabel": "Community",
-              "y": "SUM_Acres",
-              "stat": "sum",
-              "seriesBy": "Development",
-              "seriesLabel": "Condition",
-              "yLabel": "Acres",
-              "type": "stacked"
-            },
-            {
-              "title": "SEZ acres restored by project year",
-              "sub": "Acres of stream environment zone restored by completed projects, by year.",
-              "layer": 77,
-              "x": "YearCompleted",
-              "y": "AcresRestored",
-              "stat": "sum",
-              "yName": "Acres restored",
-              "yLabel": "Acres",
-              "type": "bar"
-            }
-          ],
-          "mapLayer": {
-            "service": "https://maps.trpa.org/server/rest/services/SEZ_Viewer_Base_Data/MapServer",
-            "layer": 7,
-            "title": "Riparian areas",
-            "unit": "riparian area",
-            "unitPlural": "Riparian areas",
-            "name": "Class_name",
-            "countAsSites": false,
-            "meta": [
-              {
-                "field": "Acres",
-                "suffix": " acres"
-              }
-            ],
-            "fields": [
-              {
-                "field": "Acres",
-                "label": "Acres"
-              }
-            ]
-          },
-          "overlays": [
-            {
-              "service": "https://maps.trpa.org/server/rest/services/DataDownloader_SoilsandHydro/MapServer",
-              "layer": 42,
-              "title": "Aspen stands (USFS)",
-              "name": "Acres",
-              "geometry": "fill",
-              "color": "var(--mon-stevens4-4)",
-              "fields": [
-                {
-                  "field": "Acres",
-                  "label": "Acres"
-                }
-              ]
-            },
-            {
-              "service": "https://maps.trpa.org/server/rest/services/DataDownloader_SoilsandHydro/MapServer",
-              "layer": 40,
-              "title": "Meadows (UC Davis and USFS)",
-              "name": "ID",
-              "geometry": "fill",
-              "color": "var(--mon-stevens4-2)",
-              "fields": [
-                {
-                  "field": "AREA_ACRE",
-                  "label": "Acres"
-                }
-              ]
-            },
-            {
-              "service": "https://maps.trpa.org/server/rest/services/DataDownloader_SoilsandHydro/MapServer",
-              "layer": 41,
-              "title": "Fens (USFS)",
-              "name": "LOCATION_N",
-              "geometry": "fill",
-              "color": "var(--mon-stevens4-1)",
-              "fields": [
-                {
-                  "field": "PERC_FEN",
-                  "label": "Percent fen"
-                },
-                {
-                  "field": "DESCRIPTIO",
-                  "label": "Description"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": 9683,
-          "indicator": 83,
-          "name": "Native Vegetation and Land Capability",
-          "template": "charts",
-          "measures": [
-            {
-              "title": "Land capability district acres",
-              "sub": "Acres in each land capability district (NRCS 2007 mapping).",
-              "service": "https://maps.trpa.org/server/rest/services/Soils_and_Land_Capability/MapServer",
-              "layer": 6,
-              "where": "Land_Capab <> ' '",
-              "x": "Land_Capab",
-              "xType": "category",
-              "xLabel": "Land capability district",
-              "y": "GISAcre",
-              "stat": "sum",
-              "yName": "Acres",
-              "yLabel": "Acres",
-              "type": "bar"
-            },
-            {
-              "title": "Impervious cover by land capability district, 2019",
-              "sub": "Acres of impervious surface in each district, by surface type.",
-              "layer": 81,
-              "where": "Feature IS NOT NULL AND Land_Capab IS NOT NULL",
-              "x": "Land_Capab",
-              "xType": "category",
-              "xLabel": "Land capability district",
-              "y": "GISAcre",
-              "stat": "sum",
-              "seriesBy": "Feature",
-              "seriesLabel": "Surface",
-              "yLabel": "Acres",
-              "type": "stacked"
-            },
-            {
-              "title": "Coverage allowed under Bailey (1974) coefficients",
-              "sub": "District acres times the Bailey coverage coefficient for each district.",
-              "layer": 81,
-              "where": "Land_Capab IS NOT NULL",
-              "x": "Land_Capab",
-              "xType": "category",
-              "xLabel": "Land capability district",
-              "y": "GISAcre * Bailey_Co",
-              "stat": "sum",
-              "yName": "Allowed acres",
-              "yLabel": "Acres",
-              "type": "bar"
-            }
-          ]
-        },
-        {
-          "id": 63
-        },
-        {
-          "id": 32,
-          "name": "Stream Habitat Condition",
-          "template": "map",
-          "measures": [
-            {
-              "title": "Stream miles by rating",
-              "sub": "Miles of stream in each habitat condition rating, by rating year.",
-              "layer": 32,
-              "x": "Final_Rating",
-              "xType": "category",
-              "xLabel": "Rating",
-              "y": "Stream_Miles",
-              "stat": "sum",
-              "yLabel": "Stream miles",
-              "type": "bar",
-              "seriesBy": "Rating_Year",
-              "seriesLabel": "Rating year"
-            },
-            {
-              "title": "Streams by condition class",
-              "sub": "Share of sampled streams in each CSCI condition class, by sampling period.",
-              "layer": 83,
-              "x": "Year",
-              "xType": "category",
-              "xLabel": "Period",
-              "y": "Value",
-              "yLabel": "Share of streams",
-              "format": ".0%",
-              "type": "stacked",
-              "seriesBy": "Condition_Class",
-              "seriesLabel": "Condition class"
-            }
-          ],
-          "mapLayer": {
-            "layer": 32,
-            "title": "Stream habitat condition",
-            "unit": "stream reach",
-            "unitPlural": "Stream reaches",
-            "name": "Assessment",
-            "colorBy": "Final_Rating",
-            "colorByLabel": "Rating",
-            "colors": {
-              "A": "var(--mon-chlorophyll-6)",
-              "B": "var(--mon-chlorophyll-5)",
-              "C": "var(--mon-chlorophyll-3)",
-              "D": "var(--mon-chlorophyll-2)",
-              "Not Assessed": "var(--color-content-disabled)"
-            },
-            "pick": "Rating_Year",
-            "pickLabel": "Rating year",
-            "meta": [
-              {
-                "field": "Stream_Miles",
-                "suffix": " miles"
-              }
-            ],
-            "fields": [
-              {
-                "field": "Final_Rating",
-                "label": "Rating"
-              },
-              {
-                "field": "Stream_Condition",
-                "label": "Condition"
-              },
-              {
-                "field": "Stream_Miles",
-                "label": "Miles"
-              },
-              {
-                "field": "Ownership",
-                "label": "Owner"
-              }
-            ]
-          }
-        },
-        {
-          "id": 27,
-          "template": "charts",
-          "measures": [
-            {
-              "title": "Lake Tahoe fish habitat by type",
-              "sub": "Acres of nearshore fish habitat by type, from 2015 mapping. Feed and cover plus spawning habitat count as excellent habitat; the standard is 5,948 acres.",
-              "layer": 104,
-              "x": "Habitat2015",
-              "xType": "category",
-              "xLabel": "Habitat type",
-              "xNames": {
-                "1": "Marginal",
-                "2": "Feed and cover",
-                "3": "Spawning"
-              },
-              "y": "Acres",
-              "stat": "sum",
-              "yName": "Acres",
-              "yLabel": "Acres",
-              "type": "bar"
-            },
-            {
-              "title": "Lakebed substrate",
-              "sub": "Acres of each lakebed substrate type in the nearshore, from 2015 mapping.",
-              "layer": 104,
-              "x": "Substrate2015",
-              "xType": "category",
-              "xLabel": "Substrate",
-              "xNames": {
-                "1": "Sand",
-                "2": "Cobble",
-                "3": "Boulder",
-                "4": "Sand, cobble, and boulder",
-                "5": "Gravel to large boulder",
-                "6": "Cobble, boulder, and bedrock",
-                "7": "Periphyton",
-                "11": "Gravel",
-                "13": "Gravel to small boulder"
-              },
-              "y": "Acres",
-              "stat": "sum",
-              "yLabel": "Acres",
-              "type": "bar",
-              "orientation": "h",
-              "sort": "desc"
-            }
-          ]
-        },
-        {
-          "id": 74,
-          "name": "Lahontan Cutthroat Trout Recovery"
-        },
-        {
-          "id": 9621,
-          "indicator": 21,
-          "name": "Instream Flow"
-        },
-        {
-          "id": 9622,
-          "indicator": 22,
-          "name": "Stream Intakes Diverted to Lake Sources",
-          "template": "map",
-          "sitesLayer": {
-            "service": "https://maps.trpa.org/server/rest/services/Shoreline_Resources/MapServer",
-            "layer": 4,
-            "name": "SITE_NAME",
-            "code": "SID",
-            "status": "STATUS",
-            "unit": "intake"
-          }
-        },
-        {
-          "id": 2,
-          "mapLayer": {
-            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Activity/MapServer",
-            "layer": 3,
-            "title": "Osprey nest buffers",
-            "unit": "nest",
-            "unitPlural": "Nests",
-            "name": "NEST_ID",
-            "countAsSites": false,
-            "colorBy": "NEST_STATUS",
-            "colorByLabel": "Nest status",
-            "colors": {
-              "Active, Successful": "var(--mon-stevens4-2)",
-              "Active, Not Successful": "var(--mon-stevens4-3)",
-              "Not Active, Not Successful": "var(--mon-stevens4-1)",
-              "Nest Gone": "var(--mon-stevens4-4)"
-            },
-            "pick": "Year",
-            "pickLabel": "Survey year",
-            "fields": [
-              {
-                "field": "NEST_STATUS",
-                "label": "Status"
-              },
-              {
-                "field": "Year",
-                "label": "Year"
-              }
-            ]
-          },
-          "template": "charts"
-        },
-        {
-          "id": 4,
-          "name": "Nesting Bald Eagle",
-          "mapLayer": {
-            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Activity/MapServer",
-            "layer": 0,
-            "title": "Bald eagle nest buffers",
-            "unit": "nest",
-            "unitPlural": "Nests",
-            "name": "Nest_Name",
-            "countAsSites": false,
-            "meta": [
-              {
-                "field": "Years_Active"
-              }
-            ],
-            "fields": [
-              {
-                "field": "Years_Active",
-                "label": "Years active"
-              },
-              {
-                "field": "Years_Reproductive",
-                "label": "Years reproductive"
-              }
-            ]
-          },
-          "template": "charts"
-        },
-        {
-          "id": 3,
-          "name": "Wintering Bald Eagle",
-          "template": "charts",
-          "measures": [
-            {
-              "title": "Wintering bald eagles",
-              "sub": "Bald eagles counted in the annual winter survey, with the threshold of 2.",
-              "layer": 96,
-              "where": "Wildlife_Species = 'Bald Eagle - winter'",
-              "x": "Year",
-              "y": "Total",
-              "yName": "Individuals",
-              "yLabel": "Individuals",
-              "type": "bar",
-              "span": "span-12",
-              "standard": {
-                "value": 2
-              }
-            }
-          ],
-          "mapLayer": {
-            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Habitat/MapServer",
-            "layer": 1,
-            "title": "Bald eagle winter habitat",
-            "unit": "habitat area",
-            "unitPlural": "Habitat areas",
-            "name": "WINTER_HABITAT",
-            "countAsSites": false,
-            "fields": [
-              {
-                "field": "WINTER_HABITAT",
-                "label": "Area"
-              }
-            ]
-          }
-        },
-        {
-          "id": 5,
-          "name": "Golden Eagle",
-          "template": "map",
-          "mapLayer": {
-            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Activity/MapServer",
-            "layer": 1,
-            "title": "Golden eagle nest buffers",
-            "unit": "nest buffer",
-            "unitPlural": "Nest buffers",
-            "name": "Species",
-            "list": false,
-            "countAsSites": false,
-            "fields": [
-              {
-                "field": "Buffer_Distance",
-                "label": "Buffer (m)"
-              }
-            ]
-          }
-        },
-        {
-          "id": 6,
-          "mapLayer": {
-            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Activity/MapServer",
-            "layer": 2,
-            "title": "Peregrine falcon nest buffers",
-            "unit": "nest",
-            "unitPlural": "Nests",
-            "name": "SITE_NAME",
-            "countAsSites": false,
-            "meta": [
-              {
-                "field": "Years_Used"
-              }
-            ],
-            "fields": [
-              {
-                "field": "Years_Used",
-                "label": "Years used"
-              }
-            ]
-          },
-          "template": "charts"
-        },
-        {
-          "id": 29,
-          "mapLayer": {
-            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Habitat/MapServer",
-            "layer": 0,
-            "title": "Goshawk threshold zones",
-            "unit": "territory",
-            "unitPlural": "Territories",
-            "name": "Territory",
-            "countAsSites": false,
-            "meta": [
-              {
-                "field": "Acres",
-                "suffix": " acres"
-              }
-            ],
-            "fields": [
-              {
-                "field": "Acres",
-                "label": "Acres"
-              }
-            ]
-          }
-        },
-        {
-          "id": 7,
-          "mapLayer": {
-            "service": "https://maps.trpa.org/server/rest/services/Wildlife_Habitat/MapServer",
-            "layer": 2,
-            "title": "Waterfowl habitat",
-            "unit": "site",
-            "unitPlural": "Sites",
-            "name": "NAME",
-            "countAsSites": false,
-            "fields": [
-              {
-                "field": "NAME",
-                "label": "Site"
-              }
-            ]
-          }
-        },
-        {
-          "id": 9765,
-          "indicator": 165,
-          "name": "Deer Disturbance-Free Zone",
-          "template": "map",
-          "measures": [
-            {
-              "title": "Fawning habitat by vegetation type",
-              "sub": "Acres of mapped deer fawning habitat (1996), the disturbance-free zone, by vegetation type.",
-              "layer": 45,
-              "x": "WHRTYPE",
-              "xType": "category",
-              "xLabel": "Vegetation type",
-              "xNames": {
-                "KMC": "Klamath mixed conifer",
-                "JPN": "Jeffrey pine",
-                "WFR": "White fir",
-                "LPN": "Lodgepole pine",
-                "RFR": "Red fir",
-                "SCN": "Subalpine conifer"
-              },
-              "y": "ACRES",
-              "stat": "sum",
-              "yName": "Acres",
-              "yLabel": "Acres",
-              "type": "bar",
-              "orientation": "h",
-              "sort": "desc"
-            }
-          ],
-          "mapLayer": {
-            "layer": 45,
-            "title": "Deer fawning habitat",
-            "unit": "habitat area",
-            "unitPlural": "Habitat areas",
-            "name": "WHRTYPE",
-            "list": false,
-            "countAsSites": false,
-            "fields": [
-              {
-                "field": "WHRTYPE",
-                "label": "Habitat type"
-              },
-              {
-                "field": "ACRES",
-                "label": "Acres"
-              },
-              {
-                "field": "SUITBILTY",
-                "label": "Suitability"
-              }
-            ]
-          }
-        },
-        {
-          "id": 9756,
-          "indicator": 156,
-          "name": "Riparian Habitat",
-          "template": "context",
-          "mapLayer": {
-            "service": "https://maps.trpa.org/server/rest/services/SEZ_Viewer_Base_Data/MapServer",
-            "layer": 7,
-            "title": "Riparian areas",
-            "unit": "riparian area",
-            "unitPlural": "Riparian areas",
-            "name": "Class_name",
-            "countAsSites": false,
-            "meta": [
-              {
-                "field": "Acres",
-                "suffix": " acres"
-              }
-            ],
-            "fields": [
-              {
-                "field": "Acres",
-                "label": "Acres"
-              }
-            ]
-          }
         }
       ]
     },
     {
       "id": 14,
-      "name": "Demographics",
-      "folder": "demographics",
-      "themeColor": "#7c7c7c",
-      "blurb": "Population, age, race and ethnicity, housing, and income of the Tahoe Region.",
-      "goal": "Describe who lives in the Tahoe Region and how that is changing, from census counts and estimates, to inform housing, transportation, and community planning.",
+      "name": "Demographics and Socioeconomics",
+      "folder": "demographics-and-socioeconomics",
+      "themeColor": "#646820",
+      "blurb": "Population, age, race and ethnicity, housing, income, jobs, and the visitor economy.",
+      "goal": "Describe who lives in the Tahoe Region and how that is changing, and track whether people who work in the Region can afford to live here and how resilient its economy is.",
       "icon": "category-icons/Demographics-white-icon.svg",
       "programs": [
         {
@@ -5466,321 +5492,7 @@
           "relatedIndicators": [
             293
           ]
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "name": "Climate and Lake Conditions",
-      "folder": "climate-and-lake-conditions",
-      "themeColor": "#2c5f72",
-      "blurb": "Greenhouse gas emissions, smoke, lake level and temperature, precipitation, and renewable energy.",
-      "goal": "Track how a changing climate is reaching the Tahoe Region, from smoke days and a warmer lake to less snow, and the Region's progress cutting the emissions that drive it.",
-      "icon": "category-icons/Climate-white-icon.svg",
-      "programs": [
-        {
-          "id": 9911,
-          "name": "Greenhouse Gas Emissions",
-          "template": "charts",
-          "partners": [
-            "Tahoe Regional Planning Agency"
-          ],
-          "ltinfo": false,
-          "relatedIndicators": [
-            262,
-            40
-          ],
-          "description": [
-            "Greenhouse gases such as carbon dioxide and methane trap heat in the atmosphere and drive climate change. In the Tahoe Region most emissions come from heating and powering buildings and from driving.",
-            "The Region set a goal of cutting emissions 15 percent below 2005 levels by 2020, which it met, and of reaching net zero by 2045."
-          ],
-          "approach": [
-            "TRPA inventories the Region's greenhouse gas emissions every few years from energy use, fuel sales, vehicle miles traveled, solid waste, and wastewater, following the U.S. Community Protocol. Emissions are reported in metric tons of carbon dioxide equivalent."
-          ],
-          "measures": [
-            {
-              "title": "Greenhouse gas emissions by sector",
-              "sub": "Metric tons of carbon dioxide equivalent in each inventory year.",
-              "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
-              "layer": 127,
-              "x": "Year",
-              "xType": "category",
-              "xLabel": "Inventory year",
-              "y": "MT_CO2",
-              "stat": "sum",
-              "seriesBy": "Category",
-              "seriesLabel": "Sector",
-              "yLabel": "Metric tons CO2e",
-              "type": "stacked",
-              "span": "span-12"
-            }
-          ]
         },
-        {
-          "id": 9912,
-          "name": "Air Quality and Wildfire Smoke",
-          "template": "charts",
-          "partners": [
-            "Tahoe Regional Planning Agency"
-          ],
-          "ltinfo": false,
-          "relatedIndicators": [
-            263
-          ],
-          "description": [
-            "Wildfire smoke now brings the Tahoe Region its worst air of the year. Fine particles in smoke reach deep into the lungs, and smoke days are expected to grow as fire seasons lengthen."
-          ],
-          "approach": [
-            "A network of low-cost PurpleAir sensors around the Basin measures fine particulate matter (PM2.5) continuously. Readings from sensors that pass quality checks are averaged each day and converted to the U.S. Environmental Protection Agency's Air Quality Index. Values above 100 are unhealthy for sensitive groups."
-          ],
-          "measures": [
-            {
-              "title": "Daily air quality index",
-              "sub": "Daily mean Air Quality Index from PurpleAir sensors in the Basin, 2017 to 2024.",
-              "json": "data/climate/air-quality-index.json",
-              "sourceHref": "https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.2.a_Purple_Air_v2.html",
-              "sourceLabel": "Climate Resilience Dashboard",
-              "x": "Date",
-              "xType": "date",
-              "xLabel": "Date",
-              "y": "Air quality index",
-              "yName": "Air quality index",
-              "yLabel": "Air quality index",
-              "type": "line",
-              "span": "span-12",
-              "standard": {
-                "value": 100,
-                "label": "Unhealthy for sensitive groups"
-              }
-            }
-          ]
-        },
-        {
-          "id": 9939,
-          "name": "Lake Conditions",
-          "template": "charts",
-          "partners": [
-            "Tahoe Regional Planning Agency"
-          ],
-          "ltinfo": false,
-          "relatedIndicators": [
-            264,
-            265
-          ],
-          "description": [
-            "Lake Tahoe's level and its surface temperature are two of the clearest signs of how a changing climate is reaching the lake. This page shows them together.",
-            "The lake's surface rises with snowmelt and falls through dry years. Below the natural rim, 6,223 feet, no water flows out into the Truckee River. Above it, the dam at Tahoe City holds the lake no higher than the legal limit of 6,229.1 feet. A warmer climate shifts precipitation from snow to rain and lengthens droughts, which makes the swings between full and low lake more extreme.",
-            "The lake's surface water has warmed over the last half century. Warmer water mixes less often, holds less oxygen at depth, and favors algae and warm-water invasive species."
-          ],
-          "approach": [
-            "The U.S. Geological Survey gauges the lake level at Tahoe City. The lake level chart shows the weekly mean against the natural rim and the legal limit, and its most recent weeks are read live from the gauge, whose height above a datum of 6,220 feet is the elevation of the lake surface.",
-            "A buoy at mid-lake records the surface temperature through the year. The temperature chart shows the daily mean in degrees Fahrenheit for the most recent year published."
-          ],
-          "measures": [
-            {
-              "title": "Lake Tahoe water level",
-              "sub": "Weekly mean elevation of the lake surface, feet above sea level, since 2007. The most recent weeks are read live from the U.S. Geological Survey gauge at Tahoe City and are provisional until the Survey approves them.",
-              "json": "data/climate/lake-level.json",
-              "live": {
-                "kind": "usgs-daily",
-                "site": "USGS-10337000",
-                "parameter": "00065",
-                "statistic": "32400",
-                "field": "Water level",
-                "add": 6220,
-                "every": "week",
-                "carry": [
-                  "Legal high water",
-                  "Natural rim"
-                ]
-              },
-              "sourceHref": "https://waterdata.usgs.gov/monitoring-location/USGS-10337000/",
-              "sourceLabel": "U.S. Geological Survey gauge 10337000, Lake Tahoe at Tahoe City",
-              "x": "Date",
-              "xType": "date",
-              "xLabel": "Date",
-              "y": [
-                {
-                  "field": "Water level",
-                  "name": "Water level"
-                },
-                {
-                  "field": "Legal high water",
-                  "name": "Legal limit"
-                },
-                {
-                  "field": "Natural rim",
-                  "name": "Natural rim"
-                }
-              ],
-              "yLabel": "Feet above sea level",
-              "type": "line",
-              "zero": false,
-              "span": "span-12"
-            },
-            {
-              "title": "Mid-lake surface temperature",
-              "sub": "Daily mean surface temperature at mid-lake, degrees Fahrenheit, January 2024 to January 2025.",
-              "json": "data/climate/lake-temperature.json",
-              "sourceHref": "https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.b_Lake_Temp.html",
-              "sourceLabel": "Climate Resilience Dashboard",
-              "x": "Date",
-              "xType": "date",
-              "xLabel": "Date",
-              "y": "Temperature",
-              "yName": "Surface temperature",
-              "yLabel": "Degrees Fahrenheit",
-              "type": "line",
-              "zero": false,
-              "span": "span-12"
-            }
-          ],
-          "embeds": [
-            {
-              "title": "Lake Tahoe Currents",
-              "sub": "Surface currents and water temperature across Lake Tahoe, animated from the UC Davis Tahoe Environmental Research Center (TERC) lake model. The archive covers the last three weeks and a short forecast, and refreshes every day.",
-              "url": "https://trpa-agency.github.io/Monitoring/Currents/#layout=reel&color=temp",
-              "openUrl": "https://trpa-agency.github.io/Monitoring/Currents/",
-              "height": 760,
-              "maxWidth": 620,
-              "notes": [
-                "Model surface temperatures can run several degrees warmer than TERC's nearshore sensors. Read the colors as warmer and cooler water, not as exact temperatures."
-              ],
-              "sourceLabel": "UC Davis TERC Forecasted Conditions",
-              "sourceHref": "https://tahoe.ucdavis.edu/forecasted-conditions"
-            }
-          ]
-        },
-        {
-          "id": 9915,
-          "name": "Precipitation and Snow",
-          "template": "charts",
-          "partners": [
-            "Tahoe Regional Planning Agency",
-            "UC Berkeley Central Sierra Snow Laboratory"
-          ],
-          "ltinfo": false,
-          "relatedIndicators": [
-            267
-          ],
-          "description": [
-            "Most of the Tahoe Region's water arrives as winter snow, which melts slowly into streams and the lake through spring and summer. As the climate warms, more of it falls as rain, runs off sooner, and leaves less snowpack for the dry season."
-          ],
-          "approach": [
-            "The Central Sierra Snow Laboratory near Donner Pass, just outside the Basin, has a daily record of precipitation and snowfall from 1970. Totals here are by calendar year. The share falling as snow comes from the same record."
-          ],
-          "measures": [
-            {
-              "title": "Share of precipitation as snow and rain",
-              "sub": "Percent of each year's precipitation that fell as snow and as rain, 1987 to 2019.",
-              "json": "data/climate/snow-and-rain.json",
-              "sourceHref": "https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.d_Precip.html",
-              "sourceLabel": "Climate Resilience Dashboard",
-              "x": "Year",
-              "xLabel": "Year",
-              "y": "Percent",
-              "seriesBy": "Form",
-              "seriesLabel": "Falls as",
-              "seriesOrder": [
-                "Snow",
-                "Rain"
-              ],
-              "seriesColors": {
-                "Snow": "var(--mon-turbid-2)",
-                "Rain": "var(--mon-turbid-6)"
-              },
-              "yLabel": "Percent",
-              "type": "stacked",
-              "span": "span-12"
-            },
-            {
-              "title": "Total precipitation",
-              "sub": "Millimeters of precipitation, rain and the water in snow, by calendar year, 1970 to 2019.",
-              "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
-              "layer": 145,
-              "x": "Year",
-              "xLabel": "Year",
-              "y": "Full_Day_Total_Precip_mm",
-              "stat": "sum",
-              "yName": "Precipitation",
-              "yLabel": "Millimeters",
-              "type": "bar"
-            },
-            {
-              "title": "New snowfall",
-              "sub": "Centimeters of new snow, by calendar year, 1970 to 2019.",
-              "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
-              "layer": 145,
-              "x": "Year",
-              "xLabel": "Year",
-              "y": "New_Snow_cm",
-              "stat": "sum",
-              "yName": "New snow",
-              "yLabel": "Centimeters",
-              "type": "bar"
-            }
-          ]
-        },
-        {
-          "id": 9916,
-          "name": "Renewable Energy",
-          "template": "charts",
-          "partners": [
-            "Tahoe Regional Planning Agency",
-            "Liberty Utilities",
-            "NV Energy"
-          ],
-          "ltinfo": false,
-          "relatedIndicators": [
-            278,
-            276
-          ],
-          "description": [
-            "Electricity generation is one of the Region's largest sources of greenhouse gas emissions. Shifting the power supply to solar, wind, geothermal, and hydropower lowers emissions without asking residents to use less."
-          ],
-          "approach": [
-            "Liberty Utilities serves the California side of the Basin and NV Energy the Nevada side. Each reports the share of its power mix from renewable sources each year."
-          ],
-          "measures": [
-            {
-              "title": "Electricity from renewable sources",
-              "sub": "Share of each utility's power mix from renewable and non-renewable sources.",
-              "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
-              "layer": 144,
-              "x": "Year",
-              "xLabel": "Year",
-              "y": "Share",
-              "stat": "sum",
-              "seriesBy": "Type",
-              "seriesLabel": "Source",
-              "seriesOrder": [
-                "Renewables",
-                "Non-Renewable"
-              ],
-              "seriesNames": {
-                "Renewables": "Renewable",
-                "Non-Renewable": "Non-renewable"
-              },
-              "pick": "Source",
-              "pickLabel": "Utility",
-              "format": ".0%",
-              "yLabel": "Share of power mix",
-              "type": "stacked",
-              "span": "span-12"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 16,
-      "name": "Housing and Economy",
-      "folder": "housing-and-economy",
-      "themeColor": "#646820",
-      "blurb": "Housing, deed-restricted homes, prices and rents, jobs, income, and the visitor economy.",
-      "goal": "Track whether people who work in the Region can afford to live here, and how resilient the Region's economy is.",
-      "icon": "category-icons/Housing-white-icon.svg",
-      "programs": [
         {
           "id": 9904,
           "ltinfo": false,
@@ -6429,6 +6141,309 @@
               "yName": "Average visitors",
               "yLabel": "Visitors",
               "type": "bar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Climate and Lake Conditions",
+      "folder": "climate-and-lake-conditions",
+      "themeColor": "#2c5f72",
+      "blurb": "Greenhouse gas emissions, smoke, lake level and temperature, precipitation, and renewable energy.",
+      "goal": "Track how a changing climate is reaching the Tahoe Region, from smoke days and a warmer lake to less snow, and the Region's progress cutting the emissions that drive it.",
+      "icon": "category-icons/Climate-white-icon.svg",
+      "programs": [
+        {
+          "id": 9911,
+          "name": "Greenhouse Gas Emissions",
+          "template": "charts",
+          "partners": [
+            "Tahoe Regional Planning Agency"
+          ],
+          "ltinfo": false,
+          "relatedIndicators": [
+            262,
+            40
+          ],
+          "description": [
+            "Greenhouse gases such as carbon dioxide and methane trap heat in the atmosphere and drive climate change. In the Tahoe Region most emissions come from heating and powering buildings and from driving.",
+            "The Region set a goal of cutting emissions 15 percent below 2005 levels by 2020, which it met, and of reaching net zero by 2045."
+          ],
+          "approach": [
+            "TRPA inventories the Region's greenhouse gas emissions every few years from energy use, fuel sales, vehicle miles traveled, solid waste, and wastewater, following the U.S. Community Protocol. Emissions are reported in metric tons of carbon dioxide equivalent."
+          ],
+          "measures": [
+            {
+              "title": "Greenhouse gas emissions by sector",
+              "sub": "Metric tons of carbon dioxide equivalent in each inventory year.",
+              "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+              "layer": 127,
+              "x": "Year",
+              "xType": "category",
+              "xLabel": "Inventory year",
+              "y": "MT_CO2",
+              "stat": "sum",
+              "seriesBy": "Category",
+              "seriesLabel": "Sector",
+              "yLabel": "Metric tons CO2e",
+              "type": "stacked",
+              "span": "span-12"
+            }
+          ]
+        },
+        {
+          "id": 9912,
+          "name": "Air Quality and Wildfire Smoke",
+          "template": "charts",
+          "partners": [
+            "Tahoe Regional Planning Agency"
+          ],
+          "ltinfo": false,
+          "relatedIndicators": [
+            263
+          ],
+          "description": [
+            "Wildfire smoke now brings the Tahoe Region its worst air of the year. Fine particles in smoke reach deep into the lungs, and smoke days are expected to grow as fire seasons lengthen."
+          ],
+          "approach": [
+            "A network of low-cost PurpleAir sensors around the Basin measures fine particulate matter (PM2.5) continuously. Readings from sensors that pass quality checks are averaged each day and converted to the U.S. Environmental Protection Agency's Air Quality Index. Values above 100 are unhealthy for sensitive groups."
+          ],
+          "measures": [
+            {
+              "title": "Daily air quality index",
+              "sub": "Daily mean Air Quality Index from PurpleAir sensors in the Basin, 2017 to 2024.",
+              "json": "data/climate/air-quality-index.json",
+              "sourceHref": "https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.2.a_Purple_Air_v2.html",
+              "sourceLabel": "Climate Resilience Dashboard",
+              "x": "Date",
+              "xType": "date",
+              "xLabel": "Date",
+              "y": "Air quality index",
+              "yName": "Air quality index",
+              "yLabel": "Air quality index",
+              "type": "line",
+              "span": "span-12",
+              "standard": {
+                "value": 100,
+                "label": "Unhealthy for sensitive groups"
+              }
+            }
+          ]
+        },
+        {
+          "id": 9939,
+          "name": "Lake Conditions",
+          "template": "charts",
+          "partners": [
+            "Tahoe Regional Planning Agency"
+          ],
+          "ltinfo": false,
+          "relatedIndicators": [
+            264,
+            265
+          ],
+          "description": [
+            "Lake Tahoe's level and its surface temperature are two of the clearest signs of how a changing climate is reaching the lake. This page shows them together.",
+            "The lake's surface rises with snowmelt and falls through dry years. Below the natural rim, 6,223 feet, no water flows out into the Truckee River. Above it, the dam at Tahoe City holds the lake no higher than the legal limit of 6,229.1 feet. A warmer climate shifts precipitation from snow to rain and lengthens droughts, which makes the swings between full and low lake more extreme.",
+            "The lake's surface water has warmed over the last half century. Warmer water mixes less often, holds less oxygen at depth, and favors algae and warm-water invasive species."
+          ],
+          "approach": [
+            "The U.S. Geological Survey gauges the lake level at Tahoe City. The lake level chart shows the weekly mean against the natural rim and the legal limit, and its most recent weeks are read live from the gauge, whose height above a datum of 6,220 feet is the elevation of the lake surface.",
+            "A buoy at mid-lake records the surface temperature through the year. The temperature chart shows the daily mean in degrees Fahrenheit for the most recent year published."
+          ],
+          "measures": [
+            {
+              "title": "Lake Tahoe water level",
+              "sub": "Weekly mean elevation of the lake surface, feet above sea level, since 2007. The most recent weeks are read live from the U.S. Geological Survey gauge at Tahoe City and are provisional until the Survey approves them.",
+              "json": "data/climate/lake-level.json",
+              "live": {
+                "kind": "usgs-daily",
+                "site": "USGS-10337000",
+                "parameter": "00065",
+                "statistic": "32400",
+                "field": "Water level",
+                "add": 6220,
+                "every": "week",
+                "carry": [
+                  "Legal high water",
+                  "Natural rim"
+                ]
+              },
+              "sourceHref": "https://waterdata.usgs.gov/monitoring-location/USGS-10337000/",
+              "sourceLabel": "U.S. Geological Survey gauge 10337000, Lake Tahoe at Tahoe City",
+              "x": "Date",
+              "xType": "date",
+              "xLabel": "Date",
+              "y": [
+                {
+                  "field": "Water level",
+                  "name": "Water level"
+                },
+                {
+                  "field": "Legal high water",
+                  "name": "Legal limit"
+                },
+                {
+                  "field": "Natural rim",
+                  "name": "Natural rim"
+                }
+              ],
+              "yLabel": "Feet above sea level",
+              "type": "line",
+              "zero": false,
+              "span": "span-12"
+            },
+            {
+              "title": "Mid-lake surface temperature",
+              "sub": "Daily mean surface temperature at mid-lake, degrees Fahrenheit, January 2024 to January 2025.",
+              "json": "data/climate/lake-temperature.json",
+              "sourceHref": "https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.b_Lake_Temp.html",
+              "sourceLabel": "Climate Resilience Dashboard",
+              "x": "Date",
+              "xType": "date",
+              "xLabel": "Date",
+              "y": "Temperature",
+              "yName": "Surface temperature",
+              "yLabel": "Degrees Fahrenheit",
+              "type": "line",
+              "zero": false,
+              "span": "span-12"
+            }
+          ],
+          "embeds": [
+            {
+              "title": "Lake Tahoe Currents",
+              "sub": "Surface currents and water temperature across Lake Tahoe, animated from the UC Davis Tahoe Environmental Research Center (TERC) lake model. The archive covers the last three weeks and a short forecast, and refreshes every day.",
+              "url": "https://trpa-agency.github.io/Monitoring/Currents/#layout=reel&color=temp",
+              "openUrl": "https://trpa-agency.github.io/Monitoring/Currents/",
+              "height": 760,
+              "maxWidth": 620,
+              "notes": [
+                "Model surface temperatures can run several degrees warmer than TERC's nearshore sensors. Read the colors as warmer and cooler water, not as exact temperatures."
+              ],
+              "sourceLabel": "UC Davis TERC Forecasted Conditions",
+              "sourceHref": "https://tahoe.ucdavis.edu/forecasted-conditions"
+            }
+          ]
+        },
+        {
+          "id": 9915,
+          "name": "Precipitation and Snow",
+          "template": "charts",
+          "partners": [
+            "Tahoe Regional Planning Agency",
+            "UC Berkeley Central Sierra Snow Laboratory"
+          ],
+          "ltinfo": false,
+          "relatedIndicators": [
+            267
+          ],
+          "description": [
+            "Most of the Tahoe Region's water arrives as winter snow, which melts slowly into streams and the lake through spring and summer. As the climate warms, more of it falls as rain, runs off sooner, and leaves less snowpack for the dry season."
+          ],
+          "approach": [
+            "The Central Sierra Snow Laboratory near Donner Pass, just outside the Basin, has a daily record of precipitation and snowfall from 1970. Totals here are by calendar year. The share falling as snow comes from the same record."
+          ],
+          "measures": [
+            {
+              "title": "Share of precipitation as snow and rain",
+              "sub": "Percent of each year's precipitation that fell as snow and as rain, 1987 to 2019.",
+              "json": "data/climate/snow-and-rain.json",
+              "sourceHref": "https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.d_Precip.html",
+              "sourceLabel": "Climate Resilience Dashboard",
+              "x": "Year",
+              "xLabel": "Year",
+              "y": "Percent",
+              "seriesBy": "Form",
+              "seriesLabel": "Falls as",
+              "seriesOrder": [
+                "Snow",
+                "Rain"
+              ],
+              "seriesColors": {
+                "Snow": "var(--mon-turbid-2)",
+                "Rain": "var(--mon-turbid-6)"
+              },
+              "yLabel": "Percent",
+              "type": "stacked",
+              "span": "span-12"
+            },
+            {
+              "title": "Total precipitation",
+              "sub": "Millimeters of precipitation, rain and the water in snow, by calendar year, 1970 to 2019.",
+              "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+              "layer": 145,
+              "x": "Year",
+              "xLabel": "Year",
+              "y": "Full_Day_Total_Precip_mm",
+              "stat": "sum",
+              "yName": "Precipitation",
+              "yLabel": "Millimeters",
+              "type": "bar"
+            },
+            {
+              "title": "New snowfall",
+              "sub": "Centimeters of new snow, by calendar year, 1970 to 2019.",
+              "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+              "layer": 145,
+              "x": "Year",
+              "xLabel": "Year",
+              "y": "New_Snow_cm",
+              "stat": "sum",
+              "yName": "New snow",
+              "yLabel": "Centimeters",
+              "type": "bar"
+            }
+          ]
+        },
+        {
+          "id": 9916,
+          "name": "Renewable Energy",
+          "template": "charts",
+          "partners": [
+            "Tahoe Regional Planning Agency",
+            "Liberty Utilities",
+            "NV Energy"
+          ],
+          "ltinfo": false,
+          "relatedIndicators": [
+            278,
+            276
+          ],
+          "description": [
+            "Electricity generation is one of the Region's largest sources of greenhouse gas emissions. Shifting the power supply to solar, wind, geothermal, and hydropower lowers emissions without asking residents to use less."
+          ],
+          "approach": [
+            "Liberty Utilities serves the California side of the Basin and NV Energy the Nevada side. Each reports the share of its power mix from renewable sources each year."
+          ],
+          "measures": [
+            {
+              "title": "Electricity from renewable sources",
+              "sub": "Share of each utility's power mix from renewable and non-renewable sources.",
+              "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+              "layer": 144,
+              "x": "Year",
+              "xLabel": "Year",
+              "y": "Share",
+              "stat": "sum",
+              "seriesBy": "Type",
+              "seriesLabel": "Source",
+              "seriesOrder": [
+                "Renewables",
+                "Non-Renewable"
+              ],
+              "seriesNames": {
+                "Renewables": "Renewable",
+                "Non-Renewable": "Non-renewable"
+              },
+              "pick": "Source",
+              "pickLabel": "Utility",
+              "format": ".0%",
+              "yLabel": "Share of power mix",
+              "type": "stacked",
+              "span": "span-12"
             }
           ]
         }
