@@ -19,7 +19,26 @@ export function homeMatcher(segments: UrlSegment[]): UrlMatchResult | null {
 /** The old separate views are sections of the home page now; their addresses still work. */
 const toSection = (fragment: string) => () => inject(Router).createUrlTree(['/'], { fragment });
 
+/**
+ * Categories renamed or merged on Dec. 29, 2026, when they were matched to the Draft Master
+ * List: the old address goes to the category that holds its programs now.
+ */
+const MOVED_CATEGORIES: Readonly<Record<string, string>> = {
+  'soil-conservation': 'soils',
+  'transportation-and-sustainable-communities': 'transportation',
+  demographics: 'demographics-and-socioeconomics',
+  'housing-and-economy': 'demographics-and-socioeconomics',
+};
+
 export const routes: Routes = [
+  // Before the home page's matcher, which would take these addresses as unknown categories.
+  ...Object.entries(MOVED_CATEGORIES).map(([from, to]) => ({
+    path: `category/${from}`,
+    pathMatch: 'full' as const,
+    redirectTo: `category/${to}`,
+  })),
+  // Biodiversity was split four ways (Fisheries, Wildlife, Uncommon and Sensitive Plants, and Forest Structure).
+  { path: 'category/biodiversity', pathMatch: 'full', redirectTo: toSection('categories') },
   {
     matcher: homeMatcher,
     component: Home,

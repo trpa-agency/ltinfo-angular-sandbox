@@ -52,7 +52,7 @@ test.describe('Affordable and Workforce Housing', () => {
     await expect(first.locator('.panel__grid thead th')).toHaveText(['Jurisdiction', 'Status', 'Units']);
   });
 
-  test('is listed under Housing and Economy, and its files are extracted-file sources', async ({ page, request }) => {
+  test('is listed under Demographics and Socioeconomics, and its files are extracted-file sources', async ({ page, request }) => {
     const programs = (await (await request.get(`${API_URL}/monitoring-programs`)).json()) as {
       MonitoringProgramID: number;
       CategoryName: string;

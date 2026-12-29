@@ -26,7 +26,8 @@ export const TEMPLATE_LABELS: Record<Template, string> = {
 export const seed = {
   database: 'LTInfoSandbox',
   programs: 114,
-  categories: 14,
+  /** The Draft Master List's 12 categories, plus Recreation, Scenic Resources, and Climate and Lake Conditions. */
+  categories: 15,
   featured: 16,
   /** The 16 programs seed.sql marks IsFeatured = 1, so a stray one is named in the failure. */
   featuredIds: [13, 16, 33, 34, 36, 39, 61, 62, 63, 64, 65, 66, 69, 76, 77, 82],
@@ -53,7 +54,7 @@ export const seed = {
   yellowCress: {
     id: 39,
     name: 'Tahoe Yellow Cress Monitoring',
-    category: 'Biodiversity',
+    category: 'Uncommon and Sensitive Plants',
     template: 'map',
     photos: 4,
     chartPanels: 3,
@@ -81,7 +82,7 @@ export const seed = {
   instreamFlow: {
     id: 9621,
     name: 'Instream Flow',
-    category: 'Biodiversity',
+    category: 'Fisheries',
     template: 'context',
   },
   /** A climate page with a link back to its Climate Resilience Dashboard outcome. */
@@ -109,7 +110,7 @@ export const seed = {
   affordableHousing: {
     id: 9926,
     name: 'Affordable and Workforce Housing',
-    category: 'Housing and Economy',
+    category: 'Demographics and Socioeconomics',
     charts: ['Units by jurisdiction and status', 'Units built each year since 2012', 'Existing units by housing type'],
   },
   /**
@@ -121,7 +122,7 @@ export const seed = {
   trafficVolumes: {
     id: 64,
     name: 'Traffic Volumes',
-    category: 'Transportation and Sustainable Communities',
+    category: 'Transportation',
     service: 'https://maps.trpa.org/server/rest/services/Transportation_SMART/FeatureServer',
     /** Seeded points: 80 count stations and the 15 cameras the layer held when the seed was made. */
     stations: 80,
@@ -152,7 +153,7 @@ export const seed = {
   visitation: {
     id: 9933,
     name: 'Visitation and Lodging',
-    category: 'Housing and Economy',
+    category: 'Demographics and Socioeconomics',
     partners: 7,
     charts: [
       'Room nights rented each year, by jurisdiction',
@@ -166,7 +167,7 @@ export const seed = {
   transitRidership: {
     id: 9934,
     name: 'Transit Ridership',
-    category: 'Transportation and Sustainable Communities',
+    category: 'Transportation',
     partners: 4,
     charts: ['Rides each month, by service', 'Rides each year, by service', 'Rides by month of the year'],
     /** The six service columns, in the order the charts stack them. */
@@ -176,7 +177,7 @@ export const seed = {
   modeShare: {
     id: 9935,
     name: 'Travel Mode Share',
-    category: 'Transportation and Sustainable Communities',
+    category: 'Transportation',
     partners: 1,
     charts: ['Mode share in TRPA travel surveys', 'Mode share in Replica', 'Mode share in LOCUS'],
     sources: ['Survey', 'Replica', 'LOCUS'],
@@ -185,7 +186,7 @@ export const seed = {
   effectivePopulation: {
     id: 9936,
     name: 'Effective Population',
-    category: 'Transportation and Sustainable Communities',
+    category: 'Transportation',
     partners: 1,
     charts: ['People in the Region on an average day', 'Average day by month of the year', 'Average day in July, the busiest month', 'Average day in each year'],
   },
@@ -193,7 +194,7 @@ export const seed = {
   bikePedNetwork: {
     id: 9937,
     name: 'Bicycle and Pedestrian Network',
-    category: 'Transportation and Sustainable Communities',
+    category: 'Transportation',
     partners: 9,
     charts: [
       'Miles by type of facility',
@@ -212,17 +213,30 @@ export const seed = {
     charts: ['Planned plots by forest type', 'Forest the plots represent', 'Expected margin of error for a forest type'],
     files: ['planned-plots.json', 'frame-acres.json', 'margin-of-error.json'],
   },
-  airQualityPrograms: 9,
+  airQualityPrograms: 8,
   unknownId: 999999,
   /** GET /summary, and the totals in the home page hero. */
-  summary: { programs: 114, categories: 14, mappedSites: 1842, partners: 61, photos: 67 },
+  summary: { programs: 114, categories: 15, mappedSites: 1842, partners: 61, photos: 67 },
   /** GET /monitoring-sites: one point per site, and one per mapped area or line. */
   sites: { total: 1842, site: 881, area: 927, line: 34 },
   /** Three categories the home page tests open. Folder is the /category/:folder address. */
-  airQuality: { name: 'Air Quality', folder: 'air-quality', programs: 9, sites: 30 },
+  airQuality: { name: 'Air Quality', folder: 'air-quality', programs: 8, sites: 30 },
   waterQuality: { name: 'Water Quality', folder: 'water-quality', programs: 12, sites: 107 },
   /** One program and no mapped sites. */
   recreation: { name: 'Recreation', folder: 'recreation', programs: 1, sites: 0, program: 'Recreation Threshold Monitoring' },
+  /**
+   * Category addresses from before Dec. 29, 2026, when the categories were matched to the Draft
+   * Master List, and the folder each goes to. Biodiversity was split, so it goes to the topics.
+   */
+  movedCategories: {
+    'soil-conservation': 'soils',
+    'transportation-and-sustainable-communities': 'transportation',
+    demographics: 'demographics-and-socioeconomics',
+    'housing-and-economy': 'demographics-and-socioeconomics',
+  },
+  splitCategory: 'biodiversity',
+  /** The category pages that were under Biodiversity are under now, by program id. */
+  regrouped: { 63: 'Fisheries', 2: 'Wildlife', 39: 'Uncommon and Sensitive Plants', 17: 'Forest Structure', 40: 'Transportation' },
   /** A Water Quality program with mapped sites, for the program hover. */
   periphyton: { id: 13, name: 'Periphyton', sites: 54 },
 } as const;
