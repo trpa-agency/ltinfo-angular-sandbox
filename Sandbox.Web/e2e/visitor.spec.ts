@@ -18,13 +18,59 @@ test.describe('A visitor', () => {
   });
 
   test("sees the program's pages on the other LT Info dashboards", async ({ page }) => {
-    await page.goto(`/programs/${seed.lakeLevel.id}`);
+    await page.goto(`/programs/${seed.lakeConditions.id}`);
     // One line of links in the header, under the name: the way to the status is at the top.
     const links = page.locator('app-program-header app-header-links');
     await expect(links.getByRole('list', { name: 'On other dashboards' })).toBeVisible();
-    const link = links.getByRole('link', { name: `Climate Resilience Dashboard: ${seed.lakeLevel.climatePage}` });
+    const link = links.getByRole('link', { name: `Climate Resilience Dashboard: ${seed.lakeConditions.climatePage}` });
     await expect(link).toHaveAttribute('href', 'https://climate.laketahoeinfo.org/lake-conditions');
     await expect(link).toHaveAttribute('target', '_blank');
+  });
+
+  test('sees lake level and lake surface temperature together on the Lake Conditions page', async ({ page }) => {
+    const { id, name, charts } = seed.lakeConditions;
+    await page.goto(`/programs/${id}`);
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    const panels = page.locator('app-chart-panel');
+    await expect(panels).toHaveCount(charts.length);
+    for (const [i, title] of charts.entries()) {
+      await expect(panels.nth(i).getByRole('img', { name: `${title}, chart` })).toBeVisible();
+      await expect(panels.nth(i)).toHaveAttribute('data-state', 'ready');
+    }
+    const link = page
+      .locator('app-program-header app-header-links')
+      .getByRole('link', { name: `Climate Resilience Dashboard: ${seed.lakeConditions.climatePage}` });
+    await expect(link).toHaveAttribute('href', 'https://climate.laketahoeinfo.org/lake-conditions');
+    // The lake level chart adds live readings from the USGS gauge to its file. It is "ready"
+    // above whether or not the gauge answers: without it the chart shows the file alone, and
+    // says so with a console warning, not an error. Its source line names the gauge either way.
+    const source = panels.nth(0).getByRole('link', { name: /Geological Survey gauge/ });
+    await expect(source).toHaveAttribute('href', seed.lakeConditions.levelSource);
+  });
+
+  test('sees Lake Tahoe Currents in a frame on the Lake Conditions page, with a link that opens it alone', async ({ page }) => {
+    const { id, embed } = seed.lakeConditions;
+    await page.goto(`/programs/${id}`);
+    const band = page.locator('app-band[data-section="embeds"]');
+    await expect(band.getByRole('heading', { level: 2, name: 'Interactive Views' })).toBeVisible();
+    // The frame is checked by its settings, not its content: the page it shows is on another host.
+    const frame = band.locator('iframe');
+    await expect(frame).toHaveCount(1);
+    await expect(frame).toHaveAttribute('src', embed.src);
+    await expect(frame).toHaveAttribute('title', embed.title);
+    await expect(frame).toHaveAttribute('sandbox', /allow-scripts/);
+    const open = band.getByRole('link', { name: `Open ${embed.title} in a new tab` });
+    await expect(open).toHaveAttribute('href', embed.open);
+    await expect(open).toHaveAttribute('target', '_blank');
+  });
+
+  test('is taken from the old Lake Level and Lake Surface Temperature addresses to Lake Conditions', async ({ page }) => {
+    const { id, name, oldIds } = seed.lakeConditions;
+    for (const old of oldIds) {
+      await page.goto(`/programs/${old}`);
+      await expect(page).toHaveURL(new RegExp(`/programs/${id}$`));
+      await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    }
   });
 
   test('sees no layout column or filter in the All Programs list', async ({ page }) => {

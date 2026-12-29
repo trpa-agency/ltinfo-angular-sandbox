@@ -1709,24 +1709,8 @@
   ]
  },
  {
-  "MonitoringProgramID": 9913,
-  "MonitoringProgramName": "Lake Level",
-  "CategoryID": 15,
-  "CategoryName": "Climate and Lake Conditions",
-  "ThemeColor": "#2c5f72",
-  "IsFeatured": false,
-  "PartnerCount": 1,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency"
-  ]
- },
- {
-  "MonitoringProgramID": 9914,
-  "MonitoringProgramName": "Lake Surface Temperature",
+  "MonitoringProgramID": 9939,
+  "MonitoringProgramName": "Lake Conditions",
   "CategoryID": 15,
   "CategoryName": "Climate and Lake Conditions",
   "ThemeColor": "#2c5f72",

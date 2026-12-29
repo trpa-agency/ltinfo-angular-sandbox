@@ -25,15 +25,15 @@ export const TEMPLATE_LABELS: Record<Template, string> = {
 /** What Sandbox.Database seeds. Change a number here when the seed changes. */
 export const seed = {
   database: 'LTInfoSandbox',
-  programs: 115,
+  programs: 114,
   categories: 14,
   featured: 16,
   /** The 16 programs seed.sql marks IsFeatured = 1, so a stray one is named in the failure. */
   featuredIds: [13, 16, 33, 34, 36, 39, 61, 62, 63, 64, 65, 66, 69, 76, 77, 82],
-  partnerLinks: 319,
+  partnerLinks: 318,
   /** How many programs use each page layout. */
-  templates: { map: 42, charts: 64, context: 9 },
-  /** Program photos: 67 files across 40 programs; the other 75 programs have none. */
+  templates: { map: 42, charts: 63, context: 9 },
+  /** Program photos: 67 files across 40 programs; the other 74 programs have none. */
   photos: 67,
   programsWithPhotos: 40,
   /** The charts layout, and the program the detail and write tests use. One photo. */
@@ -85,7 +85,26 @@ export const seed = {
     template: 'context',
   },
   /** A climate page with a link back to its Climate Resilience Dashboard outcome. */
-  lakeLevel: { id: 9913, name: 'Lake Level', climatePage: 'Lake Conditions' },
+  /**
+   * Lake level and lake surface temperature on one page; each was its own page (9913, 9914)
+   * until Dec. 29, 2026.
+   */
+  lakeConditions: {
+    id: 9939,
+    name: 'Lake Conditions',
+    category: 'Climate and Lake Conditions',
+    climatePage: 'Lake Conditions',
+    charts: ['Lake Tahoe water level', 'Mid-lake surface temperature'],
+    oldIds: [9913, 9914],
+    /** The gauge the lake level chart reads its most recent weeks from (the `live` setting). */
+    levelSource: 'https://waterdata.usgs.gov/monitoring-location/USGS-10337000/',
+    /** A page TRPA hosts on GitHub Pages, shown in a frame (the `embeds` setting). */
+    embed: {
+      title: 'Lake Tahoe Currents',
+      src: 'https://trpa-agency.github.io/Monitoring/Currents/#layout=reel&color=temp',
+      open: 'https://trpa-agency.github.io/Monitoring/Currents/',
+    },
+  },
   /** A charts page fed by three files extracted from a TRPA spreadsheet no service publishes. */
   affordableHousing: {
     id: 9926,
@@ -196,7 +215,7 @@ export const seed = {
   airQualityPrograms: 9,
   unknownId: 999999,
   /** GET /summary, and the totals in the home page hero. */
-  summary: { programs: 115, categories: 14, mappedSites: 1842, partners: 61, photos: 67 },
+  summary: { programs: 114, categories: 14, mappedSites: 1842, partners: 61, photos: 67 },
   /** GET /monitoring-sites: one point per site, and one per mapped area or line. */
   sites: { total: 1842, site: 881, area: 927, line: 34 },
   /** Three categories the home page tests open. Folder is the /category/:folder address. */

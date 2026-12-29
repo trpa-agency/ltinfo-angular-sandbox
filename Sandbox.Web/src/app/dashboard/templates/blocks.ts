@@ -6,7 +6,8 @@
 //   app-measurements-block  one chart panel per measure, paired by panelSpans
 //   app-sites-block         the map and site list, for a program that has sites or areas
 //   app-per-year-block      the "sites monitored each year" chart, when it is configured
-//   app-program-story       description and monitoring approach
+//   app-embeds-block        pages hosted elsewhere, each in a frame, when the program has any
+//   app-program-story      description and monitoring approach
 //   app-program-partners    the partner organizations
 //   app-header-links        the program's pages on the other dashboards, as one line in the header
 //   app-filter-bar          the page filters, shown once above the map and charts
@@ -20,11 +21,15 @@ import {
   Component,
   booleanAttribute,
   computed,
+  inject,
   input,
   output,
 } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 
 import type { Partner, RelatedLink } from '../../api/models';
+import type { EmbedConfig } from '../../lib/embeds';
+import { EMBED_HEIGHT, embedAddress, embedLink } from '../../lib/embeds';
 import type { FilterState, PageFilter } from '../../lib/page-filters';
 import { EsaBadge } from '../../ecology/esa-badge';
 import { EsaCard } from '../../ecology/esa-card';
@@ -158,6 +163,79 @@ export class PerYearBlock {
 
   protected readonly empty = EMPTY_TEXT.sitesPerYear;
   protected readonly key = SITES_PER_YEAR_KEY;
+}
+
+// One card per framed page: the frame, and beside it what it shows, any cautions, a link that
+// opens the page on its own, and its source. A page that may not be framed (lib/embeds.ts keeps
+// the list of hosts) is offered as the link alone. The frame loads when it nears the viewport.
+@Component({
+  selector: 'app-embeds-block',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [EsaCard],
+  template: `
+    @for (view of views(); track view.embed.url) {
+      <esa-card [title]="view.embed.title">
+        <div class="embed">
+          @if (view.frame) {
+            <div class="embed__frame" [style.max-width.px]="view.embed.maxWidth ?? null">
+              <iframe
+                class="embed__page"
+                loading="lazy"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"
+                allow="fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin"
+                [title]="view.embed.title"
+                [style.height.px]="view.embed.height ?? defaultHeight"
+                [src]="view.frame"
+              ></iframe>
+            </div>
+          }
+          <div class="embed__text typography-body-md">
+            @if (view.embed.sub; as sub) {
+              <p>{{ sub }}</p>
+            }
+            @for (note of view.embed.notes ?? []; track $index) {
+              <p class="embed__note typography-body-sm">{{ note }}</p>
+            }
+            @if (view.link; as link) {
+              <p>
+                <a [href]="link" target="_blank" rel="noopener">Open {{ view.embed.title }} in a new tab</a>
+              </p>
+            }
+            @if (view.embed.sourceLabel; as label) {
+              <p class="embed__source typography-meta">
+                Source:
+                @if (view.embed.sourceHref; as href) {
+                  <a [href]="href" target="_blank" rel="noopener">{{ label }}</a
+                  >.
+                } @else {
+                  {{ label }}.
+                }
+              </p>
+            }
+          </div>
+        </div>
+      </esa-card>
+    }
+  `,
+  styleUrl: './blocks.scss',
+})
+export class EmbedsBlock {
+  readonly embeds = input.required<readonly EmbedConfig[]>();
+
+  private readonly sanitizer = inject(DomSanitizer);
+  protected readonly defaultHeight = EMBED_HEIGHT;
+  /** Each embed with the address to frame (trusted only after embedAddress has checked its host) and its link. */
+  protected readonly views = computed(() =>
+    this.embeds().map((embed) => {
+      const address = embedAddress(embed.url);
+      return {
+        embed,
+        frame: address ? this.sanitizer.bypassSecurityTrustResourceUrl(address) : null,
+        link: embedLink(embed),
+      };
+    }),
+  );
 }
 
 // The story: the program description, then the monitoring approach, each as

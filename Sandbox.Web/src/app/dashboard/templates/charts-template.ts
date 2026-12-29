@@ -4,6 +4,7 @@ import { EsaCard } from '../../ecology/esa-card';
 import { PhotoGallery } from '../photos/photo-gallery';
 import {
   Band,
+  EmbedsBlock,
   FilterBar,
   HeaderLinks,
   MeasurementsBlock,
@@ -28,6 +29,7 @@ import { TemplateBase } from './template-base';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     Band,
+    EmbedsBlock,
     FilterBar,
     HeaderLinks,
     EsaCard,
