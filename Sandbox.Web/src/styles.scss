@@ -4,6 +4,8 @@
 
 // The data palettes (Phosphor) and the dataviz roles re-pointed to them.
 @use 'styles/palettes';
+// The LT Info Monitoring Dashboard chart and map colors, under data-theme="ltinfo".
+@use 'styles/ltinfo-monitoring';
 // Link contrast and text size floors over Ecology's default theme.
 @use 'styles/access';
 
@@ -13,8 +15,8 @@
   box-sizing: border-box;
 }
 
-// The page is Ecology's default canvas, with cards on it in white. Base type is
-// the body-md role in the theme's sans face (DM Sans in the default theme).
+// The page is the theme's canvas, with cards on it in white. Base type is the
+// body-md role in the theme's sans face (Lexend Deca in the LT Info theme).
 body {
   margin: 0;
   font-family: var(--typography-font-family-sans);

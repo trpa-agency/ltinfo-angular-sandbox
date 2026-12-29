@@ -228,9 +228,27 @@ export interface SitesLayerConfig extends SiteFields {
   where?: string;
   /** What a site is called: "site", "station", "counter". */
   unit?: string;
+  /**
+   * One group for every site of the layer, in place of a status field: "Count station". Set it
+   * when the page draws a second set of sites (moreSites), so the list and legend tell them apart.
+   */
+  group?: string;
+}
+
+/**
+ * A second set of sites drawn with the program's own, for a page that reports two networks
+ * (Traffic Volumes: the state count stations and the SMART cameras). Each set is its own layer,
+ * takes its own group in the list, the legend, and the CSV, and has its own site profile.
+ */
+export interface MoreSitesConfig extends SitesLayerConfig {
+  group: string;
+  /** The profile of one of these sites; the keys are DashboardConfig.siteProfile's. */
+  profile?: SiteProfileConfig;
 }
 
 export interface Site {
+  /** Which moreSites entry the site came from; absent for the program's own sites. */
+  source?: number;
   key: string;
   name: string;
   code: string;
@@ -328,6 +346,21 @@ export function collapseSites(features: Feature[], cfg: SiteFields): Site[] {
       return { ...site, first, last, span: spanText(first, last) };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * The sites of one layer filed for a page that draws more than one set. A layer with a group
+ * gives it to every site as its status. Sites of a moreSites entry carry its index as source,
+ * and a key the page already uses is set apart, so a click always finds one site.
+ */
+export function fileSites(sites: Site[], group: string | undefined, source?: number, taken?: ReadonlySet<string>): Site[] {
+  if (!group && source == null) return sites;
+  return sites.map((site) => ({
+    ...site,
+    ...(group ? { status: group } : {}),
+    ...(source == null ? {} : { source }),
+    key: taken?.has(site.key) ? `more${source ?? 0}:${site.key}` : site.key,
+  }));
 }
 
 /* ---------- Status groups and colors ---------- */
@@ -1113,6 +1146,8 @@ export interface SitesPanelConfig {
   /** The category theme color from programs.json; sites with one status and areas without colorBy take it. */
   color: string;
   sitesLayer?: SitesLayerConfig;
+  /** More sets of sites drawn with the sitesLayer's; ignored without a sitesLayer. */
+  moreSites?: MoreSitesConfig[];
   mapLayer?: MapLayerConfig;
   overlays?: OverlayConfig[];
   geojson?: GeoJsonSitesConfig;
@@ -1159,12 +1194,28 @@ export function sitesPanelSource(cfg: SitesPanelConfig): { href: string; label: 
   }
   const source = cfg.mapLayer ?? cfg.sitesLayer;
   if (source) {
-    const what = cfg.mapLayer?.title || `${plural(2, sitesPanelUnit(cfg))}`;
+    // Beside a second set of sites, the layer is named by its group: "count stations", not "sites".
+    const group = cfg.moreSites?.length ? cfg.sitesLayer?.group : undefined;
+    const what = cfg.mapLayer?.title || (group ? groupPlural(group) : `${plural(2, sitesPanelUnit(cfg))}`);
     const service = source.service || SERVICE;
     return { href: `${service}/${source.layer}`, label: `${serviceLabel(service)}, layer ${source.layer} (${what})` };
   }
   if (cfg.geojson) return { href: cfg.geojson.sourceHref || cfg.geojson.url, label: cfg.geojson.sourceLabel || 'Lake Tahoe Info monitoring sites (GeoJSON)' };
   return undefined;
+}
+
+/** "count stations" for "Count station", "SMART cameras" for "SMART camera": a group named in a sentence. */
+function groupPlural(group: string): string {
+  return plural(2, group.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase()));
+}
+
+/** One source link for each second set of sites (moreSites), shown after the panel's own. */
+export function sitesPanelMoreSources(cfg: SitesPanelConfig): { href: string; label: string }[] {
+  if (!cfg.sitesLayer) return [];
+  return (cfg.moreSites ?? []).map((more) => {
+    const service = more.service || SERVICE;
+    return { href: `${service}/${more.layer}`, label: `${serviceLabel(service)}, layer ${more.layer} (${groupPlural(more.group)})` };
+  });
 }
 
 /* ---------- Record years and the summary tiles ---------- */

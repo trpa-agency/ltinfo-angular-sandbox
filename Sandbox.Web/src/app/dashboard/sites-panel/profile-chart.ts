@@ -124,11 +124,12 @@ export class ProfileChart {
     const d = DEFAULT_VEGA_THEME;
     return {
       seriesColors: [token(SITE_TOKEN, d.seriesColors[0]), token(MEDIAN_TOKEN, '#8d8d8d')],
-      textColor: token('--color-content-default-secondary', d.textColor),
+      // As in the chart panel: the Monitoring Dashboard style's chart grays, else the theme's own.
+      textColor: token('--mon-chart-text', token('--color-content-default-secondary', d.textColor)),
       titleColor: token('--color-content-default', d.titleColor),
-      gridColor: token('--color-border-default-subtle', d.gridColor),
-      axisColor: token('--color-border-default', d.axisColor),
-      thresholdColor: token('--color-content-default-secondary', d.thresholdColor),
+      gridColor: token('--mon-chart-grid', token('--color-border-default-subtle', d.gridColor)),
+      axisColor: token('--mon-chart-axis', token('--color-border-default', d.axisColor)),
+      thresholdColor: token('--mon-standard', token('--color-content-default-secondary', d.thresholdColor)),
       gapColor: token('--color-background-elevation-sunken', d.gapColor),
       surfaceColor: token('--color-background-elevation-raised', d.surfaceColor),
       fontFamily: token('--typography-font-family-sans', d.fontFamily),

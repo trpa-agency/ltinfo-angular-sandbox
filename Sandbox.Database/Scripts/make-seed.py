@@ -13,7 +13,9 @@ Sources, all public:
   - extra-categories.json beside this file: categories removed and added on top of
     programs.json, the programs placed under the new ones, and pages built from threshold
     indicators that have no monitoring program (from the Threshold Dashboard record). A page
-    written there with a sitesLayer gets its mapped sites from that layer
+    written there with a sitesLayer gets its mapped sites from that layer. Its extend key adds
+    to a page that programs.json or LT Info already defines (program id to what is added):
+    Traffic Volumes takes the SMART cameras as a second set of sites (moreSites) with their charts
 
     python Sandbox.Database/Scripts/make-seed.py [path to programs.json]
 
@@ -25,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_PROGRAMS = os.path.join(HERE, "..", "..", "..", "ltinfo-monitoring-dashboard", "programs.json")
 API = "https://internalapi.laketahoeinfo.org"
 MAP_SERVICE = "https://maps.trpa.org/server/rest/services/LTInfo_Monitoring/MapServer"
-CONFIG_KEYS = ("measures", "sitesLayer", "sitesPerYear", "mapLayer", "overlays", "filters")
+CONFIG_KEYS = ("measures", "sitesLayer", "moreSites", "sitesPerYear", "mapLayer", "overlays", "filters")
 SITE_PROFILES = os.path.join(HERE, "site-profiles.json")
 EXTRA_CATEGORIES = os.path.join(HERE, "extra-categories.json")
 
@@ -201,7 +203,36 @@ def merged_categories(data):
     dropped = sorted(set(pool) - placed)
     if dropped:
         print("  programs of removed categories that extra-categories.json does not place:", dropped)
+    extend = {int(k): v for k, v in extra.get("extend", {}).items() if not k.startswith("_")}
+    for c in categories:
+        c["programs"] = [extended(p, extend.pop(p["id"])) if p["id"] in extend else p for p in c["programs"]]
+    if extend:
+        print("  extra-categories.json extends programs that are not on the site:", sorted(extend))
     return categories, extra.get("organizations", {})
+
+
+def extended(p, more):
+    """A program with what extra-categories.json's extend adds to it, for a page that takes in another.
+
+    measures are added after the program's own, and measureHeading goes on its first chart so the
+    two groups read apart. sitesLayer keys are added to its sites layer. description, approach,
+    and partners are kept aside and added after what LT Info holds, where main() reads them.
+    Anything else (moreSites, relatedIndicators) is set as written."""
+    p = dict(p)
+    own = [dict(m) for m in p.get("measures", [])]
+    if own and more.get("measureHeading"):
+        own[0]["heading"] = more["measureHeading"]
+    if own or more.get("measures"):
+        p["measures"] = own + more.get("measures", [])
+    if more.get("sitesLayer"):
+        p["sitesLayer"] = dict(p.get("sitesLayer", {}), **more["sitesLayer"])
+    p["addDescription"] = paragraphs(more.get("description"))
+    p["addApproach"] = paragraphs(more.get("approach"))
+    p["addPartners"] = more.get("partners", [])
+    for k, v in more.items():
+        if k not in ("measures", "measureHeading", "sitesLayer", "description", "approach", "partners"):
+            p[k] = v
+    return p
 
 
 def home_page_data(repo):
@@ -364,9 +395,18 @@ def main():
                     images.append((p["id"], guid, caption, credit, 1 if n_images == 1 else 0, n_images * 10))
             if not name:
                 raise SystemExit(f"program {p['id']} has no name")
+            # What extend adds comes after what LT Info holds.
+            desc = paragraphs([desc, p.get("addDescription")])
+            appr = paragraphs([appr, p.get("addApproach")])
+            for org in p.get("addPartners", []):
+                if link_partner(p["id"], org, short_names.get(org), (n_partners + 1) * 10):
+                    n_partners += 1
             config = {k: p[k] for k in CONFIG_KEYS if p.get(k)}
             if p.get("ownSites") and p.get("sitesLayer"):
-                own_sites[p["id"]] = p["sitesLayer"]
+                own_sites.setdefault(p["id"], []).append(p["sitesLayer"])
+            # A second set of sites is never in the dashboard repo's snapshot: seed it from its layer.
+            for more in p.get("moreSites", []):
+                own_sites.setdefault(p["id"], []).append(more)
             if p["id"] in profiles:
                 config["siteProfile"] = profiles[p["id"]]
             indicator_ids = list(p.get("relatedIndicators", [])) + related_ids.get(str(p["id"]), [])
@@ -405,9 +445,9 @@ def main():
         for lat, lng, name in sp.get("sites") or []:
             lines.append(f"INSERT INTO dbo.MonitoringSite (MonitoringProgramID, SiteName, SiteKind, Latitude, Longitude) VALUES ({pid}, {q(name)}, 'site', {lat}, {lng});")
             kinds["site"] += 1
-        if pid in own_sites:
-            pts = site_points(own_sites[pid])
-            print(f"  {pid:>5} sites from {own_sites[pid].get('service', MAP_SERVICE).split('/services/')[-1]} layer {own_sites[pid]['layer']}: {len(pts)} points")
+        for layer in own_sites.get(pid, []):
+            pts = site_points(layer)
+            print(f"  {pid:>5} sites from {layer.get('service', MAP_SERVICE).split('/services/')[-1]} layer {layer['layer']}: {len(pts)} points")
             for lat, lng, name in pts:
                 lines.append(f"INSERT INTO dbo.MonitoringSite (MonitoringProgramID, SiteName, SiteKind, Latitude, Longitude) VALUES ({pid}, {q(name)}, 'site', {lat}, {lng});")
                 kinds["site"] += 1

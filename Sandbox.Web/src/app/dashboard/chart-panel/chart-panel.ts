@@ -30,13 +30,16 @@ import type { Measure, PanelSource } from '../../lib/measures';
 import {
   ERROR_STATE,
   defaultPick,
+  defaultPickOf,
   emptyStateText,
   measureChartSpec,
   measureColumns,
   measureView,
   pickChoices,
   pickedRows,
+  picksOneAtATime,
   queryPanelRows,
+  queryPickCounts,
 } from '../../lib/measures';
 import type { PanelState } from '../../lib/sites';
 import { serviceLabel } from '../../lib/sites';
@@ -50,6 +53,13 @@ import {
   tooltipValueField,
   vegaLiteSpec,
 } from '../../lib/vega-spec';
+
+/** A measure asked one pick value at a time: its choices, the one shown first, and that one's rows. */
+interface FirstPick {
+  rows: Attributes[];
+  choices: string[];
+  picked: string | undefined;
+}
 
 /** What a chart panel reports once its rows have arrived. */
 export interface ChartPanelData {
@@ -196,14 +206,24 @@ export class ChartPanel {
     return untracked(this.measure);
   });
 
-  /** Every row loaded, before the pick. */
+  /** Every row loaded, before the pick. For a measure asked one pick value at a time, the picked value's rows. */
   private readonly all = signal<Attributes[]>([]);
-  protected readonly choices = computed(() => pickChoices(this.current(), this.all()));
+  /**
+   * The choices of a measure asked one pick value at a time (pickQuery), which come from their
+   * own small request; null for every other measure, whose choices are read from its rows.
+   */
+  private readonly pickList = signal<string[] | null>(null);
+  /** Rows already fetched for a pick value, so going back to it does not ask again. */
+  private readonly pickCache = new Map<string, Attributes[]>();
+  /** Counts pick changes, so an answer for an earlier pick, or an earlier measure, is dropped. */
+  private pickRun = 0;
+  protected readonly choices = computed(() => this.pickList() ?? pickChoices(this.current(), this.all()));
   protected readonly pickOptions = computed<Option[]>(() => this.choices().map((c) => ({ label: c, value: c })));
   /** The rows shown: the picked value's rows, sorted and capped by the measure. */
   protected readonly rows = computed(() => {
     const m = this.current();
-    return measureView(m, pickedRows(m, this.all(), this.picked()));
+    const all = this.all();
+    return measureView(m, this.pickList() ? all : pickedRows(m, all, this.picked()));
   });
   protected readonly columns = computed(() => measureColumns(this.current()));
   /** Table cells as text, built once per row set. */
@@ -253,11 +273,19 @@ export class ChartPanel {
         this.hasData.set(false);
         this.all.set([]);
         this.picked.set(undefined);
+        this.pickList.set(null);
         this.tooltip.set(null);
       });
-      queryPanelRows(measure, source).then(
-        (rows) => {
-          if (!stale && !this.destroyed) this.receive(measure, rows);
+      this.pickCache.clear();
+      this.pickRun += 1;
+      // A measure asked one pick value at a time: the choices first, then the rows of the one shown.
+      const rows: Promise<Attributes[] | FirstPick> =
+        source || !picksOneAtATime(measure) ? queryPanelRows(measure, source) : this.queryFirstPick(measure);
+      rows.then(
+        (result) => {
+          if (stale || this.destroyed) return;
+          if (Array.isArray(result)) this.receive(measure, result);
+          else this.receive(measure, result.rows, result);
         },
         (err: unknown) => {
           if (stale || this.destroyed) return;
@@ -319,9 +347,22 @@ export class ChartPanel {
     this.embedded = null;
   }
 
-  private receive(measure: Measure, all: Attributes[]): void {
-    const choices = pickChoices(measure, all);
-    const picked = defaultPick(measure, all, choices);
+  /** The choices of a pickQuery measure, and the rows of the one shown first. */
+  private async queryFirstPick(measure: Measure): Promise<FirstPick> {
+    const counts = await queryPickCounts(measure);
+    const choices = counts.map((c) => c.value);
+    const picked = defaultPickOf(measure, counts);
+    const rows = picked == null ? [] : await queryPanelRows(measure, null, {}, picked);
+    return { rows, choices, picked };
+  }
+
+  /** `byPick` is given for a measure asked one pick value at a time: its choices and the one the rows are for. */
+  private receive(measure: Measure, all: Attributes[], byPick?: { choices: string[]; picked: string | undefined }): void {
+    const picked = byPick ? byPick.picked : defaultPick(measure, all, pickChoices(measure, all));
+    if (byPick) {
+      this.pickList.set(byPick.choices);
+      if (picked != null) this.pickCache.set(picked, all);
+    }
     this.all.set(all);
     this.picked.set(picked);
     this.view.set('chart');
@@ -409,11 +450,12 @@ export class ChartPanel {
     const slots = seriesCount <= FEW_SERIES_TOKENS.length ? FEW_SERIES_TOKENS : SERIES_TOKENS;
     return {
       seriesColors: slots.map((name, i) => token(name, d.seriesColors[i])),
-      textColor: token('--color-content-default-secondary', d.textColor),
+      // The --mon-chart tokens are set by the Monitoring Dashboard style; without it the theme's own grays stand.
+      textColor: token('--mon-chart-text', token('--color-content-default-secondary', d.textColor)),
       titleColor: token('--color-content-default', d.titleColor),
-      gridColor: token('--color-border-default-subtle', d.gridColor),
-      axisColor: token('--color-border-default', d.axisColor),
-      thresholdColor: token('--color-content-default-secondary', d.thresholdColor),
+      gridColor: token('--mon-chart-grid', token('--color-border-default-subtle', d.gridColor)),
+      axisColor: token('--mon-chart-axis', token('--color-border-default', d.axisColor)),
+      thresholdColor: token('--mon-standard', token('--color-content-default-secondary', d.thresholdColor)),
       gapColor: token('--color-background-elevation-sunken', d.gapColor),
       surfaceColor: token('--color-background-elevation-raised', d.surfaceColor),
       fontFamily: token('--typography-font-family-sans', d.fontFamily),
@@ -454,8 +496,47 @@ export class ChartPanel {
   protected onPick(event: Event): void {
     const value = (event as EcologyChange).detail?.value;
     if (typeof value !== 'string' || value === this.picked() || !this.choices().includes(value)) return;
+    if (this.pickList()) {
+      void this.switchPick(value);
+      return;
+    }
     this.picked.set(value);
     this.emitLoaded();
+  }
+
+  /**
+   * A measure asked one pick value at a time: fetch the new value's rows (once), with the chart
+   * on screen under the loading line meanwhile. A value whose rows do not arrive, or that has
+   * none, goes back to the one shown, so the reader is never left without the pick.
+   */
+  private async switchPick(value: string): Promise<void> {
+    const measure = this.current();
+    const run = (this.pickRun += 1);
+    const before = this.picked();
+    this.picked.set(value);
+    this.tooltip.set(null);
+    let rows = this.pickCache.get(value);
+    if (!rows) {
+      this.state.set('loading');
+      try {
+        rows = await queryPanelRows(measure, null, {}, value);
+      } catch (err: unknown) {
+        if (run !== this.pickRun || this.destroyed) return;
+        console.warn(`${measure.title}, ${value}: ${err instanceof Error ? err.message : String(err)}`);
+        rows = [];
+      }
+      if (run !== this.pickRun || this.destroyed) return;
+      if (rows.length) this.pickCache.set(value, rows);
+    }
+    if (!measureView(measure, rows).length) {
+      this.picked.set(before);
+      this.settle('ready');
+      return;
+    }
+    this.all.set(rows);
+    this.emitLoaded();
+    // The draw effect settles the panel once the new chart is up; a hidden chart (table view) has none to wait for.
+    if (this.state() === 'loading' && this.view() !== 'chart') this.settle('ready');
   }
 
   protected onView(event: Event): void {

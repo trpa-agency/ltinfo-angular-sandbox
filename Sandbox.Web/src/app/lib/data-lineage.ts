@@ -178,6 +178,17 @@ export function programUses(programId: number, config: DashboardConfig | null): 
     });
   }
 
+  for (const more of config.moreSites ?? []) {
+    push(fromService(more.service, more.layer), {
+      kind: 'sites',
+      title: `Monitoring ${more.unit || 'site'}s`,
+      fields: nonEmpty([more.name, more.code, more.year, more.first, more.last, more.status, more.active]),
+      virtualFields: [],
+      where: more.where ?? '',
+      upstream: '',
+    });
+  }
+
   const perYear = config.sitesPerYear;
   if (perYear) {
     push(fromService(perYear.service, perYear.layer), {

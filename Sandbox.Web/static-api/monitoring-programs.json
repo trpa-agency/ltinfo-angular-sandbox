@@ -667,37 +667,22 @@
   ]
  },
  {
-  "MonitoringProgramID": 9931,
-  "MonitoringProgramName": "SMART Traffic Cameras",
-  "CategoryID": 10,
-  "CategoryName": "Transportation and Sustainable Communities",
-  "ThemeColor": "#DB5B00",
-  "IsFeatured": false,
-  "PartnerCount": 2,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 15,
-  "PartnerNames": [
-   "Tahoe Transportation District",
-   "Tahoe Regional Planning Agency"
-  ]
- },
- {
   "MonitoringProgramID": 64,
   "MonitoringProgramName": "Traffic Volumes",
   "CategoryID": 10,
   "CategoryName": "Transportation and Sustainable Communities",
   "ThemeColor": "#DB5B00",
   "IsFeatured": true,
-  "PartnerCount": 2,
+  "PartnerCount": 4,
   "Template": "map",
   "ImageCount": 5,
   "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/7c80f8e6-8957-4ded-8f49-60714497420a",
-  "SiteCount": 80,
+  "SiteCount": 95,
   "PartnerNames": [
    "Nevada Department of Transportation",
-   "California Department of Transportation"
+   "California Department of Transportation",
+   "Tahoe Transportation District",
+   "Tahoe Regional Planning Agency"
   ]
  },
  {

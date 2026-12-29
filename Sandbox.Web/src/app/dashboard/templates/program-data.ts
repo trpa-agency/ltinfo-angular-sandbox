@@ -82,6 +82,7 @@ export function programData(
           program: name,
           color,
           sitesLayer: config.sitesLayer,
+          ...(config.moreSites?.length ? { moreSites: config.moreSites } : {}),
           mapLayer,
           overlays: config.overlays,
           siteProfile: config.siteProfile ?? null,

@@ -25,15 +25,15 @@ export const TEMPLATE_LABELS: Record<Template, string> = {
 /** What Sandbox.Database seeds. Change a number here when the seed changes. */
 export const seed = {
   database: 'LTInfoSandbox',
-  programs: 116,
+  programs: 115,
   categories: 14,
   featured: 16,
   /** The 16 programs seed.sql marks IsFeatured = 1, so a stray one is named in the failure. */
   featuredIds: [13, 16, 33, 34, 36, 39, 61, 62, 63, 64, 65, 66, 69, 76, 77, 82],
   partnerLinks: 319,
   /** How many programs use each page layout. */
-  templates: { map: 43, charts: 64, context: 9 },
-  /** Program photos: 67 files across 40 programs; the other 76 programs have none. */
+  templates: { map: 42, charts: 64, context: 9 },
+  /** Program photos: 67 files across 40 programs; the other 75 programs have none. */
   photos: 67,
   programsWithPhotos: 40,
   /** The charts layout, and the program the detail and write tests use. One photo. */
@@ -93,13 +93,24 @@ export const seed = {
     category: 'Housing and Economy',
     charts: ['Units by jurisdiction and status', 'Units built each year since 2012', 'Existing units by housing type'],
   },
-  /** A map page fed by partner data a TRPA script loads to its own feature service. */
-  smartCameras: {
-    id: 9931,
-    name: 'SMART Traffic Cameras',
+  /**
+   * Traffic Volumes: a map page with two sets of sites. The state count stations are its own
+   * sites layer; the SMART cameras, partner data a TRPA script loads to its own feature service,
+   * are a second set (moreSites) with their own charts. The cameras were page 9931 until
+   * Dec. 29, 2026.
+   */
+  trafficVolumes: {
+    id: 64,
+    name: 'Traffic Volumes',
     category: 'Transportation and Sustainable Communities',
     service: 'https://maps.trpa.org/server/rest/services/Transportation_SMART/FeatureServer',
+    /** Seeded points: 80 count stations and the 15 cameras the layer held when the seed was made. */
+    stations: 80,
     cameras: 15,
+    /** The two headings that split the charts, in page order. */
+    headings: ['State count stations', 'SMART cameras'],
+    /** The count stations' own chart; the sites-monitored-each-year chart is one more panel. */
+    stationCharts: ['Winter traffic volume'],
     charts: [
       'Vehicles counted each day',
       'Vehicles by time of day',
@@ -185,7 +196,7 @@ export const seed = {
   airQualityPrograms: 9,
   unknownId: 999999,
   /** GET /summary, and the totals in the home page hero. */
-  summary: { programs: 116, categories: 14, mappedSites: 1842, partners: 61, photos: 67 },
+  summary: { programs: 115, categories: 14, mappedSites: 1842, partners: 61, photos: 67 },
   /** GET /monitoring-sites: one point per site, and one per mapped area or line. */
   sites: { total: 1842, site: 881, area: 927, line: 34 },
   /** Three categories the home page tests open. Folder is the /category/:folder address. */
@@ -208,9 +219,10 @@ export const HOME_SECTIONS = [
   { id: 'about', nav: 'About', heading: 'About Monitoring' },
 ] as const;
 
-/** The face of Ecology's default theme, which the app uses (no data-theme attribute). */
-export const FONT_FAMILY = 'DM Sans';
-export const FONT_PATTERN = /DM Sans/;
+/** The face of Ecology's LT Info theme, which the app uses (data-theme="ltinfo" on html). */
+export const THEME = 'ltinfo';
+export const FONT_FAMILY = 'Lexend Deca';
+export const FONT_PATTERN = /Lexend Deca/;
 
 /** True once the theme face's files have arrived, not only been asked for. */
 export async function fontLoaded(page: Page): Promise<boolean> {
