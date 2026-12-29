@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { EsaBadge, EsaBadgeVariant } from '../../ecology/esa-badge';
 import { EsaCard } from '../../ecology/esa-card';
@@ -65,7 +66,7 @@ const STATUS_VARIANT: Record<ActionStatus, EsaBadgeVariant> = {
 @Component({
   selector: 'app-project-plan',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Breadcrumb, EsaBadge, EsaCard, EsaStat, PlanTimeline],
+  imports: [Breadcrumb, EsaBadge, EsaCard, EsaStat, PlanTimeline, RouterLink],
   templateUrl: './project-plan.html',
   styleUrl: './project-plan.scss',
 })

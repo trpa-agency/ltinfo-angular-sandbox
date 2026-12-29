@@ -1,0 +1,266 @@
+<!-- mon-lego-checked: esa-stat for the four headline counts, esa-badge for the yes, maybe, and
+     no of the list, esa-card and esa-empty-state while the list loads. No lego draws a plain
+     reading table, so the three tables are the shared reading table (shared/_reading-table.scss). -->
+<div class="pp">
+  <header class="pp__header">
+    <app-breadcrumb [trail]="trail" />
+    <h1 class="pp__title typography-heading-lg">Proposed Programs</h1>
+    <p class="pp__summary typography-body-lg">
+      The Draft Master List for the new Monitoring Dashboard: the programs proposed for it, by category, and what the
+      list does with every page in this sandbox.
+    </p>
+    @if (list(); as list) {
+      <dl class="pp__meta typography-label-md">
+        <div class="pp__meta-pair">
+          <dt>Status</dt>
+          <dd>{{ list._status }}</dd>
+        </div>
+        <div class="pp__meta-pair">
+          <dt>Plan</dt>
+          <dd><a routerLink="/project-plan">Redesign Plan</a></dd>
+        </div>
+      </dl>
+    }
+  </header>
+
+  @switch (loaded().status) {
+    @case ('loading') {
+      <esa-card><esa-empty-state title="Loading the list" /></esa-card>
+    }
+    @case ('error') {
+      <esa-card>
+        <div role="alert">
+          <esa-empty-state title="The list could not be loaded" description="Reload the page to try again." />
+        </div>
+      </esa-card>
+    }
+    @case ('ready') {
+      @if (tally(); as t) {
+        <div class="pp__tiles" role="group" aria-label="The list in numbers">
+          <esa-stat
+            [value]="t.programs"
+            label="Proposed programs"
+            [sub]="'In ' + t.categories + ' categories. ' + t.kind.existing + ' are LT Info programs today and ' + t.kind.new + ' are new'"
+          />
+          <esa-stat
+            [value]="t.onDashboard.yes"
+            label="On the dashboard"
+            [sub]="t.onDashboard.maybe + ' more are a maybe'"
+          />
+          <esa-stat
+            [value]="t.featured.yes"
+            label="Featured"
+            [sub]="t.featured.maybe + ' maybe, ' + t.featured.no + ' not featured'"
+          />
+          <esa-stat
+            [value]="t.withPage + ' of ' + t.programs"
+            label="Have a sandbox page"
+            [sub]="(pages()?.absorbed ?? 0) + ' more pages fold into them'"
+          />
+        </div>
+      }
+
+      <section class="pp__section" aria-labelledby="pp-programs">
+        <h2 id="pp-programs" class="pp__h2 typography-title-strong">Programs by Category</h2>
+        <p class="pp__text typography-body-md">
+          On Dashboard and Featured are the list's own yes, maybe, or no. In the Sandbox names the page a program lives
+          on here, and the pages the list combines into it.
+        </p>
+        <div class="ptable" tabindex="0" role="region" aria-labelledby="pp-programs">
+          <table class="ptable__table ptable__table--programs typography-body-sm">
+            <thead>
+              <tr>
+                <th scope="col">Program</th>
+                <th scope="col">On Dashboard</th>
+                <th scope="col">Featured</th>
+                <th scope="col">Today</th>
+                <th scope="col">Build Status</th>
+                <th scope="col">In the Sandbox</th>
+              </tr>
+            </thead>
+            @for (group of groups(); track group.category) {
+              <tbody [attr.data-category]="group.category">
+                <tr class="ptable__group">
+                  <th colspan="6" scope="rowgroup">
+                    @if (group.folder) {
+                      <a [routerLink]="['/category', group.folder]">{{ group.category }}</a>
+                    } @else {
+                      {{ group.category }}
+                    }
+                    <span class="pp-count">{{ group.rows.length }} {{ group.rows.length === 1 ? 'program' : 'programs' }}</span>
+                  </th>
+                </tr>
+                @for (row of group.rows; track row.program.key) {
+                  <tr [attr.data-program]="row.program.key" [attr.data-state]="row.state">
+                    <th scope="row" class="pp-program">
+                      {{ row.name }}
+                      @if (row.program.ended) {
+                        <span class="ptable__sub">Ended</span>
+                      }
+                      @if (row.rename) {
+                        <span class="ptable__sub">To be renamed {{ row.rename }}</span>
+                      }
+                      @if (row.program.note) {
+                        <span class="ptable__sub pp-note">{{ row.program.note }}</span>
+                      }
+                    </th>
+                    <td class="ptable__nowrap">
+                      <esa-badge
+                        [value]="likelihoodLabel[row.program.onDashboard]"
+                        [variant]="likelihoodVariant[row.program.onDashboard]"
+                        size="sm"
+                      />
+                    </td>
+                    <td class="ptable__nowrap">
+                      <esa-badge
+                        [value]="likelihoodLabel[row.program.featured]"
+                        [variant]="likelihoodVariant[row.program.featured]"
+                        size="sm"
+                      />
+                    </td>
+                    <td class="ptable__nowrap">{{ row.program.kind === 'existing' ? 'LT Info program' : 'New' }}</td>
+                    <td>{{ row.program.buildStatus }}</td>
+                    <td class="pp-sandbox">
+                      <span class="pp-state typography-label-sm-strong">{{ stateLabel[row.state] }}</span>
+                      @if (row.page; as page) {
+                        @if (page.exists) {
+                          <a [routerLink]="['/programs', page.id]">{{ page.name }}</a>
+                        } @else {
+                          {{ page.name }}
+                        }
+                      }
+                      @if (row.ltinfo) {
+                        <span class="ptable__sub">Builds on {{ row.ltinfo }}</span>
+                      }
+                      @if (row.absorbs.length) {
+                        <span class="ptable__sub">{{ row.page ? 'Folds in' : 'Combines' }}:</span>
+                        <ul class="pp-pages">
+                          @for (page of row.absorbs; track page.id) {
+                            <li>
+                              @if (page.exists) {
+                                <a [routerLink]="['/programs', page.id]">{{ page.name }}</a>
+                              } @else {
+                                {{ page.name }}
+                              }
+                            </li>
+                          }
+                        </ul>
+                      }
+                      @if (row.program.reading === 'mine') {
+                        <span class="ptable__sub">The list does not name these pages; the match was made in the sandbox.</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            }
+          </table>
+        </div>
+      </section>
+
+      <section class="pp__section" aria-labelledby="pp-leaving">
+        <h2 id="pp-leaving" class="pp__h2 typography-title-strong">Pages Leaving the Dashboard</h2>
+        <p class="pp__text typography-body-md">
+          Sandbox pages the list takes off the Monitoring Dashboard without folding them into a program.
+        </p>
+        <div class="ptable" tabindex="0" role="region" aria-labelledby="pp-leaving">
+          <table class="ptable__table ptable__table--pages typography-body-sm">
+            <thead>
+              <tr>
+                <th scope="col">Page</th>
+                <th scope="col">Category</th>
+                <th scope="col">What Happens</th>
+                <th scope="col">Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of leaving(); track row.page.id) {
+                <tr [attr.data-page]="row.page.id">
+                  <th scope="row">
+                    @if (row.page.exists) {
+                      <a [routerLink]="['/programs', row.page.id]">{{ row.page.name }}</a>
+                    } @else {
+                      {{ row.page.name }}
+                    }
+                  </th>
+                  <td>{{ row.page.category }}</td>
+                  <td>{{ row.what }}</td>
+                  <td>{{ row.reason }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (ltinfoOnly().length) {
+          <h3 id="pp-ltinfo-only" class="pp__h3 typography-title-sm-strong">LT Info Programs the List Removes</h3>
+          <p class="pp__text typography-body-md">These are in LT Info today and were never pages in this sandbox.</p>
+          <ul class="pp-plain typography-body-sm" aria-labelledby="pp-ltinfo-only">
+            @for (item of ltinfoOnly(); track item.id) {
+              <li>{{ item.text }}</li>
+            }
+          </ul>
+        }
+      </section>
+
+      <section class="pp__section" aria-labelledby="pp-unlisted">
+        <h2 id="pp-unlisted" class="pp__h2 typography-title-strong">Pages Not on the List</h2>
+        <p class="pp__text typography-body-md">
+          Sandbox pages the list has no row for. Each needs a decision: take it to the list, fold it into a program, or
+          leave it off.
+        </p>
+        <div class="ptable" tabindex="0" role="region" aria-labelledby="pp-unlisted">
+          <table class="ptable__table ptable__table--pages typography-body-sm">
+            <thead>
+              <tr>
+                <th scope="col">Page</th>
+                <th scope="col">Category</th>
+                <th scope="col">Why It Is Open</th>
+              </tr>
+            </thead>
+            @for (group of unlisted(); track group.group) {
+              <tbody [attr.data-group]="group.group">
+                <tr class="ptable__group">
+                  <th colspan="3" scope="rowgroup">
+                    {{ group.group }}
+                    <span class="pp-count">{{ group.rows.length }} {{ group.rows.length === 1 ? 'page' : 'pages' }}</span>
+                  </th>
+                </tr>
+                @for (row of group.rows; track row.page.id) {
+                  <tr [attr.data-page]="row.page.id">
+                    <th scope="row">
+                      @if (row.page.exists) {
+                        <a [routerLink]="['/programs', row.page.id]">{{ row.page.name }}</a>
+                      } @else {
+                        {{ row.page.name }}
+                      }
+                    </th>
+                    <td>{{ row.page.category }}</td>
+                    <td>{{ row.reason }}</td>
+                  </tr>
+                }
+              </tbody>
+            }
+          </table>
+        </div>
+      </section>
+
+      @if (pages(); as p) {
+        <p class="pp__text typography-body-md" data-check="pages">
+          The sandbox has {{ p.total }} pages. {{ p.page }} are a proposed program's page, {{ p.absorbed }} fold into
+          one, {{ p.leaving }} leave the dashboard, and {{ p.notOnList }} are not on the list.
+        </p>
+      }
+
+      @if (list(); as list) {
+        <div class="pp__sources typography-meta">
+          <p>Sources:</p>
+          <ul>
+            @for (source of list._sources; track source) {
+              <li>{{ source }}</li>
+            }
+          </ul>
+        </div>
+      }
+    }
+  }
+</div>
