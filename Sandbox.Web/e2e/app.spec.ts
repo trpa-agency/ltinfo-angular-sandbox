@@ -533,6 +533,21 @@ test.describe('Program page, shared parts', () => {
     await expect(tile(page, 'total').locator('.esa-stat__sub')).toHaveCount(0);
   });
 
+  test('the year charts of program 39 mark the years with no survey as No Data, bars and line alike', async ({ page }) => {
+    test.setTimeout(PANEL_TIMEOUT_MS * 2);
+    const { id, name, chartPanels: charts, sitesPanels: maps } = seed.yellowCress;
+    await openProgram(page, id, name);
+    await expectPanelsSettled(page, charts, maps);
+    // Bars (occupied sites) and a line (lake level) on the same survey years, which skip
+    // 1984, 1985, 1987, 2010, 2013, and 2015.
+    for (const title of ['Occupied Tahoe yellow cress sites', 'Lake level during surveys']) {
+      const panel = chartPanels(page).filter({ hasText: title });
+      test.skip((await panel.getAttribute('data-state')) !== 'ready', 'the map service did not answer');
+      expect(Number(await panel.getAttribute('data-gaps'))).toBeGreaterThan(0);
+      await expect(panel.locator('.visually-hidden')).toContainText('No data between 1983 and 1986.');
+    }
+  });
+
   test('the featured button saves through the API and is restored afterward', async ({
     page,
     request,

@@ -1056,6 +1056,9 @@ export function profileChartSpec(
     title,
     type: 'line',
     xKind: 'linear',
+    // The holes in a site's record are worked out above, against the years the other sites
+    // were surveyed; the chart's own rule would also shade years nobody surveyed.
+    gaps: false,
     zero: record.zero !== false,
     threshold:
       standard == null

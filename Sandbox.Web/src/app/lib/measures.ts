@@ -120,8 +120,8 @@ export interface Measure {
   /** false lets the value axis start above zero. */
   zero?: boolean;
   /**
-   * Draws a gray "No Data" block over a long stretch with no values. On by default on a date
-   * axis; true turns it on for a year axis, and false turns it off.
+   * Draws a gray "No Data" block over a stretch with no values. On by default on a date axis
+   * and on a year axis (lines and bars); false turns it off.
    */
   gaps?: boolean;
   span?: MeasureSpan;

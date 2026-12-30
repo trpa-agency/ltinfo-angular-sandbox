@@ -49,9 +49,10 @@ export interface ChartSpec {
   categoryLabels?: Record<string, string>;
   threshold?: ChartThreshold | null;
   /**
-   * Mark stretches of the axis with no values as "No Data". On by default for a date axis,
-   * where a hole in a dated record is missing data; a year axis asks for it, since years are
-   * often sparse by design (a census, a survey every five years).
+   * Mark stretches of the axis with no values as "No Data". On by default for a date axis and
+   * for a year axis, lines and bars: a hole is measured against the record's own usual step,
+   * so a census every ten years has none. A linear axis that is not years asks for it, and
+   * false turns it off.
    */
   gaps?: boolean;
   series: ChartSeries[];
