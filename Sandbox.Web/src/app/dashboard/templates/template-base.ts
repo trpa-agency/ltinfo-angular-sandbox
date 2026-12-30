@@ -1,6 +1,7 @@
-import { Directive, computed, input, signal } from '@angular/core';
+import { Directive, computed, inject, input, signal } from '@angular/core';
 
 import type { DashboardConfig, MonitoringProgramDetail } from '../../api/models';
+import { SavedHeadlinesStore } from '../summary-tiles/saved-headlines';
 import { TileTracker } from '../summary-tiles/tile-tracker';
 import type { FilterState } from '../../lib/page-filters';
 import { ProgramData, programData } from './program-data';
@@ -17,6 +18,7 @@ const sameConfig = (a: DashboardConfig | null, b: DashboardConfig | null): boole
 @Directive()
 export abstract class TemplateBase {
   readonly program = input.required<MonitoringProgramDetail>();
+  private readonly savedHeadlines = inject(SavedHeadlinesStore);
 
   // Saving Featured or the layout replaces the program object. The name, the
   // color, and the config are compared by value, so a save does not hand the
@@ -50,6 +52,8 @@ export abstract class TemplateBase {
     computed(() => this.data().measures[0] ?? null),
     // The tiles count the first map only; on a page of several, they name it.
     computed(() => (this.data().maps.length > 1 ? this.data().maps[0].title : null)),
+    // The first measure's saved figure, shown until its chart answers.
+    computed(() => this.savedHeadlines.of(this.program().MonitoringProgramID, this.data().measures[0] ?? null)),
   );
 
   /** Every photo but the key photo: what the gallery shows. */

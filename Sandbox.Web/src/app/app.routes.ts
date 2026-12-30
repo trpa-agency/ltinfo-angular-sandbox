@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { Router, Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 
+import { HOME_TITLE } from './lib/home-page';
 import { Home } from './pages/home/home';
 import { ProgramDetail } from './pages/program-detail/program-detail';
 
@@ -63,7 +64,7 @@ export const routes: Routes = [
   {
     matcher: homeMatcher,
     component: Home,
-    title: 'Monitoring Programs | LT Info sandbox',
+    title: HOME_TITLE,
     // The hero runs edge to edge; the shell drops its column for this route.
     data: { fullBleed: true },
   },

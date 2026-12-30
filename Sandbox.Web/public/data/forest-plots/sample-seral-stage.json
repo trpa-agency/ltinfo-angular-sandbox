@@ -1,0 +1,82 @@
+{
+ "title": "Sample data: plots by seral stage and canopy cover",
+ "source": "https://github.com/trpa-agency/ForestHealth/blob/main/plot-network-design/forms/Plot-Data-Schema-and-Calculations.md",
+ "note": "Sample data for layout only. Made-up numbers, not measurements: no plot has been installed.",
+ "rows": [
+  {
+   "ForestType": "Sierran mixed conifer",
+   "Class": "Early",
+   "Plots": 1
+  },
+  {
+   "ForestType": "Sierran mixed conifer",
+   "Class": "Mid open",
+   "Plots": 19
+  },
+  {
+   "ForestType": "Sierran mixed conifer",
+   "Class": "Mid closed",
+   "Plots": 44
+  },
+  {
+   "ForestType": "Sierran mixed conifer",
+   "Class": "Late open",
+   "Plots": 4
+  },
+  {
+   "ForestType": "Sierran mixed conifer",
+   "Class": "Late closed",
+   "Plots": 2
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "Class": "Early",
+   "Plots": 0
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "Class": "Mid open",
+   "Plots": 17
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "Class": "Mid closed",
+   "Plots": 18
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "Class": "Late open",
+   "Plots": 1
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "Class": "Late closed",
+   "Plots": 4
+  },
+  {
+   "ForestType": "Red fir",
+   "Class": "Early",
+   "Plots": 0
+  },
+  {
+   "ForestType": "Red fir",
+   "Class": "Mid open",
+   "Plots": 12
+  },
+  {
+   "ForestType": "Red fir",
+   "Class": "Mid closed",
+   "Plots": 20
+  },
+  {
+   "ForestType": "Red fir",
+   "Class": "Late open",
+   "Plots": 5
+  },
+  {
+   "ForestType": "Red fir",
+   "Class": "Late closed",
+   "Plots": 3
+  }
+ ]
+}

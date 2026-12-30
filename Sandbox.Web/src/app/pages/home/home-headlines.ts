@@ -4,8 +4,10 @@ import { firstValueFrom } from 'rxjs';
 
 import type { MonitoringProgramSummary } from '../../api/models';
 import { SandboxApiService } from '../../api/sandbox-api.service';
+import { SavedHeadlinesStore } from '../../dashboard/summary-tiles/saved-headlines';
 import { EsaStat } from '../../ecology/esa-stat';
-import { Headline, TREND_HEIGHT, TREND_WIDTH, Trend, measureHeadline, trend } from '../../lib/headline';
+import { formatDate } from '../../lib/chart/format';
+import { Headline, TREND_HEIGHT, TREND_WIDTH, Trend, measureHeadline, savedHeadline, trend } from '../../lib/headline';
 import { HOME_HEADLINE_PROGRAMS } from '../../lib/home-page';
 import { queryPanelRows } from '../../lib/measures';
 
@@ -13,10 +15,15 @@ import { queryPanelRows } from '../../lib/measures';
 interface Entry {
   programId: number;
   name: string;
-  /** loading until the rows arrive; none when the program has no headline or its data failed. */
+  /** loading until the rows arrive; none when the program has no headline, or its data failed with nothing saved. */
   status: 'loading' | 'ready' | 'none';
   headline: Headline | null;
   trend: Trend | null;
+  /**
+   * Where the figure on the tile is from: live once the rows have arrived; saved while they
+   * are on their way; stale when they failed and the saved figure is all there is.
+   */
+  source: 'live' | 'saved' | 'stale' | null;
 }
 
 export type HomeHeadlinesState = 'loading' | 'ready' | 'empty';
@@ -27,11 +34,15 @@ export type HomeHeadlinesState = 'loading' | 'ready' | 'empty';
  * record as a small trend line and a link to the program. It is the figure the program's own
  * header leads with (lib/headline.ts), so the two never disagree.
  *
+ * The map service takes seconds to answer, so each tile opens with the figure saved by
+ * scripts/save-headlines.mjs and swaps in the live one when it arrives. If the live figure
+ * cannot be loaded the saved one stays, with a line that says when it was saved.
+ *
  *   <app-home-headlines [programs]="programs" />
  *
- * A program with no headline, or whose data does not load, is left out. For tests the host
- * carries data-state: loading until every tile has settled, then ready, or empty when none
- * has a figure.
+ * A program with no headline, or whose data does not load and has nothing saved, is left out.
+ * For tests the host carries data-state: loading until every tile has settled against the live
+ * service, then ready, or empty when none has a figure; each tile carries data-source.
  */
 @Component({
   selector: 'app-home-headlines',
@@ -40,15 +51,20 @@ export type HomeHeadlinesState = 'loading' | 'ready' | 'empty';
   host: { '[attr.data-state]': 'state()' },
   template: `
     <!-- mon-lego-checked: esa-stat carries each figure. The tile around it is a plain bordered
-         box, because the whole tile is not a link and esa-card's header and footer frame adds
-         nothing here. Ecology has no sparkline lego, so the trend line is the same inline SVG
+         box: esa-card's header and footer frame adds nothing here. The link is the program's
+         name, and its stylesheet stretches its reach over the whole tile. Ecology has no sparkline lego, so the trend line is the same inline SVG
          the program header draws; it is decorative, since the program page charts the record. -->
     @if (state() === 'empty') {
       <p class="headlines__none typography-body-sm" role="status">The headline measures could not be loaded.</p>
     } @else {
       <ul class="headlines" role="list">
         @for (tile of tiles(); track tile.programId) {
-          <li class="headline" [attr.data-program-id]="tile.programId" [attr.data-status]="tile.status">
+          <li
+            class="headline"
+            [attr.data-program-id]="tile.programId"
+            [attr.data-status]="tile.status"
+            [attr.data-source]="tile.source"
+          >
             @if (tile.headline; as figure) {
               <div class="headline__figure">
                 <esa-stat [value]="figure.value" [label]="figure.label" [sub]="figure.sub" />
@@ -62,6 +78,11 @@ export type HomeHeadlinesState = 'loading' | 'ready' | 'empty';
                   </svg>
                 }
               </div>
+              @if (tile.source === 'stale') {
+                <p class="headline__note typography-meta" role="status">
+                  Saved {{ savedOn() }}. The latest value could not be loaded.
+                </p>
+              }
             } @else {
               <p class="headline__wait typography-body-sm" role="status">Loading the latest value.</p>
             }
@@ -78,7 +99,10 @@ export class HomeHeadlines {
   readonly programs = input.required<readonly MonitoringProgramSummary[]>();
 
   private readonly api = inject(SandboxApiService);
+  private readonly saved = inject(SavedHeadlinesStore);
   private readonly entries = signal<readonly Entry[]>([]);
+  /** The day the saved figures were read, as the page writes a date. */
+  protected readonly savedOn = computed(() => formatDate(this.saved.savedOn()));
   private started = false;
   private destroyed = false;
 
@@ -119,52 +143,70 @@ export class HomeHeadlines {
         status: 'loading',
         headline: null,
         trend: null,
+        source: null,
       })),
     );
     this.listed.set(true);
 
     let configs;
+    let file;
     try {
-      configs = await firstValueFrom(this.api.getDashboardConfigs());
+      // Both are small files from the page's own address, so the saved figures are up at once.
+      [configs, file] = await Promise.all([firstValueFrom(this.api.getDashboardConfigs()), this.saved.ready()]);
     } catch {
       // The browser has logged the request; the section says the figures could not be loaded.
       this.settleAll();
       return;
     }
+    const measureOf = (id: number) =>
+      configs.find((config) => config.MonitoringProgramID === id)?.DashboardConfig?.measures?.[0] ?? null;
+    // The saved figure of each tile that has one, while the live one is on its way.
+    if (!this.destroyed) {
+      this.entries.update((entries) =>
+        entries.map((entry) => {
+          const headline = savedHeadline(file, entry.programId, measureOf(entry.programId));
+          return headline ? { ...entry, headline, trend: trend(headline.points, headline.threshold), source: 'saved' } : entry;
+        }),
+      );
+    }
     await Promise.all(
       listed.map(async (id) => {
-        const measure = configs.find((config) => config.MonitoringProgramID === id)?.DashboardConfig?.measures?.[0];
+        const measure = measureOf(id);
         let headline: Headline | null = null;
+        let failed = false;
         if (measure) {
           try {
             headline = measureHeadline(measure, await queryPanelRows(measure, null));
           } catch (error: unknown) {
+            failed = true;
             console.warn(`${measure.title}: ${error instanceof Error ? error.message : String(error)}`);
           }
         }
-        this.settle(id, headline);
+        this.settle(id, headline, failed);
       }),
     );
   }
 
-  private settle(id: number, headline: Headline | null): void {
+  /** The live answer for a tile: its figure, none, or a failure, which leaves a saved figure standing. */
+  private settle(id: number, headline: Headline | null, failed: boolean): void {
     if (this.destroyed) return;
     this.entries.update((entries) =>
-      entries.map((entry) =>
-        entry.programId === id
-          ? {
-              ...entry,
-              status: headline ? 'ready' : 'none',
-              headline,
-              trend: headline ? trend(headline.points, headline.threshold) : null,
-            }
-          : entry,
-      ),
+      entries.map((entry): Entry => {
+        if (entry.programId !== id) return entry;
+        if (failed && entry.headline) return { ...entry, status: 'ready', source: 'stale' };
+        return {
+          ...entry,
+          status: headline ? 'ready' : 'none',
+          headline,
+          trend: headline ? trend(headline.points, headline.threshold) : null,
+          source: headline ? 'live' : null,
+        };
+      }),
     );
   }
 
   private settleAll(): void {
     if (this.destroyed) return;
-    this.entries.update((entries) => entries.map((entry) => ({ ...entry, status: 'none' })));
+    this.entries.update((entries) => entries.map((entry) => ({ ...entry, status: 'none', headline: null, trend: null, source: null })));
   }
 }

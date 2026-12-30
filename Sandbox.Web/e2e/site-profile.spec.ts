@@ -309,6 +309,13 @@ test.describe('Site profile', () => {
   test.describe('at phone width', () => {
     test.use({ viewport: { width: 375, height: 812 } });
 
+    test('every row of the site list is tall enough to hit with a finger', async ({ page }) => {
+      await openProgram(page, 39);
+      const heights = await rows(page).evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height));
+      expect(heights.length).toBeGreaterThan(0);
+      expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+    });
+
     test('docks the profile under the map', async ({ page }) => {
       await openProgram(page, 39);
       await rowNamed(page, 'Baldwin Beach').click();

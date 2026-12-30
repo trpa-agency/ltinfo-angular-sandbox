@@ -12,6 +12,9 @@ import {
   summaryTiles,
 } from '../../lib/sites';
 
+/** The key the templates give the first measure's chart (measureKey(0) in templates/program-data.ts). */
+export const LEAD_CHART_KEY = 'measure-0';
+
 /**
  * Folds what the data panels report into the summary tiles (the headline from the
  * first measure, Total sites, Active sites, and Record). A template makes one tracker,
@@ -27,6 +30,8 @@ export class TileTracker {
   private readonly chartStates = signal<Readonly<Record<string, PanelState>>>({});
   private readonly years = signal<readonly number[]>([]);
   private readonly headline = signal<Headline | null>(null);
+  /** The first chart has answered, with rows or without: the saved headline has done its job. */
+  private readonly leadAnswered = signal(false);
 
   /** The tiles, recomputed whenever a panel reports. */
   readonly tiles: Signal<Tile[]>;
@@ -36,12 +41,15 @@ export class TileTracker {
    * @param chartKeys one key per chart panel on the page, the sites-per-year chart included
    * @param lead the program's first measure, which the headline tile reads; null when it has none
    * @param onlyMap on a page of more than one map, the name of the map whose sites are counted
+   * @param saved the first measure's saved headline, shown until its chart answers; null when
+   *   there is none for the measure as it stands (see SavedHeadlinesStore)
    */
   constructor(
     hasSiteSource: Signal<boolean>,
     chartKeys: Signal<readonly string[]>,
     private readonly lead: Signal<Measure | null> = signal(null),
     onlyMap: Signal<string | null> = signal(null),
+    saved: Signal<Headline | null> = signal(null),
   ) {
     this.tiles = computed(() => {
       const keys = chartKeys();
@@ -53,7 +61,10 @@ export class TileTracker {
         chartsPending: keys.filter((key) => (states[key] ?? 'loading') === 'loading').length,
         years: [...this.years()],
         // A headline from an earlier program is dropped when the first measure changes.
-        headline: this.lead() ? this.headline() : null,
+        // Until the first chart answers, the saved figure stands in for it. A chart that fails
+        // or comes back empty takes the saved figure away with it: the header does not report
+        // a number the page could not load.
+        headline: this.lead() ? (this.leadAnswered() ? this.headline() : (this.headline() ?? saved())) : null,
         onlyMap: onlyMap(),
       });
     });
@@ -61,7 +72,10 @@ export class TileTracker {
 
   /** A chart's rows arrived. Month axes carry no year; dates, years, and spans like 2016-2019 do. */
   chartLoaded(data: ChartPanelData): void {
-    if (data.measure === this.lead()) this.headline.set(measureHeadline(data.measure, data.rows));
+    if (data.measure === this.lead()) {
+      this.headline.set(measureHeadline(data.measure, data.rows));
+      this.leadAnswered.set(true);
+    }
     if (data.measure.xType === 'month') return;
     this.addYears(recordYears(data.rows.map((row) => row[data.measure.x])));
   }
@@ -69,6 +83,7 @@ export class TileTracker {
   /** A chart reached ready, empty, or error. */
   chartSettled(key: string, state: PanelState): void {
     this.chartStates.update((states) => ({ ...states, [key]: state }));
+    if (key === LEAD_CHART_KEY && state !== 'loading') this.leadAnswered.set(true);
   }
 
   /** The sites or areas arrived. */

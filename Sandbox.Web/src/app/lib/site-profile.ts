@@ -1277,10 +1277,12 @@ export function profileView(
     const header = [badgeFor(profile, subject, latest), profile?.owner ? fieldValue(profile.owner, subject, latest) : ''];
     for (const fact of subject.basic) if (!configured.has(fact[0]) && !header.includes(fact[1])) facts.push(fact);
   }
+  // A fact already shown under another label (the map's Station ID) is not repeated. Two
+  // configured facts may hold the same value (a latest and a previous result), and both show.
+  const shownBefore = new Set(facts.map(([, shown]) => shown));
   for (const fact of profile?.facts || []) {
     const value = fieldValue(fact, subject, latest);
-    // A fact already shown under another label (the map's Station ID) is not repeated.
-    if (value && !facts.some(([label, shown]) => label === fact.label || shown === value)) facts.push([fact.label, value]);
+    if (value && !shownBefore.has(value) && !facts.some(([label]) => label === fact.label)) facts.push([fact.label, value]);
   }
   if (main && record) {
     if (comparison && record.compare !== false && main.yearly.length) {

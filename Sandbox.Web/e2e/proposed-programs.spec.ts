@@ -157,6 +157,40 @@ test.describe('Proposed Programs page', () => {
     }
   });
 
+  test('the build status filter narrows the table, says how many it left, and clears again', async ({ page, request }) => {
+    const list = await loadList(request);
+    const counts = new Map<string, number>();
+    for (const program of list.programs) counts.set(program.buildStatus, (counts.get(program.buildStatus) ?? 0) + 1);
+    const statuses = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const rows = page.locator('.ptable__table--programs tbody tr[data-program]');
+    const shown = page.locator('.pp-filter__count');
+    await expect(rows).toHaveCount(LIST.programs);
+    await expect(shown).toHaveText(`Showing ${LIST.programs} of ${LIST.programs} programs`);
+
+    // Every status on the list is a choice, with its count, the largest first.
+    const select = page.locator('esa-select.pp-filter__status');
+    await select.getByRole('combobox').click();
+    await expect(select.getByRole('option')).toHaveText([
+      `All build statuses (${LIST.programs})`,
+      ...statuses.map(([status, n]) => `${status} (${n})`),
+    ]);
+
+    // The smallest group: its rows only, under the categories that have one.
+    const [status, n] = statuses[statuses.length - 1];
+    await select.getByRole('option', { name: `${status} (${n})` }).click();
+    await expect(rows).toHaveCount(n);
+    await expect(shown).toHaveText(`Showing ${n} of ${LIST.programs} programs`);
+    await expect(rows.locator('td:nth-child(5)')).toHaveText(Array.from({ length: n }, () => status));
+    const categories = new Set(list.programs.filter((program) => program.buildStatus === status).map((program) => program.category));
+    await expect(page.locator('.ptable__table--programs tbody')).toHaveCount(categories.size);
+    // The four counts at the top are the list's, not the table's.
+    await expect(page.locator('.pp esa-stat .esa-stat__value').first()).toHaveText(String(LIST.programs));
+
+    await select.getByRole('combobox').click();
+    await select.getByRole('option', { name: `All build statuses (${LIST.programs})` }).click();
+    await expect(rows).toHaveCount(LIST.programs);
+  });
+
   test('shows the list answers, the page a program lives on, and the pages it folds in', async ({ page }) => {
     const row = (key: string) => page.locator(`tr[data-program="${key}"]`);
 
@@ -233,5 +267,12 @@ test.describe('Proposed Programs page at 375 px wide', () => {
     await expect(page.locator('.ptable__table--programs tbody').first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     expect(await page.locator('.ptable').first().evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  });
+
+  test('the build status filter fits the screen and is tall enough to hit', async ({ page }) => {
+    await page.goto('/proposed-programs');
+    const box = (await page.locator('esa-select.pp-filter__status').getByRole('combobox').boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual(375);
+    expect(box.height).toBeGreaterThanOrEqual(44);
   });
 });

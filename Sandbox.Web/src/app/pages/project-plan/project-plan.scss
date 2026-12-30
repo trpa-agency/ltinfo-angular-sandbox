@@ -2,16 +2,26 @@
 // workstream's dot (the same data color as its timeline markers) and the status badges.
 // Every value is a token.
 
+@use '../../shared/contents-layout' as contents;
 @use '../../shared/reading-table' as *;
 
 :host {
   display: block;
 }
 
+.doc {
+  @include contents.layout;
+}
+
 .plan {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-700);
+}
+
+.plan__section {
+  @include contents.target;
 }
 
 .plan__header,

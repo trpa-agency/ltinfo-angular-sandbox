@@ -1,6 +1,8 @@
 <!-- mon-lego-checked: esa-stat for the four headline counts, esa-badge for the yes, maybe, and
      no of the list, esa-card and esa-empty-state while the list loads. No lego draws a plain
      reading table, so the three tables are the shared reading table (shared/_reading-table.scss). -->
+<div class="doc">
+<app-page-contents class="doc__contents" />
 <div class="pp">
   <header class="pp__header">
     <app-breadcrumb [trail]="trail" />
@@ -66,12 +68,27 @@
         </div>
       }
 
-      <section class="pp__section" aria-labelledby="pp-programs">
+      <section class="pp__section" [appOutline]="'Programs by Category'" aria-labelledby="pp-programs">
         <h2 id="pp-programs" class="pp__h2 typography-title-strong">Programs by Category</h2>
         <p class="pp__text typography-body-md">
           On Dashboard and Featured are the list's own yes, maybe, or no. In the Sandbox names the page a program lives
           on here, and the pages the list combines into it.
         </p>
+        <!-- mon-lego-checked: esa-select (an Ecology web component) for the one filter; the
+             count beside it says what the choice left on the table. -->
+        <div class="pp-filter">
+          <esa-select
+            class="pp-filter__status"
+            label="Build status"
+            [size]="large() ? 'lg' : 'sm'"
+            [options]="statusOptions()"
+            [value]="status()"
+            (change)="onStatus($event)"
+          ></esa-select>
+          <p class="pp-filter__count typography-meta" role="status">
+            Showing {{ shownCount() }} of {{ totalCount() }} programs
+          </p>
+        </div>
         <div class="ptable" tabindex="0" role="region" aria-labelledby="pp-programs">
           <table class="ptable__table ptable__table--programs typography-body-sm">
             <thead>
@@ -84,7 +101,7 @@
                 <th scope="col">In the Sandbox</th>
               </tr>
             </thead>
-            @for (group of groups(); track group.category) {
+            @for (group of shownGroups(); track group.category) {
               <tbody [attr.data-category]="group.category">
                 <tr class="ptable__group">
                   <th colspan="6" scope="rowgroup">
@@ -164,7 +181,7 @@
         </div>
       </section>
 
-      <section class="pp__section" aria-labelledby="pp-leaving">
+      <section class="pp__section" [appOutline]="'Pages Leaving the Dashboard'" aria-labelledby="pp-leaving">
         <h2 id="pp-leaving" class="pp__h2 typography-title-strong">Pages Leaving the Dashboard</h2>
         <p class="pp__text typography-body-md">
           Sandbox pages the list takes off the Monitoring Dashboard without folding them into a program.
@@ -208,7 +225,7 @@
         }
       </section>
 
-      <section class="pp__section" aria-labelledby="pp-unlisted">
+      <section class="pp__section" [appOutline]="'Pages Not on the List'" aria-labelledby="pp-unlisted">
         <h2 id="pp-unlisted" class="pp__h2 typography-title-strong">Pages Not on the List</h2>
         <p class="pp__text typography-body-md">
           Sandbox pages the list has no row for. Each needs a decision: take it to the list, fold it into a program, or
@@ -269,4 +286,5 @@
       }
     }
   }
+</div>
 </div>

@@ -216,6 +216,23 @@
   color: var(--color-content-default-secondary);
 }
 
+// ---------- The rail on a touch screen ----------
+
+// A wide screen worked by finger (a tablet on its side, a touch laptop) shows the rail, whose
+// rows are sized for a mouse. There each row is 44 px tall at least.
+@media (pointer: coarse) {
+  .pnav__rail {
+    .pnav__topic,
+    .pnav__link,
+    .pnav__jump,
+    .pnav__all {
+      display: flex;
+      align-items: center;
+      min-height: calc(var(--spacing-600) + var(--spacing-300));
+    }
+  }
+}
+
 // ---------- Folded: sized for a finger ----------
 
 // Below the rail's width the list is worked by touch as often as not, so every row is at

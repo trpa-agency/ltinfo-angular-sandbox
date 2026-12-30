@@ -2490,6 +2490,80 @@
       "intro": [
         "The East Shore parking counts have ended. No data is loaded here."
       ]
+    },
+    "76": {
+      "ownSites": true,
+      "template": "map",
+      "sitesLayer": {
+        "service": "https://services.arcgis.com/Wvy1i2QPQwOxNumH/arcgis/rest/services/California_NSHH_beaches_v3/FeatureServer",
+        "layer": 0,
+        "name": "Station_Name",
+        "where": "Latitude IS NOT NULL",
+        "unit": "beach",
+        "group": "California beach",
+        "status": "Current_Status",
+        "colors": {
+          "Use Caution": "var(--color-background-utility-warning, #e69527)",
+          "No E. coli Advisory": "var(--color-background-dataviz-categorical-3, #3592c7)",
+          "No Recent Data": "var(--color-content-disabled, #8d8d8d)"
+        },
+        "sourceLabel": "Lahontan Water Board, California beach E. coli results"
+      },
+      "moreSites": [
+        {
+          "service": "https://services.arcgis.com/Wvy1i2QPQwOxNumH/arcgis/rest/services/NEVADA_NSHH_beach_data/FeatureServer",
+          "layer": 0,
+          "name": "Station_Name",
+          "where": "Latitude IS NOT NULL",
+          "unit": "beach",
+          "group": "Nevada beach",
+          "status": "Current_Status",
+          "sourceLabel": "Lahontan Water Board, Nevada beach E. coli results",
+          "profile": {
+            "badge": {
+              "field": "Current_Status"
+            },
+            "facts": [
+              {
+                "label": "Latest sample",
+                "field": "Sample_Date"
+              },
+              {
+                "label": "E. coli result",
+                "field": "Result",
+                "labels": {
+                  "-": ""
+                },
+                "suffix": " MPN per 100 mL"
+              },
+              {
+                "label": "Geometric mean",
+                "field": "GeoMean",
+                "labels": {
+                  "-": ""
+                },
+                "suffix": " MPN per 100 mL"
+              },
+              {
+                "label": "Advisory message",
+                "field": "Popup_Message"
+              },
+              {
+                "label": "Previous sample",
+                "field": "Date_2"
+              },
+              {
+                "label": "Previous result",
+                "field": "Result_2",
+                "labels": {
+                  "-": ""
+                },
+                "suffix": " MPN per 100 mL"
+              }
+            ]
+          }
+        }
+      ]
     }
   },
   "categories": [
@@ -3453,10 +3527,11 @@
           "approach": [
             "The plots represent 115,396 acres of conifer forest outside the urban area and designated wilderness. Sites are drawn on public land, at least 30 meters from private parcels, roads, trails, streams, and structures, by a spatially balanced random selection that spreads them across the Region. Each forest type gets 40 plots at the minimum. The full design adds 30 in Sierran mixed conifer, which covers the most ground.",
             "Old forest, and young forest that is unusually dense, is 1.5 times as likely to be drawn, and ground steeper than 50 percent half as likely. A ranked backup list three times the size of the design replaces any site that turns out to be unsafe or unreachable, so a crew never moves a plot to easier ground. Crews will measure the trees on each plot for density, size, and canopy cover.",
-            "This page reports a design, not measurements. The numbers are from the design record of Oct. 19, 2026 and can change until the site list is final. Private land is part of the forest the standards report on but will have no plots, so results there will rest on the lidar model alone. With 40 plots in a forest type, the plots alone give a margin of error near 16 percentage points; pairing them with the lidar model is planned to bring it to 11 to 13."
+            "This page reports a design, not measurements. The charts under Sample results are made-up numbers that show how the plots will be reported once they are measured. They are not findings. The numbers are from the design record of Oct. 19, 2026 and can change until the site list is final. Private land is part of the forest the standards report on but will have no plots, so results there will rest on the lidar model alone. With 40 plots in a forest type, the plots alone give a margin of error near 16 percentage points; pairing them with the lidar model is planned to bring it to 11 to 13."
           ],
           "measures": [
             {
+              "heading": "Plot network design",
               "title": "Planned plots by forest type",
               "sub": "Plots at the minimum design, and the plots the full design adds. None is installed yet.",
               "json": "data/forest-plots/planned-plots.json",
@@ -3523,6 +3598,127 @@
               ],
               "type": "bar",
               "span": "span-12"
+            },
+            {
+              "heading": "Sample results",
+              "title": "Sample data: plots by seral stage and canopy cover",
+              "sub": "Made-up numbers, not measurements. Share of plots in each class of the seral stage and canopy cover standard.",
+              "json": "data/forest-plots/sample-seral-stage.json",
+              "sourceHref": "https://github.com/trpa-agency/ForestHealth/blob/main/plot-network-design/forms/Plot-Data-Schema-and-Calculations.md",
+              "sourceLabel": "Sample data for layout, not measurements; calculated as the TRPA plot data schema sets out",
+              "x": "ForestType",
+              "xType": "category",
+              "xLabel": "Forest type",
+              "xOrder": [
+                "Sierran mixed conifer",
+                "Jeffrey pine",
+                "Red fir"
+              ],
+              "y": "Plots",
+              "yName": "Plots",
+              "yLabel": "Share of plots",
+              "seriesBy": "Class",
+              "seriesLabel": "Class",
+              "seriesOrder": [
+                "Early",
+                "Mid open",
+                "Mid closed",
+                "Late open",
+                "Late closed"
+              ],
+              "seriesColors": {
+                "Early": "var(--mon-greens-1)",
+                "Mid open": "var(--mon-greens-2)",
+                "Mid closed": "var(--mon-greens-3)",
+                "Late open": "var(--mon-greens-5)",
+                "Late closed": "var(--mon-greens-6)"
+              },
+              "type": "stacked",
+              "share": true,
+              "format": ".0%"
+            },
+            {
+              "title": "Sample data: plots within the stand density limits",
+              "sub": "Made-up numbers, not measurements. Share of plots at or under the trees per acre and basal area limits for their forest type and seral stage.",
+              "json": "data/forest-plots/sample-stand-density.json",
+              "sourceHref": "https://github.com/trpa-agency/ForestHealth/blob/main/plot-network-design/forms/Plot-Data-Schema-and-Calculations.md",
+              "sourceLabel": "Sample data for layout, not measurements; calculated as the TRPA plot data schema sets out",
+              "x": "ForestType",
+              "xType": "category",
+              "xLabel": "Forest type",
+              "xOrder": [
+                "Sierran mixed conifer",
+                "Jeffrey pine",
+                "Red fir"
+              ],
+              "y": "Plots",
+              "yName": "Plots",
+              "yLabel": "Share of plots",
+              "seriesBy": "Result",
+              "seriesLabel": "Result",
+              "seriesOrder": [
+                "Within the limits",
+                "Over a limit"
+              ],
+              "type": "stacked",
+              "share": true,
+              "format": ".0%"
+            },
+            {
+              "title": "Sample data: average trees per acre by seral stage",
+              "sub": "Made-up numbers, not measurements. Live trees 4.0 inches in diameter and larger. A forest type with no plot in a stage has no bar.",
+              "json": "data/forest-plots/sample-trees-per-acre.json",
+              "sourceHref": "https://github.com/trpa-agency/ForestHealth/blob/main/plot-network-design/forms/Plot-Data-Schema-and-Calculations.md",
+              "sourceLabel": "Sample data for layout, not measurements; calculated as the TRPA plot data schema sets out",
+              "x": "ForestType",
+              "xType": "category",
+              "xLabel": "Forest type",
+              "xOrder": [
+                "Sierran mixed conifer",
+                "Jeffrey pine",
+                "Red fir"
+              ],
+              "y": "TreesPerAcre",
+              "yName": "Trees per acre",
+              "yLabel": "Trees per acre",
+              "seriesBy": "SeralStage",
+              "seriesLabel": "Seral stage",
+              "seriesOrder": [
+                "Early",
+                "Mid",
+                "Late"
+              ],
+              "seriesColors": {
+                "Early": "var(--mon-greens-1)",
+                "Mid": "var(--mon-greens-3)",
+                "Late": "var(--mon-greens-6)"
+              },
+              "type": "bar"
+            },
+            {
+              "title": "Sample data: canopy cover measured two ways",
+              "sub": "Made-up numbers, not measurements. Crown cover counts the gaps inside a crown as cover, as the standard does. Effective cover leaves them out, as lidar and satellite maps do.",
+              "json": "data/forest-plots/sample-canopy-cover.json",
+              "sourceHref": "https://github.com/trpa-agency/ForestHealth/blob/main/plot-network-design/forms/Plot-Data-Schema-and-Calculations.md",
+              "sourceLabel": "Sample data for layout, not measurements; calculated as the TRPA plot data schema sets out",
+              "x": "ForestType",
+              "xType": "category",
+              "xLabel": "Forest type",
+              "xOrder": [
+                "Sierran mixed conifer",
+                "Jeffrey pine",
+                "Red fir"
+              ],
+              "y": "Percent",
+              "yName": "Canopy cover",
+              "yLabel": "Canopy cover, percent",
+              "seriesBy": "Measure",
+              "seriesLabel": "Measured as",
+              "seriesOrder": [
+                "Crown cover",
+                "Effective cover"
+              ],
+              "type": "bar"
             }
           ]
         },

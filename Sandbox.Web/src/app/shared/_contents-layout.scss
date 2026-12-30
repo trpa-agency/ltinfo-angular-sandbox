@@ -1,0 +1,35 @@
+// The layout a long page gives "On this page" (shared/page-contents.ts), and the room its
+// sections keep clear when jumped to.
+//
+//   @use '../../shared/contents-layout' as contents;
+//   .doc { @include contents.layout; }
+//   .plan__section { @include contents.target; }
+
+// One column, with the list's row above the page; from 80rem (the width page-contents.ts turns
+// the row into a rail) the list stands beside the page.
+@mixin layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-200);
+
+  @media (min-width: 80rem) {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--spacing-500);
+    align-items: start;
+  }
+}
+
+// A section the list jumps to: it lands under the site's sticky nav row, and on a narrow
+// screen under the list's own row too. Focus moves to it for the keyboard and screen readers;
+// it is not a control, so it shows no ring.
+@mixin target {
+  scroll-margin-top: calc(var(--app-nav-height, 3rem) + var(--spacing-700) + var(--spacing-500));
+
+  @media (min-width: 80rem) {
+    scroll-margin-top: calc(var(--app-nav-height, 3rem) + var(--spacing-400));
+  }
+
+  &:focus {
+    outline: none;
+  }
+}

@@ -116,7 +116,7 @@
     "9778": { "group": "Load reduction", "reason": "Modeled load reduction, which the acceptance criteria leave out." },
     "9779": { "group": "Load reduction", "reason": "Modeled load reduction, which the acceptance criteria leave out." },
     "9795": { "group": "Forest health", "reason": "Tree Mortality has data but no row on the list." },
-    "9938": { "group": "Forest health", "reason": "Forest Plot Network reports a design, not measurements; no plot is installed yet." },
+    "9938": { "group": "Forest health", "reason": "Forest Plot Network reports a design, not measurements; no plot is installed yet. Since Dec. 30, 2026 it also shows sample results: made-up numbers, labeled as such, that show how the plots will be reported." },
     "9911": { "group": "Climate and Lake Conditions", "reason": "Open question on the list: measures stored twice with the Climate Resilience Dashboard." },
     "9912": { "group": "Climate and Lake Conditions", "reason": "Open question on the list: measures stored twice with the Climate Resilience Dashboard." },
     "9915": { "group": "Climate and Lake Conditions", "reason": "Open question on the list: measures stored twice with the Climate Resilience Dashboard." },

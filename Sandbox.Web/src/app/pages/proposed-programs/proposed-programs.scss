@@ -1,16 +1,45 @@
 // The Proposed Programs page. Neutral containers, like the Redesign Plan it hangs from; the
 // only color is the yes, maybe, or no badge. Every value is a token.
 
+@use '../../shared/contents-layout' as contents;
 @use '../../shared/reading-table' as *;
 
 :host {
   display: block;
 }
 
+.doc {
+  @include contents.layout;
+}
+
 .pp {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-700);
+}
+
+.pp__section {
+  @include contents.target;
+}
+
+// The one filter over the program table, with the count of what it left.
+.pp-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacing-200) var(--spacing-400);
+}
+
+.pp-filter__status {
+  flex: 0 1 22rem;
+  min-width: min(100%, 16rem);
+}
+
+.pp-filter__count {
+  margin: 0;
+  padding-bottom: var(--spacing-200);
+  color: var(--color-content-default-secondary);
 }
 
 .pp__header,

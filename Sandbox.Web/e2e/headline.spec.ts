@@ -2,7 +2,18 @@
 // against the pure code, with no browser and no map service, on records made here.
 import { expect, test } from '@playwright/test';
 
-import { hasHeadline, measureHeadline, trend, TREND_HEIGHT, TREND_WIDTH } from '../src/app/lib/headline';
+import {
+  SAVED_TREND_POINTS,
+  type SavedHeadlines,
+  hasHeadline,
+  measureHeadline,
+  measureMark,
+  savedHeadline,
+  thinPoints,
+  trend,
+  TREND_HEIGHT,
+  TREND_WIDTH,
+} from '../src/app/lib/headline';
 import type { Measure } from '../src/app/lib/measures';
 import { TILE_NA, initialTileState, summaryTiles } from '../src/app/lib/sites';
 
@@ -131,5 +142,42 @@ test.describe('The summary tiles', () => {
     const state = { ...initialTileState(false, 0), chartsPending: 0 };
     expect(summaryTiles({ ...state, years: [2023] }).at(-1)).toMatchObject({ key: 'record', value: '2023' });
     expect(summaryTiles(state).at(-1)).toMatchObject({ key: 'record', value: TILE_NA });
+  });
+});
+
+test.describe('A saved headline', () => {
+  const headline = measureHeadline(occupied, rows)!;
+  const file: SavedHeadlines = {
+    savedOn: '2026-12-30',
+    programs: { '39': { ...headline, measure: measureMark(occupied) } },
+  };
+
+  test('is given back for the program and measure it was saved from, without its mark', () => {
+    expect(savedHeadline(file, 39, occupied)).toEqual(headline);
+  });
+
+  test('is not used for a measure that has changed, another program, or no file', () => {
+    // A page filter adds a where clause: the saved figure was worked out without it.
+    expect(savedHeadline(file, 39, { ...occupied, where: "Site = 'Baldwin Beach'" })).toBeNull();
+    expect(savedHeadline(file, 39, { ...occupied, y: 'Total_Stems' })).toBeNull();
+    expect(savedHeadline(file, 40, occupied)).toBeNull();
+    expect(savedHeadline(file, 39, null)).toBeNull();
+    expect(savedHeadline(null, 39, occupied)).toBeNull();
+  });
+
+  test('the mark is the same for the same settings and differs when one changes', () => {
+    expect(measureMark({ ...occupied })).toBe(measureMark(occupied));
+    expect(measureMark({ ...occupied, layer: 87 })).not.toBe(measureMark(occupied));
+  });
+
+  test('a long record is thinned for the trend line, keeping its first and last values', () => {
+    const long = Array.from({ length: 1000 }, (_, i) => i);
+    const thin = thinPoints(long);
+    expect(thin).toHaveLength(SAVED_TREND_POINTS);
+    expect(thin[0]).toBe(0);
+    expect(thin[thin.length - 1]).toBe(999);
+    expect([...thin].sort((a, b) => a - b)).toEqual(thin);
+    // A short record is kept whole.
+    expect(thinPoints([3, 1, 2])).toEqual([3, 1, 2]);
   });
 });

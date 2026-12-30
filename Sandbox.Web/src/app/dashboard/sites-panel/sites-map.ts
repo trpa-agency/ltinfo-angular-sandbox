@@ -30,6 +30,7 @@ import {
   type ProgramLayerSpec,
 } from '../../lib/sites';
 import { createBasemaps } from '../basemaps';
+import { TOUCH_QUERY } from '../../lib/media';
 
 type LeafletModule = typeof Leaflet;
 
@@ -37,6 +38,12 @@ const TAHOE_CENTER: [number, number] = [39.09, -120.04];
 const SITE_ZOOM = 13;
 /** Above this many features the layers draw on one canvas; thousands of SVG paths make panning slow. */
 const CANVAS_THRESHOLD = 2000;
+/**
+ * How far past its edge a point, line, or area still takes a tap on a screen worked by finger,
+ * in pixels: a 12 px point is hit anywhere in a 44 px circle. Only the canvas can widen a
+ * shape's reach, so a touch screen draws on the canvas whatever the number of features.
+ */
+const TOUCH_TOLERANCE = 16;
 /* Lucide "home", the path the Ecology icon registry ships, inlined because the control is plain DOM. */
 const HOME_ICON =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -289,6 +296,8 @@ export class SitesMap {
   private raised: Leaflet.GeoJSON[] = [];
   private svgRenderer: Leaflet.Renderer | null = null;
   private canvasRenderer: Leaflet.Renderer | null = null;
+  /** The screen is worked by finger: shapes are drawn on the canvas, with a wider reach. */
+  private touch = false;
   private readonly byKey = new Map<string, Leaflet.Layer>();
   private readonly baseStyle = new Map<Leaflet.Layer, Leaflet.PathOptions>();
   private selected: Leaflet.Layer | null = null;
@@ -505,7 +514,8 @@ export class SitesMap {
     });
     L.control.layers(basemaps.choices, undefined, { position: 'topright', collapsed: true }).addTo(map);
     this.svgRenderer = L.svg({ padding: 0.5 });
-    this.canvasRenderer = L.canvas({ padding: 0.5 });
+    this.touch = typeof matchMedia === 'function' && matchMedia(TOUCH_QUERY).matches;
+    this.canvasRenderer = L.canvas({ padding: 0.5, tolerance: this.touch ? TOUCH_TOLERANCE : 0 });
     this.overlayGroup = L.layerGroup().addTo(map);
     this.programGroup = L.layerGroup().addTo(map);
 
@@ -591,7 +601,7 @@ export class SitesMap {
     if (!layers) return;
     const total = layers.program.features.length + layers.overlays.reduce((sum, o) => sum + o.features.length, 0);
     // One renderer for everything in a draw: a canvas above an SVG would swallow the clicks meant for it.
-    const renderer = (total > CANVAS_THRESHOLD ? this.canvasRenderer : this.svgRenderer) as Leaflet.Renderer;
+    const renderer = (this.touch || total > CANVAS_THRESHOLD ? this.canvasRenderer : this.svgRenderer) as Leaflet.Renderer;
     // Points under an area cannot be clicked, so a point overlay goes over a program layer of
     // areas or lines. Every other overlay stays under the program layer.
     const raise = layers.program.geometry !== 'point' && !layers.program.dots;

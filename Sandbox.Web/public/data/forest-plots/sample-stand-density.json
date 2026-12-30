@@ -1,0 +1,37 @@
+{
+ "title": "Sample data: plots within the stand density limits",
+ "source": "https://github.com/trpa-agency/ForestHealth/blob/main/plot-network-design/forms/Plot-Data-Schema-and-Calculations.md",
+ "note": "Sample data for layout only. Made-up numbers, not measurements: no plot has been installed.",
+ "rows": [
+  {
+   "ForestType": "Sierran mixed conifer",
+   "Result": "Within the limits",
+   "Plots": 14
+  },
+  {
+   "ForestType": "Sierran mixed conifer",
+   "Result": "Over a limit",
+   "Plots": 56
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "Result": "Within the limits",
+   "Plots": 11
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "Result": "Over a limit",
+   "Plots": 29
+  },
+  {
+   "ForestType": "Red fir",
+   "Result": "Within the limits",
+   "Plots": 23
+  },
+  {
+   "ForestType": "Red fir",
+   "Result": "Over a limit",
+   "Plots": 17
+  }
+ ]
+}
