@@ -197,7 +197,11 @@ test.describe('All Programs list', () => {
       'background-color',
       await resolvedColor(page, '--color-background-elevation-raised'),
     );
-    await expect(frame).toHaveCSS('border-top-color', await resolvedColor(page, '--color-border-default'));
+    // The frame takes the border a card takes: the LT Info style sets --card-border-color.
+    await expect(frame).toHaveCSS(
+      'border-top-color',
+      await resolvedColor(page, '--card-border-color, var(--color-border-default)'),
+    );
     // The filters, then the table, then the count, in that order inside the one frame.
     const order = await frame.evaluate((root) =>
       [...root.children].map((child) => child.className.split(' ')[0]),
@@ -234,7 +238,8 @@ test.describe('All Programs list', () => {
       'Partners',
       'Featured',
     ]);
-    await expect(page.getByRole('link', { name: seed.pollutants.name, exact: true })).toHaveAttribute(
+    // In the list: the program is also a Headline Measures tile, which links to the same page.
+    await expect(rows(page).getByRole('link', { name: seed.pollutants.name, exact: true })).toHaveAttribute(
       'href',
       programUrl(seed.pollutants.id),
     );
@@ -440,7 +445,7 @@ test.describe('All Programs list', () => {
       (window as unknown as { e2eMarker?: boolean }).e2eMarker = true;
     });
 
-    await page.getByRole('link', { name: seed.pollutants.name, exact: true }).click();
+    await rows(page).getByRole('link', { name: seed.pollutants.name, exact: true }).click();
 
     await expect(page).toHaveURL(new RegExp(`${programUrl(seed.pollutants.id)}$`));
     await expect(page.getByRole('heading', { level: 1, name: seed.pollutants.name })).toBeVisible();

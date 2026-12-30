@@ -81,6 +81,9 @@ export function queryUrl(
 
 const defaultFetch: FetchLike = (url) => globalThis.fetch(url);
 
+/** The most pages of grouped statistics read for one chart: 100,000 groups at 2,000 a page. */
+const STATISTICS_MAX_PAGES = 50;
+
 async function fetchQuery(url: string, fetchFn: FetchLike): Promise<ArcGISQueryResponse> {
   const res = await fetchFn(url);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -129,7 +132,12 @@ export async function queryFeatures(
 
 /**
  * Server-side statistics grouped by one or more fields. Large tables (bike and
- * pedestrian counts, crashes) arrive as a few rows. One request, no paging.
+ * pedestrian counts, crashes) arrive as a few rows, in one request.
+ *
+ * A layer returns no more groups than its record limit (2,000 on most of TRPA's) and says so
+ * with exceededTransferLimit. The groups are then asked for again in pages, in the order of
+ * the group fields, so none is dropped: until Dec. 30, 2026 the first 2,000 were taken as the
+ * whole answer, and a chart of daily counts by camera stopped part way through its record.
  */
 export async function queryStatistics(
   layer: number | string,
@@ -149,7 +157,21 @@ export async function queryStatistics(
     f: 'json',
   };
   const json = await fetchQuery(queryUrl(layer, params, opts.service), fetchFn);
-  return (json.features ?? []).map((f) => f.attributes);
+  const whole = (json.features ?? []).map((f) => f.attributes);
+  if (json.exceededTransferLimit !== true || whole.length === 0) return whole;
+
+  // The page size is what the server just returned: its own limit for this layer.
+  const pageSize = whole.length;
+  const paged: Record<string, string> = { ...params, orderByFields: q.groupBy.join(','), resultRecordCount: String(pageSize) };
+  const rows: Attributes[] = [];
+  for (let page = 0; page < STATISTICS_MAX_PAGES; page += 1) {
+    const next = await fetchQuery(queryUrl(layer, { ...paged, resultOffset: String(page * pageSize) }, opts.service), fetchFn);
+    const feats = next.features ?? [];
+    for (const f of feats) rows.push(f.attributes);
+    // The server flagged the first answer, so it flags every page that has more behind it.
+    if (feats.length < pageSize || next.exceededTransferLimit !== true) return rows;
+  }
+  throw new Error(`Layer ${layer} returned more than ${STATISTICS_MAX_PAGES * pageSize} groups`);
 }
 
 function escapeRegExp(s: string): string {
