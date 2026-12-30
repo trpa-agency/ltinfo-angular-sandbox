@@ -113,6 +113,12 @@ export const GAP_LABEL = 'No Data';
 export const GAP_FACTOR = 4;
 /** ...and at least this share of the whole axis, so the block is wide enough to see. */
 export const GAP_MIN_SHARE = 0.04;
+/**
+ * On a year axis a stretch is a gap at twice the usual step, whatever its share of the axis:
+ * one year missing from a yearly record, or one survey missing from a record kept every five
+ * years. A daily record drops days all the time; a yearly one that drops a year has lost data.
+ */
+export const YEAR_GAP_FACTOR = 2;
 /** Fewer values than this have no usual step to compare against. */
 export const GAP_MIN_VALUES = 5;
 
@@ -122,18 +128,53 @@ export interface ChartGap {
   to: string;
   /** The share of the whole axis the stretch covers, 0 to 1. */
   share: number;
+  /** The record's usual step between values, in the axis's own units: milliseconds or years. */
+  step: number;
+}
+
+const YEAR_KEY = /^(?:1[89]|20)\d{2}$/;
+
+/** True when the chart has category keys and every one is a year. */
+function hasYearKeys(spec: ChartSpec): boolean {
+  let any = false;
+  for (const s of spec.series) {
+    for (const p of s.points) {
+      if (!YEAR_KEY.test(String(p.x))) return false;
+      any = true;
+    }
+  }
+  return any;
 }
 
 /**
- * The obvious holes in a record on a date or year axis: stretches between two values that are
- * several times the usual step and a visible share of the axis. Five days missing from a daily
- * record of six months is not one; two months missing is. Text categories, months of the year,
- * and ranked horizontal bars have no gaps. See ChartSpec.gaps for when it is on.
+ * What a chart's category axis measures, for finding holes in it: dates, years, other numbers,
+ * or nothing that has a step (text categories, months of the year, ranked horizontal bars).
+ * Bars on a band axis count as a year axis when every band is a year and the years run in
+ * order, so a placeholder band can go between the two it belongs between.
+ */
+function gapAxis(spec: ChartSpec): 'time' | 'year' | 'number' | null {
+  if (spec.horizontal) return null;
+  if (spec.xKind === 'time') return 'time';
+  if (spec.xKind === 'linear') return hasYearKeys(spec) ? 'year' : 'number';
+  const bars = spec.type === 'bar' || spec.type === 'stacked';
+  if (!bars || !hasYearKeys(spec)) return null;
+  const order = categoryKeys(spec, 'band').map(Number);
+  return order.every((year, i) => i === 0 || year > order[i - 1]) ? 'year' : null;
+}
+
+/**
+ * The holes in a record on a date or year axis: stretches between two values that are several
+ * times the usual step. On a date axis a hole must also be a visible share of the axis: five
+ * days missing from a daily record of six months is not one; two months missing is. On a year
+ * axis any missing step is one. Text categories, months of the year, and ranked horizontal
+ * bars have no gaps. See ChartSpec.gaps for when it is on.
  */
 export function chartGaps(spec: ChartSpec): ChartGap[] {
-  const continuous = spec.xKind === 'time' || spec.xKind === 'linear';
-  if (!continuous || spec.horizontal || !(spec.gaps ?? spec.xKind === 'time')) return [];
-  const at = (key: string): number => (spec.xKind === 'time' ? isoToMs(key) : Number(key));
+  const axis = gapAxis(spec);
+  if (!axis || !(spec.gaps ?? axis !== 'number')) return [];
+  const factor = axis === 'year' ? YEAR_GAP_FACTOR : GAP_FACTOR;
+  const minShare = axis === 'year' ? 0 : GAP_MIN_SHARE;
+  const at = (key: string): number => (axis === 'time' ? isoToMs(key) : Number(key));
   const seen = new Map<number, string>();
   for (const s of spec.series) {
     for (const p of s.points) {
@@ -149,8 +190,8 @@ export function chartGaps(spec: ChartSpec): ChartGap[] {
   const whole = values[values.length - 1] - values[0];
   const gaps: ChartGap[] = [];
   steps.forEach((step, i) => {
-    if (step >= GAP_FACTOR * usual && step / whole >= GAP_MIN_SHARE) {
-      gaps.push({ from: seen.get(values[i])!, to: seen.get(values[i + 1])!, share: step / whole });
+    if (step >= factor * usual && step / whole >= minShare) {
+      gaps.push({ from: seen.get(values[i])!, to: seen.get(values[i + 1])!, share: step / whole, step: usual });
     }
   });
   return gaps;
@@ -224,8 +265,7 @@ function keyLabel(spec: ChartSpec, kind: AxisKind, key: string): string {
 export function axisName(spec: ChartSpec): string {
   if (spec.xLabel) return spec.xLabel;
   if (spec.xKind === 'time') return 'Date';
-  const keys = spec.series.flatMap((s) => s.points.map((p) => String(p.x)));
-  return keys.length > 0 && keys.every((k) => /^(?:1[89]|20)\d{2}$/.test(k)) ? 'Year' : 'Category';
+  return hasYearKeys(spec) ? 'Year' : 'Category';
 }
 
 export function chartDescription(spec: ChartSpec): string {
@@ -274,10 +314,14 @@ export function vegaLiteSpec(spec: ChartSpec, theme: VegaTheme, options: VegaSpe
   // stretch of axis to show a gap in, so each gap gets one placeholder band of its own.
   const gaps = chartGaps(spec);
   const keys = categoryKeys(spec, kind);
+  // A band inside the gap that holds no value (a year listed with nothing recorded) gives way
+  // to the placeholder, so the gap is one band and not a placeholder beside empty ones.
   if (isBar) {
     gaps.forEach((g, i) => {
       const after = keys.indexOf(g.from);
-      if (after >= 0) keys.splice(after + 1, 0, gapKey(i));
+      if (after < 0) return;
+      const before = keys.indexOf(g.to);
+      keys.splice(after + 1, Math.max(0, before - after - 1), gapKey(i));
     });
   }
   const labels = keys.map((k) => (isGapKey(k) ? gapBlank(Number(k.slice(6))) : keyLabel(spec, kind, k)));
@@ -440,15 +484,23 @@ export function vegaLiteSpec(spec: ChartSpec, theme: VegaTheme, options: VegaSpe
       const blocks = gaps.map((g) => {
         const from = position.get(g.from) as number;
         const to = position.get(g.to) as number;
-        return { x: from, x2: to, middle: (from + to) / 2, wide: g.share * (plotWidth - 20) >= labelWidth };
+        // The block covers the values that are missing, not the two that are there: half a
+        // usual step in from each side. Two gaps in a row then leave the value between them
+        // standing clear, where blocks drawn from value to value would run together over it.
+        const inset = Math.min(g.step, to - from) / 2;
+        const between = g.share * (plotWidth - 20);
+        const pixels = between * (1 - (2 * inset) / (to - from));
+        // The words need the room between the two values; where one year is missing from a
+        // record of many decades there is none, and the block is shaded with no words.
+        return { x: from + inset, x2: to - inset, middle: (from + to) / 2, wide: pixels >= labelWidth, named: between >= fontSize + 4 };
       });
       layers.push({
-        data: { values: blocks },
+        data: { values: blocks.map((b) => ({ x: b.x, x2: b.x2 })) },
         mark: { type: 'rect', fill: theme.gapColor },
         encoding: { [catChannel]: category, [`${catChannel}2`]: { field: 'x2' } },
       });
       for (const level of [true, false]) {
-        const rows = blocks.filter((b) => b.wide === level).map((b) => ({ x: b.middle }));
+        const rows = blocks.filter((b) => b.named && b.wide === level).map((b) => ({ x: b.middle }));
         if (rows.length) {
           layers.push({ data: { values: rows }, mark: { ...gapText, angle: level ? 0 : 270 }, encoding: { [catChannel]: category } });
         }
