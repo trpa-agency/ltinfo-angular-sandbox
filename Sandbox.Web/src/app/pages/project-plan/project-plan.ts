@@ -30,6 +30,8 @@ import {
   workstreamById,
 } from '../../lib/project-plan';
 import { Breadcrumb, Crumb } from '../../shared/breadcrumb';
+import { PageContents } from '../../shared/page-contents';
+import { OutlineMark } from '../../shared/page-outline';
 import { PlanTimeline } from './plan-timeline';
 
 const HEALTH_LABEL: Record<Health, string> = {
@@ -66,7 +68,7 @@ const STATUS_VARIANT: Record<ActionStatus, EsaBadgeVariant> = {
 @Component({
   selector: 'app-project-plan',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Breadcrumb, EsaBadge, EsaCard, EsaStat, PlanTimeline, RouterLink],
+  imports: [Breadcrumb, EsaBadge, EsaCard, EsaStat, OutlineMark, PageContents, PlanTimeline, RouterLink],
   templateUrl: './project-plan.html',
   styleUrl: './project-plan.scss',
 })

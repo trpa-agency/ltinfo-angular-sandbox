@@ -1,0 +1,49 @@
+{
+ "title": "Sample data: average trees per acre by seral stage",
+ "source": "https://github.com/trpa-agency/ForestHealth/blob/main/plot-network-design/forms/Plot-Data-Schema-and-Calculations.md",
+ "note": "Sample data for layout only. Made-up numbers, not measurements: no plot has been installed.",
+ "rows": [
+  {
+   "ForestType": "Sierran mixed conifer",
+   "SeralStage": "Early",
+   "TreesPerAcre": 450,
+   "Plots": 1
+  },
+  {
+   "ForestType": "Sierran mixed conifer",
+   "SeralStage": "Mid",
+   "TreesPerAcre": 151,
+   "Plots": 63
+  },
+  {
+   "ForestType": "Sierran mixed conifer",
+   "SeralStage": "Late",
+   "TreesPerAcre": 29,
+   "Plots": 6
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "SeralStage": "Mid",
+   "TreesPerAcre": 96,
+   "Plots": 35
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "SeralStage": "Late",
+   "TreesPerAcre": 29,
+   "Plots": 5
+  },
+  {
+   "ForestType": "Red fir",
+   "SeralStage": "Mid",
+   "TreesPerAcre": 112,
+   "Plots": 32
+  },
+  {
+   "ForestType": "Red fir",
+   "SeralStage": "Late",
+   "TreesPerAcre": 25,
+   "Plots": 8
+  }
+ ]
+}

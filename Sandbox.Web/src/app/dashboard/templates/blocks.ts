@@ -9,7 +9,7 @@
 //   app-embeds-block        pages hosted elsewhere, each in a frame, when the program has any
 //   app-program-story      description and monitoring approach
 //   app-program-partners    the partner organizations
-//   app-header-links        the program's pages on the other dashboards, as one line in the header
+//   app-header-links        the program's pages on the other dashboards, in the header; many fold into one row
 //   app-filter-bar          the page filters, shown once above the map and charts
 //
 // A block with nothing to show renders the house empty state: what is absent,
@@ -26,6 +26,7 @@ import {
   linkedSignal,
   output,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 
 import type { Partner, RelatedLink } from '../../api/models';
@@ -435,30 +436,48 @@ export class ProgramPartners {
   protected readonly empty = EMPTY_TEXT.partners;
 }
 
-// The program's pages on the other LT Info dashboards, as one line under the lead in the
-// header: the Threshold Dashboard has the status against the standard, which a monitoring
-// page does not repeat, so the way to it sits at the top and not in a card at the foot.
+/** From this many links, the header shows their count and opens to the list. */
+export const FOLD_LINKS_FROM = 3;
+
+// The program's pages on the other LT Info dashboards, under the lead in the header: the
+// Threshold Dashboard has the status against the standard, which a monitoring page does not
+// repeat, so the way to it sits at the top and not in a card at the foot. One or two links are
+// a line. A page that took in many indicators has a link for each, and a stack of them pushed
+// the tiles and the first chart down the page, so from three they fold into one row that says
+// how many there are and opens to the list.
 //
-// mon-lego-checked: Ecology has no link-list lego in the vendored set (badge, button, card,
-// empty state, stat), so the line of plain links is custom, tokens only.
+// mon-lego-checked: Ecology has no link-list or disclosure lego in the vendored set (badge,
+// button, card, empty state, stat), so the links and the native details are custom, tokens only.
 @Component({
   selector: 'app-header-links',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgTemplateOutlet],
+  host: { '[attr.data-folded]': 'folded() ? "" : null' },
   template: `
-    @if (links().length > 0) {
-      <ul class="hlinks typography-body-sm" aria-label="On other dashboards">
+    <ng-template #list>
+      <ul class="hlinks typography-body-sm" [class.hlinks--stacked]="folded()" aria-label="On other dashboards">
         @for (link of links(); track link.Url) {
           <li>
             <a [href]="link.Url" target="_blank" rel="noopener">{{ link.Dashboard }}: {{ link.Label }}</a>
           </li>
         }
       </ul>
+    </ng-template>
+    @if (folded()) {
+      <details class="hfold">
+        <summary class="hfold__summary typography-body-sm">On other dashboards ({{ links().length }})</summary>
+        <ng-container [ngTemplateOutlet]="list" />
+      </details>
+    } @else if (links().length > 0) {
+      <ng-container [ngTemplateOutlet]="list" />
     }
   `,
   styleUrl: './blocks.scss',
 })
 export class HeaderLinks {
   readonly links = input.required<readonly RelatedLink[]>();
+  /** Many links: one row that opens, in place of the stack. */
+  protected readonly folded = computed(() => this.links().length >= FOLD_LINKS_FROM);
 }
 
 interface FilterView {

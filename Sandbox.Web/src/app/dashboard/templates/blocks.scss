@@ -174,6 +174,61 @@
   list-style: none;
 }
 
+// Many links: each on its own line under the row that opens them, tall enough to hit.
+.hlinks--stacked {
+  flex-direction: column;
+  gap: 0;
+  padding: 0 0 var(--spacing-200);
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--spacing-700);
+  }
+}
+
+// The row that opens the links: its text and a chevron, as wide as its words, and tall enough
+// to hit with a finger. A summary is focusable and toggles on Enter and Space on its own.
+.hfold__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  min-height: var(--spacing-700);
+  color: var(--color-content-brand, var(--color-content-default));
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // The chevron: two borders of a small square, turned.
+  &::after {
+    content: '';
+    flex: none;
+    width: var(--spacing-150);
+    height: var(--spacing-150);
+    margin-top: calc(var(--spacing-100) * -1);
+    border-right: var(--border-width-default) solid currentColor;
+    border-bottom: var(--border-width-default) solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-default-focus);
+    outline-offset: var(--border-width-focus);
+  }
+}
+
+.hfold[open] > .hfold__summary::after {
+  margin-top: var(--spacing-100);
+  transform: rotate(225deg);
+}
+
 // The data panels are block boxes in whatever cell they are given.
 app-chart-panel,
 app-sites-panel {

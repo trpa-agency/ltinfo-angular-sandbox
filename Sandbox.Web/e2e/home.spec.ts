@@ -3,7 +3,7 @@
 // with its topic legend, All Programs, and About Monitoring, plus the sticky nav row that
 // scrolls to those sections. The topic grouping is checked first, in Node.
 //
-// The map draws 1,818 points on one canvas, so the tests read what it shows from
+// The map draws 1,847 points on one canvas, so the tests read what it shows from
 // its host element: data-state (loading, ready, error), data-points (sites drawn),
 // and data-highlighted (sites in color; the rest are gray). The canvas itself is sampled
 // to check that the colors are the topic colors and gray. The map tiles come from Esri's
@@ -14,8 +14,10 @@
 import type { APIRequestContext, Locator, Page } from '@playwright/test';
 import { expect as nodeExpect, test as nodeTest } from '@playwright/test';
 
-import { HOME_HEADLINE_PROGRAMS, OTHER_TOPIC, TOPICS, groupByTopic, topicOf } from '../src/app/lib/home-page';
-import { API_URL, FONT_PATTERN, HOME_SECTIONS, LIST_CAP, PANEL_TIMEOUT_MS, expect, seed, test } from './support';
+import { SAVED_HEADLINES_FILE, type SavedHeadlines, measureMark } from '../src/app/lib/headline';
+import { HOME_HEADLINE_PROGRAMS, HOME_TITLE, OTHER_TOPIC, TOPICS, groupByTopic, homeTitle, topicOf } from '../src/app/lib/home-page';
+import type { Measure } from '../src/app/lib/measures';
+import { API_URL, BASE_URL, FONT_PATTERN, HOME_SECTIONS, LIST_CAP, PANEL_TIMEOUT_MS, expect, seed, test } from './support';
 
 interface Category {
   CategoryName: string;
@@ -52,6 +54,8 @@ const sectionHeading = (page: Page, name: string): Locator =>
   page.getByRole('heading', { level: 2, name, exact: true });
 const listRows = (page: Page): Locator => page.locator('table.programs-table tbody tr');
 const headlines = (page: Page): Locator => page.locator('app-home-headlines');
+/** A request to anything but the site and its API: the map services and files the figures are read from. */
+const outsideTheSite = (url: URL): boolean => ![new URL(BASE_URL).origin, new URL(API_URL).origin].includes(url.origin);
 const legendItem = (page: Page, topicId: string): Locator => page.locator(`.map-legend__item[data-topic="${topicId}"]`);
 
 const FIRST = HOME_SECTIONS[0];
@@ -182,6 +186,11 @@ nodeTest.describe('Home page topics', () => {
     nodeExpect(groupByTopic([], folder)).toEqual([]);
   });
 
+  nodeTest('the tab title leads with the open category, and is the page name with none open', () => {
+    nodeExpect(homeTitle(null)).toBe(HOME_TITLE);
+    nodeExpect(homeTitle('Water Quality')).toBe(`Water Quality | ${HOME_TITLE}`);
+  });
+
   nodeTest('the headline programs are listed once each', () => {
     nodeExpect(HOME_HEADLINE_PROGRAMS.length).toBeGreaterThan(0);
     nodeExpect(new Set(HOME_HEADLINE_PROGRAMS).size).toBe(HOME_HEADLINE_PROGRAMS.length);
@@ -239,6 +248,103 @@ test.describe('Home page', () => {
     await expect(page).toHaveURL(new RegExp(`/programs/${ids[0]}$`));
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
     await expect(page.locator('[data-tile="headline"] .esa-stat__value')).toHaveText(value, { timeout: PANEL_TIMEOUT_MS });
+  });
+
+  test('the saved headline figures are in step with the charts they were saved from', async ({ request }) => {
+    // scripts/save-headlines.mjs writes the file. A figure is used only for the measure it was
+    // saved from, so a chart whose settings changed since shows "Loading" again until the script
+    // is run: this test says so before a reader waits.
+    const file = (await (await request.get(`${BASE_URL}/${SAVED_HEADLINES_FILE}`)).json()) as SavedHeadlines;
+    expect(file.savedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const configs = (await (await request.get(`${API_URL}/dashboard-configs`)).json()) as {
+      MonitoringProgramID: number;
+      DashboardConfig: { measures?: Measure[] } | null;
+    }[];
+    for (const id of HOME_HEADLINE_PROGRAMS) {
+      const measure = configs.find((config) => config.MonitoringProgramID === id)?.DashboardConfig?.measures?.[0];
+      expect(measure, `program ${id} has a first chart`).toBeTruthy();
+      expect(file.programs[String(id)]?.measure, `program ${id}: run npm run save:headlines`).toBe(measureMark(measure!));
+    }
+  });
+
+  test('Headline Measures shows the saved figures at once, and swaps in the live ones', async ({ page }) => {
+    test.setTimeout(PANEL_TIMEOUT_MS * 2);
+    // The services are held back, as on a slow day.
+    let release = (): void => undefined;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route(outsideTheSite, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto('/');
+    const tiles = headlines(page).locator('.headline');
+    await expect(tiles).toHaveCount(HOME_HEADLINE_PROGRAMS.length);
+    for (let i = 0; i < HOME_HEADLINE_PROGRAMS.length; i += 1) {
+      await expect(tiles.nth(i)).toHaveAttribute('data-source', 'saved');
+      await expect(tiles.nth(i).locator('.esa-stat__value')).not.toBeEmpty();
+      await expect(tiles.nth(i).locator('svg.trend polyline')).toHaveCount(1);
+    }
+    // Nothing says a saved figure is the live one: the block is still loading for the tests.
+    await expect(headlines(page)).toHaveAttribute('data-state', 'loading');
+    await expect(headlines(page).getByText('Loading the latest value.')).toHaveCount(0);
+
+    release();
+    await expect(headlines(page)).toHaveAttribute('data-state', 'ready', { timeout: PANEL_TIMEOUT_MS });
+    await expect(headlines(page).locator('.headline[data-source="saved"]')).toHaveCount(0);
+    await expect(headlines(page).locator('.headline__note')).toHaveCount(0);
+  });
+
+  test.describe('Headline Measures when the services cannot be reached', () => {
+    test.use({ allowedConsoleErrors: [/net::ERR_FAILED/, /Failed to fetch/] });
+
+    test('keeps the saved figures and says when they were saved', async ({ page }) => {
+      await page.route(outsideTheSite, (route) => route.abort());
+      await page.goto('/');
+      await expect(headlines(page)).toHaveAttribute('data-state', 'ready', { timeout: PANEL_TIMEOUT_MS });
+      const tiles = headlines(page).locator('.headline');
+      await expect(tiles).toHaveCount(HOME_HEADLINE_PROGRAMS.length);
+      for (let i = 0; i < HOME_HEADLINE_PROGRAMS.length; i += 1) {
+        await expect(tiles.nth(i)).toHaveAttribute('data-source', 'stale');
+        await expect(tiles.nth(i).locator('.esa-stat__value')).not.toBeEmpty();
+        await expect(tiles.nth(i).locator('.headline__note')).toHaveText(
+          /^Saved [A-Z][a-z]+\.? \d{1,2}, \d{4}\. The latest value could not be loaded\.$/,
+        );
+      }
+    });
+  });
+
+  test('a headline tile is one link: a click anywhere on it opens the program', async ({ page }) => {
+    await page.goto('/');
+    const tile = headlines(page).locator('.headline').first();
+    await expect(tile.locator('.esa-stat__value')).not.toBeEmpty();
+    // One link in the tile, named for the program, and the figure is not a second one.
+    await expect(tile.getByRole('link')).toHaveCount(1);
+    const box = (await tile.boundingBox())!;
+    await page.mouse.click(box.x + 8, box.y + 8);
+    await expect(page).toHaveURL(new RegExp(`/programs/${HOME_HEADLINE_PROGRAMS[0]}$`));
+  });
+
+  test('on a phone the headline tiles sit two to a row, and the topics follow within two screens', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+    const tiles = headlines(page).locator('.headline');
+    await expect(tiles).toHaveCount(HOME_HEADLINE_PROGRAMS.length);
+    await expect(tiles.first().locator('.esa-stat__value')).not.toBeEmpty();
+    const boxes = await tiles.evaluateAll((items) =>
+      items.map((item) => {
+        const box = item.getBoundingClientRect();
+        return { x: Math.round(box.left), y: Math.round(box.top + window.scrollY), right: Math.round(box.right) };
+      }),
+    );
+    expect(boxes[0].y).toBe(boxes[1].y);
+    expect(boxes[1].x).toBeGreaterThan(boxes[0].right);
+    expect(boxes[2].y).toBeGreaterThan(boxes[0].y);
+    expect(boxes.every((box) => box.right <= 375)).toBe(true);
+    const topics = await sectionHeading(page, 'Programs by Topic').evaluate(
+      (heading) => heading.getBoundingClientRect().top + window.scrollY,
+    );
+    expect(topics).toBeLessThan(2 * 812);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
 
   test('the category cards under their topics, with their blurbs and their program and site counts', async ({
@@ -321,6 +427,8 @@ test.describe('Home page', () => {
     await cardHead(page, seed.waterQuality.folder).click();
     await expect(cardHead(page, seed.waterQuality.folder)).toHaveAttribute('aria-expanded', 'true');
     await expect(page).toHaveURL(new RegExp(`/category/${seed.waterQuality.folder}$`));
+    // The tab says which category the address opens.
+    await expect(page).toHaveTitle(homeTitle(seed.waterQuality.name));
     await expect(programLinks(wq).locator('.prog__name')).toHaveText(waterQuality);
     // Each program says how many sites it has on the home map, and nothing when it has none.
     await expect(programLinks(wq).filter({ hasText: seed.periphyton.name }).locator('.prog__sites')).toHaveText(
@@ -338,6 +446,7 @@ test.describe('Home page', () => {
     await cardHead(page, seed.waterQuality.folder).click();
     await expect(cardHead(page, seed.waterQuality.folder)).toHaveAttribute('aria-expanded', 'false');
     await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveTitle(HOME_TITLE);
 
     // A program link is a route change, not a page load.
     await cardHead(page, seed.waterQuality.folder).click();
@@ -393,6 +502,9 @@ test.describe('Home page', () => {
     await expect(cardHead(page, seed.waterQuality.folder)).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.cat__head[aria-expanded="true"]')).toHaveCount(1);
     await expect(programLinks(card(page, seed.waterQuality.folder))).toHaveCount(seed.waterQuality.programs);
+    await expect(page).toHaveTitle(homeTitle(seed.waterQuality.name));
+    // The heading stays the page's own: every category is still on the page.
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Monitoring Programs');
     await expect(mapTitle(page)).toHaveText(seed.waterQuality.name);
     await expectHighlighted(page, seed.waterQuality.sites);
     // Scrolled so the card is on screen.
@@ -425,7 +537,7 @@ test.describe('Home page', () => {
     await expect(page.locator('.cat__head[aria-expanded="true"]')).toHaveCount(0);
   });
 
-  test('the site map draws all 1,818 sites in their topic colors, and the rest gray when a category is open', async ({
+  test('the site map draws all 1,847 sites in their topic colors, and the rest gray when a category is open', async ({
     page,
   }) => {
     await page.goto('/');

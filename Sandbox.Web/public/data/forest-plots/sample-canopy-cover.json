@@ -1,0 +1,37 @@
+{
+ "title": "Sample data: canopy cover measured two ways",
+ "source": "https://github.com/trpa-agency/ForestHealth/blob/main/plot-network-design/forms/Plot-Data-Schema-and-Calculations.md",
+ "note": "Sample data for layout only. Made-up numbers, not measurements: no plot has been installed.",
+ "rows": [
+  {
+   "ForestType": "Sierran mixed conifer",
+   "Measure": "Crown cover",
+   "Percent": 57.5
+  },
+  {
+   "ForestType": "Sierran mixed conifer",
+   "Measure": "Effective cover",
+   "Percent": 48.0
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "Measure": "Crown cover",
+   "Percent": 42.7
+  },
+  {
+   "ForestType": "Jeffrey pine",
+   "Measure": "Effective cover",
+   "Percent": 32.3
+  },
+  {
+   "ForestType": "Red fir",
+   "Measure": "Crown cover",
+   "Percent": 53.0
+  },
+  {
+   "ForestType": "Red fir",
+   "Measure": "Effective cover",
+   "Percent": 41.8
+  }
+ ]
+}

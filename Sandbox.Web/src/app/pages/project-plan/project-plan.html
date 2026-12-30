@@ -2,6 +2,8 @@
      role, and workstream cards, esa-badge for workstream health and action status. No lego
      draws a workflow, a timeline, or a plain reading table, so the workflow lanes, the
      timeline (app-plan-timeline), and the four tables are custom, on tokens. -->
+<div class="doc">
+<app-page-contents class="doc__contents" />
 <div class="plan">
   <header class="plan__header">
     <app-breadcrumb [trail]="trail" />
@@ -57,7 +59,7 @@
     />
   </div>
 
-  <section class="plan__section" aria-labelledby="plan-decisions">
+  <section class="plan__section" [appOutline]="'Key Decisions'" aria-labelledby="plan-decisions">
     <h2 id="plan-decisions" class="plan__h2 typography-title-strong">Key Decisions</h2>
     <p class="plan__text typography-body-md">{{ plan.decisionsIntro }}</p>
     <ol class="decisions">
@@ -82,7 +84,7 @@
     </ol>
   </section>
 
-  <section class="plan__section" aria-labelledby="plan-status">
+  <section class="plan__section" [appOutline]="'Status'" aria-labelledby="plan-status">
     <h2 id="plan-status" class="plan__h2 typography-title-strong">Status</h2>
     <p class="plan__text typography-body-md">{{ plan.statusIntro }}</p>
     <div class="cards cards--four">
@@ -111,7 +113,7 @@
     </div>
   </section>
 
-  <section class="plan__section" aria-labelledby="plan-vision">
+  <section class="plan__section" [appOutline]="'Vision'" aria-labelledby="plan-vision">
     <h2 id="plan-vision" class="plan__h2 typography-title-strong">Vision</h2>
     <p class="plan__vision typography-body-lg">{{ plan.vision }}</p>
     <div class="cards">
@@ -128,7 +130,7 @@
     </div>
   </section>
 
-  <section class="plan__section" aria-labelledby="plan-roles">
+  <section class="plan__section" [appOutline]="'Roles and Decision Rights'" aria-labelledby="plan-roles">
     <h2 id="plan-roles" class="plan__h2 typography-title-strong">Roles and Decision Rights</h2>
     <p class="plan__text typography-body-md">{{ plan.roles }}</p>
     <div class="cards cards--three">
@@ -152,7 +154,7 @@
     </div>
   </section>
 
-  <section class="plan__section" aria-labelledby="plan-workstreams">
+  <section class="plan__section" [appOutline]="'Workstreams'" aria-labelledby="plan-workstreams">
     <h2 id="plan-workstreams" class="plan__h2 typography-title-strong">Workstreams</h2>
     <div class="cards cards--two">
       @for (w of workstreams; track w.id; let i = $index) {
@@ -179,7 +181,7 @@
     </div>
   </section>
 
-  <section class="plan__section" aria-labelledby="plan-workflow">
+  <section class="plan__section" [appOutline]="'Workflow'" aria-labelledby="plan-workflow">
     <h2 id="plan-workflow" class="plan__h2 typography-title-strong">Workflow</h2>
     <p class="plan__text typography-body-md">{{ plan.workflowIntro }}</p>
     <div class="lanes">
@@ -213,7 +215,7 @@
     </div>
   </section>
 
-  <section class="plan__section" aria-labelledby="plan-timeline">
+  <section class="plan__section" [appOutline]="'Timeline'" aria-labelledby="plan-timeline">
     <h2 id="plan-timeline" class="plan__h2 typography-title-strong">Timeline</h2>
     <p class="plan__text typography-body-md">{{ plan.timelineIntro }}</p>
     <app-plan-timeline />
@@ -252,7 +254,7 @@
     </div>
   </section>
 
-  <section class="plan__section" aria-labelledby="plan-meetings">
+  <section class="plan__section" [appOutline]="'Meeting Cadence'" aria-labelledby="plan-meetings">
     <h2 id="plan-meetings" class="plan__h2 typography-title-strong">Meeting Cadence</h2>
     <p class="plan__text typography-body-md">{{ plan.meetingsIntro }}</p>
     <div class="ptable" tabindex="0" role="region" aria-labelledby="plan-meetings">
@@ -289,7 +291,7 @@
     </div>
   </section>
 
-  <section class="plan__section" aria-labelledby="plan-actions">
+  <section class="plan__section" [appOutline]="'Action Items'" aria-labelledby="plan-actions">
     <h2 id="plan-actions" class="plan__h2 typography-title-strong">Action Items</h2>
     <div class="ptable" tabindex="0" role="region" aria-labelledby="plan-actions">
       <table class="ptable__table ptable__table--actions typography-body-sm">
@@ -326,7 +328,7 @@
     </div>
   </section>
 
-  <section class="plan__section" aria-labelledby="plan-stewards">
+  <section class="plan__section" [appOutline]="'Data Stewardship'" aria-labelledby="plan-stewards">
     <h2 id="plan-stewards" class="plan__h2 typography-title-strong">Data Stewardship</h2>
     <p class="plan__text typography-body-md">{{ plan.stewardsIntro }}</p>
     <dl class="stewards typography-body-sm">
@@ -340,4 +342,5 @@
   </section>
 
   <p class="plan__sources typography-meta">{{ plan.sources }}</p>
+</div>
 </div>

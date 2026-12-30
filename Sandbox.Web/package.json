@@ -8,6 +8,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "export:static": "node scripts/export-static-api.mjs",
+    "save:headlines": "node scripts/save-headlines.mjs",
     "build:pages": "node scripts/build-pages.mjs"
   },
   "private": true,

@@ -32,7 +32,121 @@
    "IsKeyPhoto": true
   }
  ],
- "DashboardConfig": null,
+ "DashboardConfig": {
+  "sitesLayer": {
+   "service": "https://services.arcgis.com/Wvy1i2QPQwOxNumH/arcgis/rest/services/California_NSHH_beaches_v3/FeatureServer",
+   "layer": 0,
+   "name": "Station_Name",
+   "where": "Latitude IS NOT NULL",
+   "unit": "beach",
+   "group": "California beach",
+   "status": "Current_Status",
+   "colors": {
+    "Use Caution": "var(--color-background-utility-warning, #e69527)",
+    "No E. coli Advisory": "var(--color-background-dataviz-categorical-3, #3592c7)",
+    "No Recent Data": "var(--color-content-disabled, #8d8d8d)"
+   },
+   "sourceLabel": "Lahontan Water Board, California beach E. coli results"
+  },
+  "moreSites": [
+   {
+    "service": "https://services.arcgis.com/Wvy1i2QPQwOxNumH/arcgis/rest/services/NEVADA_NSHH_beach_data/FeatureServer",
+    "layer": 0,
+    "name": "Station_Name",
+    "where": "Latitude IS NOT NULL",
+    "unit": "beach",
+    "group": "Nevada beach",
+    "status": "Current_Status",
+    "sourceLabel": "Lahontan Water Board, Nevada beach E. coli results",
+    "profile": {
+     "badge": {
+      "field": "Current_Status"
+     },
+     "facts": [
+      {
+       "label": "Latest sample",
+       "field": "Sample_Date"
+      },
+      {
+       "label": "E. coli result",
+       "field": "Result",
+       "labels": {
+        "-": ""
+       },
+       "suffix": " MPN per 100 mL"
+      },
+      {
+       "label": "Geometric mean",
+       "field": "GeoMean",
+       "labels": {
+        "-": ""
+       },
+       "suffix": " MPN per 100 mL"
+      },
+      {
+       "label": "Advisory message",
+       "field": "Popup_Message"
+      },
+      {
+       "label": "Previous sample",
+       "field": "Date_2"
+      },
+      {
+       "label": "Previous result",
+       "field": "Result_2",
+       "labels": {
+        "-": ""
+       },
+       "suffix": " MPN per 100 mL"
+      }
+     ]
+    }
+   }
+  ],
+  "siteProfile": {
+   "badge": {
+    "field": "Current_Status"
+   },
+   "facts": [
+    {
+     "label": "Latest sample",
+     "field": "Sample_Date"
+    },
+    {
+     "label": "E. coli result",
+     "field": "Result",
+     "labels": {
+      "-": ""
+     },
+     "suffix": " MPN per 100 mL"
+    },
+    {
+     "label": "Geometric mean",
+     "field": "GeoMean",
+     "labels": {
+      "-": ""
+     },
+     "suffix": " MPN per 100 mL"
+    },
+    {
+     "label": "Advisory message",
+     "field": "Popup_Message"
+    },
+    {
+     "label": "Previous sample",
+     "field": "Date_2"
+    },
+    {
+     "label": "Previous result",
+     "field": "Result_2",
+     "labels": {
+      "-": ""
+     },
+     "suffix": " MPN per 100 mL"
+    }
+   ]
+  }
+ },
  "RelatedLinks": [],
  "MonitoringProgramID": 76,
  "MonitoringProgramName": "Nearshore Human Health, E. coli Monitoring",
@@ -41,10 +155,10 @@
  "ThemeColor": "#0F3F6F",
  "IsFeatured": true,
  "PartnerCount": 4,
- "Template": "context",
+ "Template": "map",
  "ImageCount": 1,
  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/1a57d4b9-7e55-47bb-9a79-b59a67c57276",
- "SiteCount": 0,
+ "SiteCount": 29,
  "PartnerNames": [
   "California Lahontan Regional Water Quality Control Board",
   "Nevada Division of Environmental Protection",

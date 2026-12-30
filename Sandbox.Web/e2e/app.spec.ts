@@ -257,7 +257,7 @@ test.describe('All Programs list', () => {
     // The stored word "context" is never shown; the reader sees "Content".
     await expect(rowOf(page, seed.pollutants.name).locator(LAYOUT_CELL)).toHaveText('Charts');
     await expect(rowOf(page, seed.yellowCress.name).locator(LAYOUT_CELL)).toHaveText('Map');
-    await expect(rowOf(page, seed.nearshoreHealth.name).locator(LAYOUT_CELL)).toHaveText('Content');
+    await expect(rowOf(page, seed.standComposition.name).locator(LAYOUT_CELL)).toHaveText('Content');
     await expect(rowOf(page, seed.pollutants.name).locator(`${LAYOUT_CELL} .esa-badge`)).toHaveCount(1);
     // Quiet badges: the neutral variant, never a color.
     await expect(rows(page).locator('.esa-badge:not(.esa-badge--neutral)')).toHaveCount(0);
@@ -711,35 +711,53 @@ test.describe('The three templates', () => {
     await expectPanelsSettled(page, charts, maps);
   });
 
-  test('program 76 uses the content template: the story leads, with no empty data sections', async ({
+  test('program 76 uses the map template: its map of beaches leads, grouped by advisory status', async ({
     page,
   }) => {
-    const { id, name } = seed.nearshoreHealth;
+    const { id, name, statuses, states } = seed.nearshoreHealth;
     await openProgram(page, id, name);
 
-    await expect(program(page)).toHaveAttribute('data-template', 'context');
-    await expect(page.locator('app-content-template')).toHaveCount(1);
-    await expect(page.locator('app-map-template, app-charts-template')).toHaveCount(0);
-    await expect(layoutRadio(page, 'context')).toHaveAttribute('aria-checked', 'true');
+    await expect(program(page)).toHaveAttribute('data-template', 'map');
+    await expect(page.locator('app-map-template')).toHaveCount(1);
+    await expect(page.locator('app-content-template, app-charts-template')).toHaveCount(0);
+    await expect(layoutRadio(page, 'map')).toHaveAttribute('aria-checked', 'true');
 
-    // The story leads. Its first paragraph is longer than a header lead, so the
-    // header has none and the story, the first section, opens with it.
-    await expect(header(page).locator('.lead')).toHaveCount(0);
-    await expect(sections(page).first().locator('.prose')).toContainText('The Nearshore Human Health monitoring program collects');
+    // The map leads, so whether a beach has an advisory is the first thing under the header.
+    // The story is still on the page, after it.
     expect(
       await sections(page).evaluateAll((list) => list.map((el) => el.getAttribute('data-section'))),
-    ).toEqual(['about']);
-    await expect(sections(page).first().locator('.prose')).toContainText('popular beaches around Lake Tahoe');
+    ).toEqual(['sites', 'measurements', 'about']);
+    await expect(sections(page).first().locator('app-sites-panel')).toHaveCount(1);
+    await expect(page.locator('app-program-story .prose')).toContainText('popular beaches around Lake Tahoe');
 
-    // Nothing is configured for charts or a map, so those sections are left out,
-    // not shown empty.
-    await expectPanelsSettled(page, 0, 0);
-    await expect(page.getByRole('heading', { name: 'Measurements' })).toHaveCount(0);
-    await expect(page.getByText('No measurements loaded yet')).toHaveCount(0);
+    // No chart is configured: the Water Board publishes the latest two samples, not a record.
+    test.setTimeout(PANEL_TIMEOUT_MS * 2);
+    await expectPanelsSettled(page, 0, seed.nearshoreHealth.sitesPanels);
+    await expect(page.getByText('No measurements loaded yet')).toHaveCount(1);
     await expect(page.getByText('No sites loaded yet')).toHaveCount(0);
+    const panel = sitesPanels(page).first();
+    await expect(panel).toHaveAttribute('data-state', 'ready', { timeout: PANEL_TIMEOUT_MS });
 
-    // Every tile would read n/a, so there are none.
-    await expect(tiles(page)).toHaveCount(0);
+    // The beaches of both states are one set, grouped by the Water Board's advisory status.
+    // Which statuses are on the map changes with the samples, so the test holds the list to
+    // the ones the page has a color for, in their order: a new wording fails here, and the
+    // page's colors (extra-categories.json, extend 76) need it added.
+    const headings = (await panel.locator('.site-list__heading').allInnerTexts()).map((text) =>
+      text.replace(/\s*\(\d+\)\s*$/, '').trim(),
+    );
+    expect(headings.length).toBeGreaterThan(0);
+    expect(headings).toEqual(statuses.filter((status) => headings.includes(status)));
+    await expect(panel.locator('.site-list__row')).toHaveCount(seed.nearshoreHealth.sites);
+    // A state is not a group any more. Each still has its own source line under the map.
+    for (const state of states) {
+      await expect(panel.locator('.site-list__heading', { hasText: state })).toHaveCount(0);
+    }
+    await expect(panel.getByRole('link', { name: /Lahontan Water Board, California beach/ })).toHaveCount(1);
+    await expect(panel.getByRole('link', { name: /Lahontan Water Board, Nevada beach/ })).toHaveCount(1);
+
+    // The one tile counts the beaches. It has no first measure and no record span.
+    await expect(tiles(page)).toHaveCount(1);
+    await expect(tiles(page).first()).toContainText('Total sites');
 
     // Its four partners from Lake Tahoe Info, listed rather than the empty state.
     await expect(page.getByRole('heading', { name: 'No partners loaded yet' })).toHaveCount(0);
@@ -1109,7 +1127,7 @@ test.describe('At 375 px wide', () => {
   for (const target of [
     { ...seed.yellowCress, charts: seed.yellowCress.chartPanels, maps: seed.yellowCress.sitesPanels },
     { ...seed.pollutants, charts: seed.pollutants.chartPanels, maps: seed.pollutants.sitesPanels },
-    { ...seed.nearshoreHealth, charts: 0, maps: 0 },
+    { ...seed.nearshoreHealth, charts: 0, maps: seed.nearshoreHealth.sitesPanels },
     { ...seed.standComposition, charts: seed.standComposition.chartPanels, maps: 0 },
   ]) {
     test(`the ${TEMPLATE_LABELS[target.template]} layout of program ${target.id} does not scroll sideways`, async ({
@@ -1166,7 +1184,8 @@ test.describe('Console on a clean load', () => {
   for (const target of [
     { ...seed.yellowCress, charts: seed.yellowCress.chartPanels, maps: seed.yellowCress.sitesPanels },
     { ...seed.pollutants, charts: seed.pollutants.chartPanels, maps: seed.pollutants.sitesPanels },
-    { ...seed.nearshoreHealth, charts: 0, maps: 0 },
+    { ...seed.nearshoreHealth, charts: 0, maps: seed.nearshoreHealth.sitesPanels },
+    { ...seed.standComposition, charts: seed.standComposition.chartPanels, maps: 0 },
   ]) {
     test(`the ${TEMPLATE_LABELS[target.template]} layout of program ${target.id} logs no errors`, async ({
       page,

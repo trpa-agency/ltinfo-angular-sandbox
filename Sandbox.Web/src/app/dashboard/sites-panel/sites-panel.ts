@@ -33,12 +33,14 @@ import {
   prepareAreaFeatures,
   areasSummary,
   collapseSites,
+  configuredStatusColors,
   fetchAttributes,
   featureKey,
   fetchGeoJson,
   fetchGeoJsonFile,
   fileSites,
   INACTIVE_COLOR,
+  layerGroup,
   overlayQueryParams,
   overlaySpec,
   pickChoices,
@@ -481,14 +483,14 @@ export class SitesPanel {
    * The second sets of sites (moreSites), each from its own layer. One that fails is logged and
    * left off, as an overlay is: the program's own sites still show.
    */
-  private async loadMoreSites(cfg: SitesPanelConfig, http: FetchLike): Promise<{ source: number; group: string; sites: Site[] }[]> {
+  private async loadMoreSites(cfg: SitesPanelConfig, http: FetchLike): Promise<{ source: number; group: string | undefined; sites: Site[] }[]> {
     const configs = cfg.moreSites ?? [];
     const results = await Promise.allSettled(
       configs.map((m) => fetchGeoJson(http, m.layer, sitesQueryParams(m), { service: m.service }).then((f) => collapseSites(f, m))),
     );
-    const out: { source: number; group: string; sites: Site[] }[] = [];
+    const out: { source: number; group: string | undefined; sites: Site[] }[] = [];
     results.forEach((result, source) => {
-      if (result.status === 'fulfilled') out.push({ source, group: configs[source].group, sites: result.value });
+      if (result.status === 'fulfilled') out.push({ source, group: layerGroup(configs[source]), sites: result.value });
       else if (!this.abort?.signal.aborted) console.warn(`Sites layer ${configs[source].layer} (${configs[source].group}) did not load: ${String(result.reason)}`);
     });
     return out;
@@ -517,7 +519,7 @@ export class SitesPanel {
         this.profileReady,
       ]);
       if (!current()) return;
-      const sites = fileSites(collapseSites(features, layer), layer.group);
+      const sites = fileSites(collapseSites(features, layer), layerGroup(layer));
       const taken = new Set(sites.map((s) => s.key));
       for (const set of more) {
         const filed = fileSites(set.sites, set.group, set.source, taken);
@@ -564,13 +566,15 @@ export class SitesPanel {
       return;
     }
     const fields = cfg.sitesLayer ?? { layer: 0, ...cfg.geojson! };
-    const colors = statusColors(sites.map(siteStatus), cfg.color);
+    // The colors are keyed in display order, and the list, its groups, and the CSV follow it.
+    const colors = statusColors(sites.map(siteStatus), cfg.color, configuredStatusColors(cfg));
+    const order = Object.keys(colors);
     this.siteColors = colors;
     for (const site of sites) this.sitesByKey.set(site.key, site);
     this.layers.set({ program: sitesLayerSpec(fields, sites, colors, cfg.program), overlays });
     this.items.set(siteListItems(sites, colors));
-    this.groups.set(siteGroups(sites));
-    this.csv = () => ({ fileName: `${slugify(cfg.program)}-sites.csv`, text: sitesCsv(sites) });
+    this.groups.set(siteGroups(sites, order));
+    this.csv = () => ({ fileName: `${slugify(cfg.program)}-sites.csv`, text: sitesCsv(sites, order) });
     this.loaded.emit(sitesSummary(cfg, sites));
     this.setState('ready');
   }

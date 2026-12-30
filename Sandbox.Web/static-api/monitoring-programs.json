@@ -178,10 +178,10 @@
   "ThemeColor": "#0F3F6F",
   "IsFeatured": true,
   "PartnerCount": 4,
-  "Template": "context",
+  "Template": "map",
   "ImageCount": 1,
   "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/1a57d4b9-7e55-47bb-9a79-b59a67c57276",
-  "SiteCount": 0,
+  "SiteCount": 29,
   "PartnerNames": [
    "California Lahontan Regional Water Quality Control Board",
    "Nevada Division of Environmental Protection",

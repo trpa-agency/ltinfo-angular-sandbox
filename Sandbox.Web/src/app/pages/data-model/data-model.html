@@ -1,6 +1,8 @@
 <!-- Ported from LT Info's Data Model page (esassoc/ltinfo, areas/monitoring-new/data-model).
      LT Info's page-header, ltinfo-grid, and btn become the breadcrumb and heading, plain tables
      with a CSV download, and esa-button; the sections and their wording are LT Info's. -->
+<div class="doc">
+<app-page-contents class="doc__contents" />
 <div class="dm">
 <header class="dm-header">
     <app-breadcrumb [trail]="trail" />
@@ -35,7 +37,7 @@
                 @let t = register.totals;
 
                 <!-- ============ The rule, the target pathway, and where things stand ============ -->
-                <section class="dm-section" aria-labelledby="monitoring-new-dm-rule">
+                <section class="dm-section" [appOutline]="'How Data Gets In'" aria-labelledby="monitoring-new-dm-rule">
                     <h2 id="monitoring-new-dm-rule" class="dm-section__title">How Data Gets In</h2>
 
                     <p class="dm-rule">
@@ -127,7 +129,7 @@
                 </section>
 
                 <!-- ============ Tables ============ -->
-                <section class="dm-section" aria-labelledby="monitoring-new-dm-tables">
+                <section class="dm-section" [appOutline]="'Tables'" aria-labelledby="monitoring-new-dm-tables">
                     <h2 id="monitoring-new-dm-tables" class="dm-section__title">Tables</h2>
                     <p class="dm-lead">
                         The indicator is the unit of record. On the left is what LT Info ingests on a schedule today. On the right are the two proposed tables. They are new, so nothing
@@ -224,7 +226,7 @@
                 </section>
 
                 <!-- ============ Ingestion paths ============ -->
-                <section class="dm-section" aria-labelledby="monitoring-new-dm-paths">
+                <section class="dm-section" [appOutline]="'Ingestion Paths and Acceptance Criteria'" aria-labelledby="monitoring-new-dm-paths">
                     <h2 id="monitoring-new-dm-paths" class="dm-section__title">Ingestion Paths and Acceptance Criteria</h2>
                     <p class="dm-lead">
                         A new indicator takes its numbers from one of the three map service paths. Transit ridership and stormwater load reductions take theirs from LT Info Native Data.
@@ -298,7 +300,7 @@
                 </section>
 
                 <!-- ============ The register ============ -->
-                <section class="dm-section" aria-labelledby="monitoring-new-dm-register">
+                <section class="dm-section" [appOutline]="'Indicator Register'" aria-labelledby="monitoring-new-dm-register">
                     <div class="dm-section__head">
                         <h2 id="monitoring-new-dm-register" class="dm-section__title">Indicator Register</h2>
                         <div class="dm-toggle" role="group" aria-label="Register view">
@@ -366,7 +368,7 @@
                 </section>
 
                 <!-- ============ Sources and checks ============ -->
-                <section class="dm-section" aria-labelledby="monitoring-new-dm-sources">
+                <section class="dm-section" [appOutline]="'Planned Sources and Checks'" aria-labelledby="monitoring-new-dm-sources">
                     <div class="dm-section__head">
                         <h2 id="monitoring-new-dm-sources" class="dm-section__title">Planned Sources and Checks</h2>
                         <div class="dm-search">
@@ -501,5 +503,6 @@
             }
         }
     }
+</div>
 </div>
 </div>

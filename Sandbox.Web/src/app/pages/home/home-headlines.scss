@@ -7,31 +7,62 @@
   --stat-value-size: var(--typography-heading-lg-font-size);
 }
 
+// Two tiles to a row on a phone and a tablet, so four tiles are two rows and the topics below
+// are a short scroll away. From 60rem there is room for all of them in one row.
 .headlines {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: var(--spacing-400);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-300);
   margin: 0;
   padding: 0;
   list-style: none;
+
+  @media (min-width: 60rem) {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--spacing-400);
+  }
+
+  // Too narrow for two: a small phone turned upright, or the page zoomed far in.
+  @media (max-width: 19.99rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
+// The tile is the target of its link (see .headline__link), so it answers a pointer and shows
+// the link's focus, and it is the box the link's reach is measured from.
 .headline {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-200);
   min-width: 0;
-  padding: var(--spacing-400);
+  padding: var(--spacing-300);
   border: var(--border-width-default) solid var(--color-border-default);
   border-radius: var(--radius-md);
   background: var(--color-background-elevation-raised);
+
+  @media (min-width: 60rem) {
+    padding: var(--spacing-400);
+  }
+
+  &:hover {
+    border-color: var(--color-content-default-secondary);
+  }
+
+  &:has(.headline__link:focus-visible) {
+    outline: var(--border-width-focus) solid var(--color-border-default-focus);
+    outline-offset: var(--border-width-focus);
+  }
 }
 
+// The figure and its trend line share a row where the tile has room; in a narrow tile the
+// trend line drops under the figure.
 .headline__figure {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--spacing-300);
+  gap: var(--spacing-100) var(--spacing-300);
   min-width: 0;
 }
 
@@ -41,15 +72,35 @@
   color: var(--color-content-default-secondary);
 }
 
+// A saved figure the live service could not replace: when it was saved, under the figure.
+.headline__note {
+  margin: 0;
+  color: var(--color-content-default-secondary);
+}
+
 // The tile keeps its height while its figure loads, so the row does not jump.
 .headline__wait {
   min-height: calc(var(--spacing-800) + var(--spacing-400));
 }
 
-// The link sits at the foot of the tile, whatever the height of the figure above it.
+// The link sits at the foot of the tile, whatever the height of the figure above it. It is the
+// program's name, and its reach is the whole tile: a 25 px line of text was a small thing to hit.
 .headline__link {
   margin-top: auto;
   padding-top: var(--spacing-100);
+  overflow-wrap: anywhere;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  // The tile shows the focus.
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 .trend {

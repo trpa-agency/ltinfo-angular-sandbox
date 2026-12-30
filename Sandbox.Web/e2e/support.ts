@@ -41,7 +41,7 @@ export const seed = {
   ],
   partnerLinks: 249,
   /** How many programs use each page layout. */
-  templates: { map: 27, charts: 44, context: 13 },
+  templates: { map: 28, charts: 44, context: 12 },
   /** Program photos: 66 files across 35 programs; the other 49 programs have none. */
   photos: 66,
   programsWithPhotos: 35,
@@ -105,14 +105,29 @@ export const seed = {
     chartPanels: 3,
     sitesPanels: 1,
   },
-  /** The content layout, with one photo and no charts or map configured. */
+  /**
+   * The map layout, with one photo, no charts, and one map of two sets of sites: the California
+   * and Nevada beaches, each a Lahontan Water Board feature service on ArcGIS Online. The two
+   * sets are grouped together by the Water Board's advisory status, not by state.
+   */
   nearshoreHealth: {
     id: 76,
     name: 'Nearshore Human Health, E. coli Monitoring',
     category: 'Water Quality',
     partners: 4,
-    template: 'context',
+    template: 'map',
     photos: 1,
+    sitesPanels: 1,
+    /** 23 California beaches and 6 Nevada beaches, seeded as mapped sites. */
+    sites: 29,
+    /**
+     * The advisory statuses the page has a color for, in the order the list and legend show
+     * them. Which of them are on the map changes with the samples. "Use Caution" is the wording
+     * of the Water Board's earlier map; no beach had an advisory when the page was built.
+     */
+    statuses: ['Use Caution', 'No E. coli Advisory', 'No Recent Data'],
+    /** The state names the source lines keep; they are no longer groups. */
+    states: ['California beach', 'Nevada beach'],
   },
   /** The content layout with no photo and one chart, from a JSON file: a page built from a threshold indicator. */
   standComposition: {
@@ -273,6 +288,14 @@ export const seed = {
     partners: 1,
     charts: ['Planned plots by forest type', 'Forest the plots represent', 'Expected margin of error for a forest type'],
     files: ['planned-plots.json', 'frame-acres.json', 'margin-of-error.json'],
+    /** Made-up results under their own heading, from tools/make-sample-plot-results.py. Every title says so. */
+    sampleCharts: [
+      'Sample data: plots by seral stage and canopy cover',
+      'Sample data: plots within the stand density limits',
+      'Sample data: average trees per acre by seral stage',
+      'Sample data: canopy cover measured two ways',
+    ],
+    sampleFiles: ['sample-seral-stage.json', 'sample-stand-density.json', 'sample-trees-per-acre.json', 'sample-canopy-cover.json'],
   },
   /**
    * The pages the Draft Master List combines, combined on Dec. 30, 2026: the page that stayed
@@ -365,12 +388,12 @@ export const seed = {
     live: 'https://monitoring.laketahoeinfo.org/',
   },
   /** GET /summary, and the totals in the home page hero. */
-  summary: { programs: 84, categories: 15, mappedSites: 1818, partners: 61, photos: 66 },
+  summary: { programs: 84, categories: 15, mappedSites: 1847, partners: 61, photos: 66 },
   /** GET /monitoring-sites: one point per site, and one per mapped area or line. */
-  sites: { total: 1818, site: 857, area: 927, line: 34 },
+  sites: { total: 1847, site: 886, area: 927, line: 34 },
   /** Three categories the home page tests open. Folder is the /category/:folder address. */
   airQuality: { name: 'Air Quality', folder: 'air-quality', programs: 2, sites: 6 },
-  waterQuality: { name: 'Water Quality', folder: 'water-quality', programs: 11, sites: 107 },
+  waterQuality: { name: 'Water Quality', folder: 'water-quality', programs: 11, sites: 136 },
   /** One program and no mapped sites. */
   recreation: { name: 'Recreation', folder: 'recreation', programs: 1, sites: 0, program: 'Recreation Threshold Monitoring' },
   /**

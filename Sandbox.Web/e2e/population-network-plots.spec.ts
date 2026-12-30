@@ -33,6 +33,8 @@ interface Listed {
 
 interface Measure {
   title: string;
+  sub?: string;
+  sourceLabel?: string;
   service?: string;
   layer?: number;
   json?: string;
@@ -54,6 +56,9 @@ interface Config {
   mapLayer?: { service: string; layer: number; geometry: string; colorBy: string; colors: Record<string, string>; countAsSites: boolean };
   overlays?: { service: string; layer: number; geometry: string; title: string }[];
 }
+
+/** Seral Stage and Canopy Cover, the page whose stage colors the Forest Plot Network sample charts follow. */
+const SERAL_STAGE_PAGE = 9790;
 
 async function listed(request: APIRequestContext, id: number): Promise<Listed> {
   const programs = (await (await request.get(`${API_URL}/monitoring-programs`)).json()) as Listed[];
@@ -194,13 +199,15 @@ test.describe('Bicycle and Pedestrian Network', () => {
 });
 
 test.describe('Forest Plot Network', () => {
-  const { id, name, category, partners, charts, files } = seed.forestPlots;
+  const { id, name, category, partners, charts, files, sampleCharts, sampleFiles } = seed.forestPlots;
 
   test('charts the design from its files, and every chart is ready', async ({ page }) => {
     test.setTimeout(PANEL_TIMEOUT_MS * 3);
     await openProgram(page, id, name);
     await expect(page.locator('.program')).toHaveAttribute('data-template', 'charts');
-    await expect(panelTitles(page)).toHaveText([...charts]);
+    // The design, then the made-up results under their own heading, each title saying what it is.
+    await expect(panelTitles(page)).toHaveText([...charts, ...sampleCharts]);
+    await expect(page.getByRole('heading', { name: 'Sample results', exact: true })).toHaveCount(1);
     // Files the site serves itself: nothing to wait on but the app.
     for (const panel of await chartPanels(page).all()) {
       await expect(panel).toHaveAttribute('data-state', 'ready', { timeout: PANEL_TIMEOUT_MS });
@@ -231,10 +238,46 @@ test.describe('Forest Plot Network', () => {
   test('the API lists it under Forest Structure, each chart citing the design record', async ({ request }) => {
     expect(await listed(request, id)).toMatchObject({ CategoryName: category, Template: 'charts', SiteCount: 0, PartnerCount: partners });
     const { measures } = await configOf(request, id);
-    expect(measures.map((measure) => measure.title)).toEqual([...charts]);
-    expect(measures.map((measure) => measure.json)).toEqual(files.map((file) => `data/forest-plots/${file}`));
-    for (const measure of measures) {
+    expect(measures.map((measure) => measure.title)).toEqual([...charts, ...sampleCharts]);
+    expect(measures.map((measure) => measure.json)).toEqual([...files, ...sampleFiles].map((file) => `data/forest-plots/${file}`));
+    for (const measure of measures.slice(0, charts.length)) {
       expect(measure.sourceHref).toBe('https://github.com/trpa-agency/ForestHealth/blob/main/plot-network-design/docs/SAMPLE-DESIGN-2026-10-19.md');
+    }
+    // A made-up chart never reads as a finding: its title, its subtitle, and its source line all say so.
+    for (const measure of measures.slice(charts.length)) {
+      expect(measure.title).toMatch(/^Sample data: /);
+      expect(measure.sub).toMatch(/^Made-up numbers, not measurements\./);
+      expect(measure.sourceLabel).toMatch(/^Sample data for layout, not measurements/);
+    }
+  });
+
+  test('a seral stage is the same green here as on the Seral Stage and Canopy Cover page', async ({ request }) => {
+    const stages = (await configOf(request, SERAL_STAGE_PAGE)).measures.find((measure) => measure.seriesColors?.['Early Seral'])!.seriesColors!;
+    const { measures } = await configOf(request, id);
+    const colors = (title: string): Record<string, string> => measures.find((measure) => measure.title === title)!.seriesColors!;
+    expect(colors('Sample data: average trees per acre by seral stage')).toEqual({
+      Early: stages['Early Seral'],
+      Mid: stages['Mid Seral'],
+      Late: stages['Late Seral'],
+    });
+    // With canopy cover, the closed class takes its stage's green and the open class is lighter.
+    const classes = colors('Sample data: plots by seral stage and canopy cover');
+    expect(classes).toMatchObject({ Early: stages['Early Seral'], 'Mid closed': stages['Mid Seral'], 'Late closed': stages['Late Seral'] });
+    expect(new Set(Object.values(classes)).size).toBe(5);
+    for (const color of Object.values(classes)) expect(color).toMatch(/^var\(--mon-greens-[1-6]\)$/);
+  });
+
+  test('the sample files say they are made up, and hold no plot and no location', async ({ request }) => {
+    for (const file of sampleFiles) {
+      const response = await request.get(`${BASE_URL}/data/forest-plots/${file}`);
+      expect(response.ok(), file).toBe(true);
+      const body = (await response.json()) as { title: string; note: string; rows: Record<string, unknown>[] };
+      expect(body.title).toMatch(/^Sample data: /);
+      expect(body.note).toMatch(/Made-up numbers, not measurements/);
+      // Counts and averages by forest type: three types, never a row per plot.
+      expect(new Set(body.rows.map((row) => row['ForestType'])).size).toBe(3);
+      expect(body.rows.length).toBeLessThanOrEqual(15);
+      for (const row of body.rows) expect(Object.keys(row).join(' ')).not.toMatch(/lat|lon|x_|y_|easting|northing|coord/i);
     }
   });
 });

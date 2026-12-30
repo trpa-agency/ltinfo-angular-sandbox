@@ -12048,6 +12048,238 @@
   "Longitude": -120.03782
  },
  {
+  "MonitoringSiteID": 81451,
+  "MonitoringProgramID": 76,
+  "SiteName": "Baldwin Beach",
+  "SiteKind": "site",
+  "Latitude": 38.94225,
+  "Longitude": -120.0642
+ },
+ {
+  "MonitoringSiteID": 81452,
+  "MonitoringProgramID": 76,
+  "SiteName": "Camp Richardson Beach",
+  "SiteKind": "site",
+  "Latitude": 38.9388,
+  "Longitude": -120.0405
+ },
+ {
+  "MonitoringSiteID": 81453,
+  "MonitoringProgramID": 76,
+  "SiteName": "D.L. Bliss-Boat Area",
+  "SiteKind": "site",
+  "Latitude": 39.01407,
+  "Longitude": -120.09884
+ },
+ {
+  "MonitoringSiteID": 81454,
+  "MonitoringProgramID": 76,
+  "SiteName": "D.L. Bliss-Shoreline",
+  "SiteKind": "site",
+  "Latitude": 39.00021,
+  "Longitude": -120.10052
+ },
+ {
+  "MonitoringSiteID": 81455,
+  "MonitoringProgramID": 76,
+  "SiteName": "El Dorado Beach boat ramp",
+  "SiteKind": "site",
+  "Latitude": 38.945,
+  "Longitude": -119.97655
+ },
+ {
+  "MonitoringSiteID": 81456,
+  "MonitoringProgramID": 76,
+  "SiteName": "Emerald Bay Boat Camp",
+  "SiteKind": "site",
+  "Latitude": 38.95876,
+  "Longitude": -120.09631
+ },
+ {
+  "MonitoringSiteID": 81457,
+  "MonitoringProgramID": 76,
+  "SiteName": "Emerald Bay Shoreline",
+  "SiteKind": "site",
+  "Latitude": 38.95275,
+  "Longitude": -120.10641
+ },
+ {
+  "MonitoringSiteID": 81458,
+  "MonitoringProgramID": 76,
+  "SiteName": "Kings Beach",
+  "SiteKind": "site",
+  "Latitude": 39.23553,
+  "Longitude": -120.02445
+ },
+ {
+  "MonitoringSiteID": 81459,
+  "MonitoringProgramID": 76,
+  "SiteName": "Kiva Beach",
+  "SiteKind": "site",
+  "Latitude": 38.94057,
+  "Longitude": -120.05568
+ },
+ {
+  "MonitoringSiteID": 81460,
+  "MonitoringProgramID": 76,
+  "SiteName": "Lake Forest",
+  "SiteKind": "site",
+  "Latitude": 39.18377,
+  "Longitude": -120.10836
+ },
+ {
+  "MonitoringSiteID": 81461,
+  "MonitoringProgramID": 76,
+  "SiteName": "Lakeside Beach",
+  "SiteKind": "site",
+  "Latitude": 38.9605,
+  "Longitude": -119.9507
+ },
+ {
+  "MonitoringSiteID": 81462,
+  "MonitoringProgramID": 76,
+  "SiteName": "McKinney-Chambers Landing",
+  "SiteKind": "site",
+  "Latitude": 39.07351,
+  "Longitude": -120.14083
+ },
+ {
+  "MonitoringSiteID": 81463,
+  "MonitoringProgramID": 76,
+  "SiteName": "Meeks Bay",
+  "SiteKind": "site",
+  "Latitude": 39.03622,
+  "Longitude": -120.12103
+ },
+ {
+  "MonitoringSiteID": 81464,
+  "MonitoringProgramID": 76,
+  "SiteName": "Moon Dunes Beach",
+  "SiteKind": "site",
+  "Latitude": 39.23825,
+  "Longitude": -120.03958
+ },
+ {
+  "MonitoringSiteID": 81465,
+  "MonitoringProgramID": 76,
+  "SiteName": "Pope Beach",
+  "SiteKind": "site",
+  "Latitude": 38.93712,
+  "Longitude": -120.02883
+ },
+ {
+  "MonitoringSiteID": 81466,
+  "MonitoringProgramID": 76,
+  "SiteName": "Regan Beach",
+  "SiteKind": "site",
+  "Latitude": 38.9447,
+  "Longitude": -119.9843
+ },
+ {
+  "MonitoringSiteID": 81467,
+  "MonitoringProgramID": 76,
+  "SiteName": "Secret Beach (SLT)",
+  "SiteKind": "site",
+  "Latitude": 38.94308,
+  "Longitude": -119.99183
+ },
+ {
+  "MonitoringSiteID": 81468,
+  "MonitoringProgramID": 76,
+  "SiteName": "Ski Beach",
+  "SiteKind": "site",
+  "Latitude": 38.9446,
+  "Longitude": -120.07027
+ },
+ {
+  "MonitoringSiteID": 81469,
+  "MonitoringProgramID": 76,
+  "SiteName": "Sugarpine Point-Boat Area",
+  "SiteKind": "site",
+  "Latitude": 39.05613,
+  "Longitude": -120.11105
+ },
+ {
+  "MonitoringSiteID": 81470,
+  "MonitoringProgramID": 76,
+  "SiteName": "Sugarpine Point-Shoreline",
+  "SiteKind": "site",
+  "Latitude": 39.05365,
+  "Longitude": -120.11313
+ },
+ {
+  "MonitoringSiteID": 81471,
+  "MonitoringProgramID": 76,
+  "SiteName": "Tahoe City Commons 1",
+  "SiteKind": "site",
+  "Latitude": 39.1699,
+  "Longitude": -120.1411
+ },
+ {
+  "MonitoringSiteID": 81472,
+  "MonitoringProgramID": 76,
+  "SiteName": "Tahoe City Commons 2",
+  "SiteKind": "site",
+  "Latitude": 39.16957,
+  "Longitude": -120.14148
+ },
+ {
+  "MonitoringSiteID": 81473,
+  "MonitoringProgramID": 76,
+  "SiteName": "Timber Cove Beach",
+  "SiteKind": "site",
+  "Latitude": 38.9473,
+  "Longitude": -119.9673
+ },
+ {
+  "MonitoringSiteID": 81474,
+  "MonitoringProgramID": 76,
+  "SiteName": "Incline Beach",
+  "SiteKind": "site",
+  "Latitude": 39.2393,
+  "Longitude": -119.9484
+ },
+ {
+  "MonitoringSiteID": 81475,
+  "MonitoringProgramID": 76,
+  "SiteName": "Nevada Beach",
+  "SiteKind": "site",
+  "Latitude": 38.98009,
+  "Longitude": -119.95397
+ },
+ {
+  "MonitoringSiteID": 81476,
+  "MonitoringProgramID": 76,
+  "SiteName": "Nevada Dog Beach",
+  "SiteKind": "site",
+  "Latitude": 38.977408,
+  "Longitude": -119.95244
+ },
+ {
+  "MonitoringSiteID": 81477,
+  "MonitoringProgramID": 76,
+  "SiteName": "Roundhill Pines Beach",
+  "SiteKind": "site",
+  "Latitude": 38.9895,
+  "Longitude": -119.9531
+ },
+ {
+  "MonitoringSiteID": 81478,
+  "MonitoringProgramID": 76,
+  "SiteName": "Sand Harbor",
+  "SiteKind": "site",
+  "Latitude": 39.19875,
+  "Longitude": -119.93201
+ },
+ {
+  "MonitoringSiteID": 81479,
+  "MonitoringProgramID": 76,
+  "SiteName": "Zephyr Cove Beach",
+  "SiteKind": "site",
+  "Latitude": 39.0063,
+  "Longitude": -119.9492
+ },
+ {
   "MonitoringSiteID": 80712,
   "MonitoringProgramID": 77,
   "SiteName": "Nevada SR 431",

@@ -231,8 +231,21 @@ export interface SitesLayerConfig extends SiteFields {
   /**
    * One group for every site of the layer, in place of a status field: "Count station". Set it
    * when the page draws a second set of sites (moreSites), so the list and legend tell them apart.
+   * A layer that also has a status field groups by the field, and the group names the set in
+   * the source line only (the E. coli beaches: two states, grouped by advisory status).
    */
   group?: string;
+  /**
+   * The source line's text, for a layer on a service that is not TRPA's, which would read
+   * "Map service, layer 0": "Lahontan Water Board, California beaches".
+   */
+  sourceLabel?: string;
+  /**
+   * A color for a value of the status field, for a status that means something (an advisory):
+   * { "Use Caution": "var(--color-background-utility-warning)" }. The list and the legend show
+   * these statuses first, in the order written. A status with no color here takes a chart color.
+   */
+  colors?: Record<string, string>;
 }
 
 /**
@@ -350,7 +363,7 @@ export function collapseSites(features: Feature[], cfg: SiteFields): Site[] {
 
 /**
  * The sites of one layer filed for a page that draws more than one set. A layer with a group
- * gives it to every site as its status. Sites of a moreSites entry carry its index as source,
+ * gives it to every site as its status (see layerGroup for a layer that has a status field). Sites of a moreSites entry carry its index as source,
  * and a key the page already uses is set apart, so a click always finds one site.
  */
 export function fileSites(sites: Site[], group: string | undefined, source?: number, taken?: ReadonlySet<string>): Site[] {
@@ -361,6 +374,23 @@ export function fileSites(sites: Site[], group: string | undefined, source?: num
     ...(source == null ? {} : { source }),
     key: taken?.has(site.key) ? `more${source ?? 0}:${site.key}` : site.key,
   }));
+}
+
+/**
+ * The group a layer's sites file under. A layer with a status field has none: its sites group
+ * by what the field says, and the group only names the set in the source line.
+ */
+export function layerGroup(layer: Pick<SitesLayerConfig, 'group' | 'status'>): string | undefined {
+  return layer.status ? undefined : layer.group;
+}
+
+/** The configured status colors of a page's site layers together; the program's own layer wins. */
+export function configuredStatusColors(cfg: { sitesLayer?: SitesLayerConfig; moreSites?: readonly SitesLayerConfig[] }): Record<string, string> {
+  const out: Record<string, string> = { ...(cfg.sitesLayer?.colors ?? {}) };
+  for (const more of cfg.moreSites ?? []) {
+    for (const [status, color] of Object.entries(more.colors ?? {})) out[status] ??= color;
+  }
+  return out;
 }
 
 /* ---------- Status groups and colors ---------- */
@@ -374,29 +404,49 @@ export function siteStatus(site: Pick<Site, 'status' | 'active'>): string {
   return site.active ? 'Active' : 'Inactive';
 }
 
-/** Active, Monitoring station, and Inactive first, then any other status alphabetically. */
-export function orderStatuses(present: Iterable<string>): string[] {
+/**
+ * Active, Monitoring station, and Inactive first, then any other status alphabetically. The
+ * statuses given as `first` (a page's configured ones, or an order already worked out) lead,
+ * in the order given.
+ */
+export function orderStatuses(present: Iterable<string>, first: readonly string[] = []): string[] {
   const set = unique([...present].filter(Boolean));
+  const lead = unique(first.filter((v) => set.includes(v)));
+  const rest = set.filter((v) => !lead.includes(v));
   return [
-    ...STATUS_ORDER.filter((v) => set.includes(v)),
-    ...set.filter((v) => !STATUS_ORDER.includes(v)).sort((a, b) => a.localeCompare(b)),
+    ...lead,
+    ...STATUS_ORDER.filter((v) => rest.includes(v)),
+    ...rest.filter((v) => !STATUS_ORDER.includes(v)).sort((a, b) => a.localeCompare(b)),
   ];
 }
 
+/** The design token a color is written with, or the color itself when it names none. */
+function colorToken(color: string): string {
+  return /--[\w-]+/.exec(color)?.[0] ?? color.trim().toLowerCase();
+}
+
 /**
- * A color per status. One status takes the single color given (the program's category color);
- * several take the dataviz categorical tokens in status order, except Inactive, which is gray.
+ * A color per status, with its keys in display order. A status the page configures takes that
+ * color, whatever else is on the map, so an advisory is the same color every day. Of the rest,
+ * one status alone takes the single color given (the program's category color); several take
+ * the dataviz categorical tokens in status order, skipping any a configured status uses, except
+ * Inactive, which is gray.
  */
-export function statusColors(statuses: Iterable<string>, singleColor: string): Record<string, string> {
-  const order = orderStatuses(statuses);
+export function statusColors(
+  statuses: Iterable<string>,
+  singleColor: string,
+  configured: Record<string, string> = {},
+): Record<string, string> {
+  const order = orderStatuses(statuses, Object.keys(configured));
   const out: Record<string, string> = {};
-  if (order.length === 1) {
-    out[order[0]] = singleColor;
-    return out;
-  }
+  const taken = new Set(Object.values(configured).map(colorToken));
+  const free = SERIES_COLORS.filter((color) => !taken.has(colorToken(color)));
+  const palette = free.length ? free : SERIES_COLORS;
   let index = 0;
   for (const status of order) {
-    out[status] = status === 'Inactive' ? INACTIVE_COLOR : SERIES_COLORS[index++ % SERIES_COLORS.length];
+    if (configured[status]) out[status] = configured[status];
+    else if (order.length === 1) out[status] = singleColor;
+    else out[status] = status === 'Inactive' ? INACTIVE_COLOR : palette[index++ % palette.length];
   }
   return out;
 }
@@ -424,13 +474,14 @@ export interface ListGroup {
 
 export const META_SEPARATOR = ' · ';
 
-export function siteGroups(sites: Site[]): ListGroup[] {
-  return orderStatuses(sites.map(siteStatus)).map((v) => ({ value: v, label: v }));
+export function siteGroups(sites: Site[], first: readonly string[] = []): ListGroup[] {
+  return orderStatuses(sites.map(siteStatus), first).map((v) => ({ value: v, label: v }));
 }
 
 /** List rows for sites, in status order then by name. */
 export function siteListItems(sites: Site[], colors: Record<string, string>, fallback: string = INACTIVE_COLOR): ListItem[] {
-  const order = orderStatuses(sites.map(siteStatus));
+  // The colors are keyed in display order (statusColors), so the rows follow the legend.
+  const order = orderStatuses(sites.map(siteStatus), Object.keys(colors));
   return sites
     .map((site) => ({ site, status: siteStatus(site) }))
     .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || a.site.name.localeCompare(b.site.name))
@@ -790,7 +841,9 @@ export interface LegendEntry {
 }
 
 export function sitesLegend(colors: Record<string, string>): LegendEntry[] {
-  return orderStatuses(Object.keys(colors)).map((status) => ({ label: status, color: colors[status], shape: 'point' }));
+  // The colors are keyed in display order (statusColors); ordering them again keeps that order.
+  const order = Object.keys(colors);
+  return orderStatuses(order, order).map((status) => ({ label: status, color: colors[status], shape: 'point' }));
 }
 
 export function areaLegend(cfg: MapLayerConfig, fallback: string): LegendEntry[] {
@@ -1060,8 +1113,8 @@ export function csvText(columns: string[], rows: Record<string, unknown>[]): str
 
 export const SITES_CSV_COLUMNS: readonly string[] = ['Site', 'Status', 'First observation', 'Last observation', 'Latitude', 'Longitude'];
 
-export function sitesCsvRows(sites: Site[]): Record<string, unknown>[] {
-  const order = orderStatuses(sites.map(siteStatus));
+export function sitesCsvRows(sites: Site[], first: readonly string[] = []): Record<string, unknown>[] {
+  const order = orderStatuses(sites.map(siteStatus), first);
   return sites
     .map((site) => ({ site, status: siteStatus(site) }))
     .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || a.site.name.localeCompare(b.site.name))
@@ -1076,8 +1129,8 @@ export function sitesCsvRows(sites: Site[]): Record<string, unknown>[] {
 }
 
 /** Every site, whatever the list filter shows, with the six standard columns. */
-export function sitesCsv(sites: Site[]): string {
-  return csvText([...SITES_CSV_COLUMNS], sitesCsvRows(sites));
+export function sitesCsv(sites: Site[], first: readonly string[] = []): string {
+  return csvText([...SITES_CSV_COLUMNS], sitesCsvRows(sites, first));
 }
 
 export interface CsvFile {
@@ -1211,7 +1264,8 @@ export function sitesPanelSource(cfg: SitesPanelConfig): { href: string; label: 
     const group = cfg.moreSites?.length ? cfg.sitesLayer?.group : undefined;
     const what = cfg.mapLayer?.title || (group ? groupPlural(group) : `${plural(2, sitesPanelUnit(cfg))}`);
     const service = source.service || SERVICE;
-    return { href: `${service}/${source.layer}`, label: `${serviceLabel(service)}, layer ${source.layer} (${what})` };
+    const named = cfg.mapLayer ? undefined : cfg.sitesLayer?.sourceLabel;
+    return { href: `${service}/${source.layer}`, label: named || `${serviceLabel(service)}, layer ${source.layer} (${what})` };
   }
   if (cfg.geojson) return { href: cfg.geojson.sourceHref || cfg.geojson.url, label: cfg.geojson.sourceLabel || 'Lake Tahoe Info monitoring sites (GeoJSON)' };
   return undefined;
@@ -1227,7 +1281,7 @@ export function sitesPanelMoreSources(cfg: SitesPanelConfig): { href: string; la
   if (!cfg.sitesLayer) return [];
   return (cfg.moreSites ?? []).map((more) => {
     const service = more.service || SERVICE;
-    return { href: `${service}/${more.layer}`, label: `${serviceLabel(service)}, layer ${more.layer} (${groupPlural(more.group)})` };
+    return { href: `${service}/${more.layer}`, label: more.sourceLabel || `${serviceLabel(service)}, layer ${more.layer} (${groupPlural(more.group)})` };
   });
 }
 

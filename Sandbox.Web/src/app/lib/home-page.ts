@@ -90,6 +90,17 @@ export function groupByTopic<T>(items: readonly T[], folderOf: (item: T) => stri
  * the annual average that Nitrogen Dioxide (73) showed here until that page became part of it
  * on Dec. 30, 2026. Its other charts are split by station, so none has a single latest value.
  */
+/** The home page's name in the browser tab. */
+export const HOME_TITLE = 'Monitoring Programs | LT Info sandbox';
+
+/**
+ * The tab's title for the home page: with a category open (/category/:folder) its name leads,
+ * so the tab, a bookmark, and the browser's history say which category the address opens.
+ */
+export function homeTitle(category: string | null): string {
+  return category ? `${category} | ${HOME_TITLE}` : HOME_TITLE;
+}
+
 export const HOME_HEADLINE_PROGRAMS: readonly number[] = [
   66, // Pelagic Water Quality (Clarity): lake clarity
   39, // Tahoe Yellow Cress Monitoring: occupied sites

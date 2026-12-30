@@ -79,6 +79,14 @@
   cursor: pointer;
 }
 
+// Worked by finger, or on a screen narrow enough that it may be: a row is 44 px tall at least.
+@media (pointer: coarse), (max-width: 63.99rem) {
+  .site-list__row {
+    align-items: center;
+    min-height: calc(var(--spacing-600) + var(--spacing-300));
+  }
+}
+
 .site-list__row:hover {
   background: var(--color-background-default-hover);
 }

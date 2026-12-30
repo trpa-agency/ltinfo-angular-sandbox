@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, forkJoin, map, of } from 'rxjs';
@@ -25,6 +25,9 @@ import {
   unlistedGroups,
 } from '../../lib/proposed-programs';
 import { Breadcrumb, Crumb } from '../../shared/breadcrumb';
+import { PageContents } from '../../shared/page-contents';
+import { OutlineMark } from '../../shared/page-outline';
+import { TOUCH_QUERY, WIDE_SCREEN_QUERY, mediaSignal } from '../../lib/media';
 
 type Loaded =
   | { status: 'loading' }
@@ -78,7 +81,8 @@ const STATE_LABEL: Record<SandboxState, string> = {
 @Component({
   selector: 'app-proposed-programs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Breadcrumb, RouterLink, EsaBadge, EsaCard, EsaEmptyState, EsaStat],
+  imports: [Breadcrumb, OutlineMark, PageContents, RouterLink, EsaBadge, EsaCard, EsaEmptyState, EsaStat],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './proposed-programs.html',
   styleUrl: './proposed-programs.scss',
 })
@@ -176,6 +180,46 @@ export class ProposedPrograms {
       }),
     }));
   });
+
+  /** The build status the table is held to; '' shows every program. */
+  protected readonly status = signal('');
+
+  /** Every build status on the list with its count, most programs first, after the choice that filters nothing. */
+  protected readonly statusOptions = computed(() => {
+    const counts = new Map<string, number>();
+    for (const group of this.groups()) {
+      for (const row of group.rows) counts.set(row.program.buildStatus, (counts.get(row.program.buildStatus) ?? 0) + 1);
+    }
+    const total = [...counts.values()].reduce((sum, n) => sum + n, 0);
+    return [
+      { label: `All build statuses (${total})`, value: '' },
+      ...[...counts.entries()]
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([status, n]) => ({ label: `${status} (${n})`, value: status })),
+    ];
+  });
+
+  /** The categories with the programs of the chosen build status; a category with none is left out. */
+  protected readonly shownGroups = computed<ProgramGroup[]>(() => {
+    const status = this.status();
+    if (!status) return this.groups();
+    return this.groups()
+      .map((group) => ({ ...group, rows: group.rows.filter((row) => row.program.buildStatus === status) }))
+      .filter((group) => group.rows.length > 0);
+  });
+
+  protected readonly shownCount = computed(() => this.shownGroups().reduce((sum, group) => sum + group.rows.length, 0));
+  protected readonly totalCount = computed(() => this.groups().reduce((sum, group) => sum + group.rows.length, 0));
+
+  /** A screen where the select is hit with a finger, or may be: it takes the large size. */
+  private readonly touch = mediaSignal(TOUCH_QUERY);
+  private readonly wide = mediaSignal(WIDE_SCREEN_QUERY);
+  protected readonly large = computed(() => this.touch() || !this.wide());
+
+  protected onStatus(event: Event): void {
+    const value = (event as CustomEvent<{ value?: string | string[] }>).detail?.value;
+    if (typeof value === 'string' && value !== this.status()) this.status.set(value);
+  }
 
   /** Sandbox pages the list takes off the dashboard. */
   protected readonly leaving = computed(() => {

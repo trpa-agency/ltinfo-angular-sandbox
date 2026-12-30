@@ -13,8 +13,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
-import { forkJoin, map } from 'rxjs';
+import { Title } from '@angular/platform-browser';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { filter, forkJoin, map } from 'rxjs';
 
 import { LoadState, failed, ready } from '../../api/load-state';
 import { Category, MonitoringProgramSummary, Summary } from '../../api/models';
@@ -22,7 +23,7 @@ import { SandboxApiService } from '../../api/sandbox-api.service';
 import { EsaButton } from '../../ecology/esa-button';
 import { EsaCard } from '../../ecology/esa-card';
 import { EsaEmptyState } from '../../ecology/esa-empty-state';
-import { groupByTopic } from '../../lib/home-page';
+import { groupByTopic, homeTitle } from '../../lib/home-page';
 import { ProgramList } from '../program-list/program-list';
 import { AboutMonitoring } from './about-monitoring';
 import { CategoryCard } from './category-card';
@@ -83,6 +84,7 @@ export class Home {
   private readonly injector = inject(Injector);
   private readonly sections = inject(HomeSections);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly title = inject(Title);
 
   protected readonly state = signal<LoadState<HomeData>>({ status: 'loading' });
 
@@ -158,6 +160,13 @@ export class Home {
   });
 
   /** An open category or a search holds the map, so the legend has nothing to change. */
+  /** The tab's title: the open category's name, then the page's. */
+  private readonly tabTitle = computed(() => {
+    const folder = this.selected();
+    const open = folder ? this.groups().find((group) => group.category.Folder === folder) : undefined;
+    return homeTitle(open?.category.CategoryName ?? null);
+  });
+
   protected readonly legendLocked = computed(() => this.selected() !== null || this.matches() !== null);
 
   protected readonly focus = computed(() =>
@@ -187,6 +196,16 @@ export class Home {
     this.sections.requests
       .pipe(takeUntilDestroyed())
       .subscribe((id) => this.rendered && this.scrollToSection(id, { focus: true, smooth: true }));
+
+    // The tab names the open category. The router writes the route's own title at the end of
+    // every navigation, a category change included, so the name is put back after each one.
+    effect(() => this.title.setTitle(this.tabTitle()));
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.title.setTitle(this.tabTitle()));
 
     // A category opened from a link (About's "5 programs", or the address) scrolls into view.
     effect(() => {

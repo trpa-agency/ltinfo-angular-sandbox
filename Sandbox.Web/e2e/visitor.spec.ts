@@ -27,6 +27,27 @@ test.describe('A visitor', () => {
     await expect(link).toHaveAttribute('target', '_blank');
   });
 
+  test('opens a long list of links to the other dashboards from one row in the header', async ({ page }) => {
+    // Criteria Pollutants has a link for each threshold indicator it took in. Stacked, they
+    // pushed the tiles and the first chart down the page, so they fold into one row.
+    await page.goto(`/programs/${seed.pollutants.id}`);
+    const links = page.locator('app-program-header app-header-links');
+    await expect(links).toHaveAttribute('data-folded', '');
+    const row = links.locator('summary');
+    await expect(row).toHaveText(/^On other dashboards \(\d+\)$/);
+    const list = links.getByRole('list', { name: 'On other dashboards' });
+    await expect(list).toBeHidden();
+    // The row is tall enough to hit with a finger, and opens from the keyboard.
+    expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await row.focus();
+    await page.keyboard.press('Enter');
+    await expect(list).toBeVisible();
+    const count = Number((await row.innerText()).match(/\((\d+)\)/)![1]);
+    expect(count).toBeGreaterThanOrEqual(3);
+    await expect(list.getByRole('link')).toHaveCount(count);
+    await expect(list.getByRole('link').first()).toHaveAttribute('target', '_blank');
+  });
+
   test('sees lake level and lake surface temperature together on the Lake Conditions page', async ({ page }) => {
     const { id, name, charts } = seed.lakeConditions;
     await page.goto(`/programs/${id}`);

@@ -489,5 +489,48 @@
         "S": "Surveillance"
       }
     }
+  },
+  "76": {
+    "badge": {
+      "field": "Current_Status"
+    },
+    "facts": [
+      {
+        "label": "Latest sample",
+        "field": "Sample_Date"
+      },
+      {
+        "label": "E. coli result",
+        "field": "Result",
+        "labels": {
+          "-": ""
+        },
+        "suffix": " MPN per 100 mL"
+      },
+      {
+        "label": "Geometric mean",
+        "field": "GeoMean",
+        "labels": {
+          "-": ""
+        },
+        "suffix": " MPN per 100 mL"
+      },
+      {
+        "label": "Advisory message",
+        "field": "Popup_Message"
+      },
+      {
+        "label": "Previous sample",
+        "field": "Date_2"
+      },
+      {
+        "label": "Previous result",
+        "field": "Result_2",
+        "labels": {
+          "-": ""
+        },
+        "suffix": " MPN per 100 mL"
+      }
+    ]
   }
 }

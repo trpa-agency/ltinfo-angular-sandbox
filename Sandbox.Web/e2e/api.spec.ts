@@ -614,7 +614,7 @@ test.describe('Sandbox.API contract', () => {
     }
   });
 
-  test('GET /monitoring-sites returns 1,818 points: 857 sites, 927 areas, and 34 lines', async ({
+  test('GET /monitoring-sites returns 1,847 points: 886 sites, 927 areas, and 34 lines', async ({
     request,
   }) => {
     const sitesResponse = await request.get('monitoring-sites');

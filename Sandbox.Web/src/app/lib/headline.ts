@@ -58,6 +58,57 @@ export function measureHeadline(m: Measure, rows: Attributes[]): Headline | null
   };
 }
 
+/* ---------- Saved headlines ---------- */
+
+/**
+ * A headline as it stood when scripts/save-headlines.mjs last ran, with a mark of the measure
+ * it was worked out from. A page shows it at once and replaces it with the live figure, which
+ * takes seconds to arrive from the map service.
+ */
+export interface SavedHeadline extends Headline {
+  measure: string;
+}
+
+/** public/data/headlines.json: the saved headline of each program that has one, by program id. */
+export interface SavedHeadlines {
+  /** The day the figures were read, as YYYY-MM-DD. */
+  savedOn: string;
+  programs: Record<string, SavedHeadline>;
+}
+
+/** Where the app reads the file from, under the base address. */
+export const SAVED_HEADLINES_FILE = 'data/headlines.json';
+
+/** A saved trend line keeps at most this many values; it is drawn 96 units wide. */
+export const SAVED_TREND_POINTS = 120;
+
+/**
+ * A short mark of a measure's settings. A saved headline is used only for the measure it was
+ * saved from: a measure that has since changed, or has a page filter applied, gets a new mark,
+ * and the page waits for the live figure instead of showing one worked out another way.
+ */
+export function measureMark(m: Measure): string {
+  const text = JSON.stringify(m);
+  let hash = 5381;
+  for (let i = 0; i < text.length; i += 1) hash = ((hash << 5) + hash + text.charCodeAt(i)) >>> 0;
+  return hash.toString(36);
+}
+
+/** At most `max` of the values, evenly spaced, always with the first and the last. */
+export function thinPoints(points: readonly number[], max: number = SAVED_TREND_POINTS): number[] {
+  if (points.length <= max) return [...points];
+  const step = (points.length - 1) / (max - 1);
+  return Array.from({ length: max }, (_, i) => points[Math.round(i * step)]);
+}
+
+/** The saved headline of a program's measure, or null when there is none for it as it stands. */
+export function savedHeadline(file: SavedHeadlines | null, programId: number, m: Measure | null): Headline | null {
+  const saved = file?.programs?.[String(programId)];
+  if (!saved || !m || saved.measure !== measureMark(m)) return null;
+  const { measure: _measure, ...headline } = saved;
+  return headline;
+}
+
 /** The viewBox a trend line is drawn in, in SVG units. */
 export const TREND_WIDTH = 96;
 export const TREND_HEIGHT = 32;

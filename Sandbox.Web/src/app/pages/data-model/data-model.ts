@@ -25,6 +25,8 @@ import { DataSource, PlannedSources, PlannedUse, USE_LABELS, buildLineage, layer
 import type { MonitoringNewDataModel, MonitoringNewProgramGridRow } from '../../lib/ltinfo-model/ltinfo-dto';
 import { buildRegister, pathCounts } from '../../lib/ltinfo-model/register';
 import { Breadcrumb, Crumb } from '../../shared/breadcrumb';
+import { PageContents } from '../../shared/page-contents';
+import { OutlineMark } from '../../shared/page-outline';
 import { SchemaDiagram } from './schema-diagram';
 
 type Loaded =
@@ -75,7 +77,7 @@ const SNAPSHOT = 'data/ltinfo/';
   selector: 'app-data-model',
   changeDetection: ChangeDetectionStrategy.OnPush,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [Breadcrumb, RouterLink, SchemaDiagram, EsaButton, EsaCard, EsaEmptyState],
+  imports: [Breadcrumb, OutlineMark, PageContents, RouterLink, SchemaDiagram, EsaButton, EsaCard, EsaEmptyState],
   templateUrl: './data-model.html',
   styleUrl: './data-model.scss',
 })
