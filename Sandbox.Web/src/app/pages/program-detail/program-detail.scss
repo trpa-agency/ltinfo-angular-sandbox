@@ -5,8 +5,23 @@
   display: block;
 }
 
-// One column. The category rail that sat beside the page is gone: the breadcrumb says where
-// the page is, and the topic switcher on the same line moves between programs.
+// The category's side navigation above the page on a narrow screen, and beside it as a rail
+// from 64rem (the width program-nav.ts turns its list into a rail). The rail lists one
+// category, so it stays narrow and the page keeps most of the width.
+.pd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-400);
+}
+
+@media (min-width: 64rem) {
+  .pd {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--spacing-500);
+    align-items: start;
+  }
+}
+
 .pd__main {
   display: flex;
   flex-direction: column;
@@ -14,7 +29,7 @@
   min-width: 0;
 }
 
-// The breadcrumb takes what the switcher leaves; they wrap on a phone.
+// The breadcrumb's line; the layout control shares it in staff mode.
 .pd__top {
   display: flex;
   flex-wrap: wrap;

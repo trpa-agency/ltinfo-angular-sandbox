@@ -30,7 +30,7 @@ interface DemoReport {
 }
 
 /** The real programs behind the cases, by LT Info program id. */
-const PROGRAM_IDS = { tyc: 39, sez: 49, sav: 9034, streams: 63 } as const;
+const PROGRAM_IDS = { tyc: 39, sez: 49, sav: 78, streams: 63 } as const;
 
 const STATE_VARIANT: Record<PanelState, EsaBadgeVariant> = {
   loading: 'info',
@@ -50,6 +50,15 @@ function panelConfig(program: MonitoringProgramDetail): SitesPanelConfig {
     overlays: config.overlays,
     siteProfile: config.siteProfile ?? null,
   };
+}
+
+/**
+ * The second map of a combined page, as a panel of its own: the mapped vegetation patches were
+ * the Submerged Aquatic Vegetation page until the aquatic plant program took it in.
+ */
+function secondMapConfig(program: MonitoringProgramDetail): SitesPanelConfig {
+  const more = program.DashboardConfig?.moreMaps?.[0];
+  return { program: program.MonitoringProgramName, color: program.ThemeColor, sitesLayer: more?.sitesLayer, mapLayer: more?.mapLayer, overlays: more?.overlays, siteProfile: null };
 }
 
 function buildCases(programs: Record<keyof typeof PROGRAM_IDS, MonitoringProgramDetail>): DemoCase[] {
@@ -82,10 +91,10 @@ function buildCases(programs: Record<keyof typeof PROGRAM_IDS, MonitoringProgram
     },
     {
       id: 'sav',
-      title: `No list: ${programs.sav.MonitoringProgramName}`,
+      title: `No list: the second map of ${programs.sav.MonitoringProgramName}`,
       note: 'A mapLayer with list set to false, so the map fills the card. About 21,400 small polygons arrive over 11 requests and draw on a canvas.',
       checks: ['The loading state counts the patches received so far.', 'Zoom in near the Tahoe Keys and click a patch for its popup.'],
-      config: panelConfig(programs.sav),
+      config: secondMapConfig(programs.sav),
       tall: false,
     },
     {

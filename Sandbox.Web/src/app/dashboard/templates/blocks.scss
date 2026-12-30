@@ -13,6 +13,19 @@
   gap: var(--spacing-300);
 }
 
+// A section or chart group jumped to from "On this page" lands clear of the sticky nav row.
+.band,
+.measures__heading {
+  scroll-margin-top: calc(var(--app-nav-height, 3rem) + var(--spacing-400));
+}
+
+// Focus moves to the place jumped to, for the keyboard and screen readers; it is not a control,
+// so it shows no ring.
+.band:focus,
+.measures__heading:focus {
+  outline: none;
+}
+
 // A hidden heading (a lead band) leaves no gap above the cards.
 .band:has(> .band__title.visually-hidden) {
   gap: 0;
@@ -137,6 +150,20 @@
   flex: 0 1 20rem;
 }
 
+// ---- app-sites-block ----
+// The chooser between a page's maps sits above the map card. It scrolls sideways if its names
+// ever outgrow the row; on a phone it is a select the width of the page instead.
+.map-choice {
+  display: block;
+  max-width: 100%;
+  margin-bottom: var(--spacing-300);
+  overflow-x: auto;
+}
+
+.map-choice--select {
+  overflow-x: visible;
+}
+
 // ---- app-header-links ----
 .hlinks {
   display: flex;
@@ -196,6 +223,101 @@ app-sites-panel {
 
 .prose__heading:first-child {
   margin-top: 0;
+}
+
+// The parts of a combined page: one disclosure a part, a hairline between them.
+.parts {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--spacing-200);
+}
+
+// Opens or closes every part at once, for a reader who wants the whole text or a search in it.
+.parts__all {
+  align-self: flex-start;
+  min-height: var(--spacing-700);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-content-brand, var(--color-content-default));
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-default-focus);
+    outline-offset: var(--border-width-focus);
+  }
+}
+
+.part {
+  border-top: var(--border-width-default) solid var(--color-border-default-subtle);
+
+  &:last-child {
+    border-bottom: var(--border-width-default) solid var(--color-border-default-subtle);
+  }
+}
+
+// The whole row opens the part, and it is tall enough to hit with a finger. A summary is
+// focusable and toggles on Enter and Space on its own.
+.part__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-300);
+  min-height: var(--spacing-700);
+  padding: var(--spacing-150) var(--spacing-100);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // The chevron: two borders of a small square, turned.
+  &::after {
+    content: '';
+    flex: none;
+    width: var(--spacing-150);
+    height: var(--spacing-150);
+    margin: calc(var(--spacing-100) * -1) var(--spacing-150) 0;
+    border-right: var(--border-width-default) solid currentColor;
+    border-bottom: var(--border-width-default) solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  &:hover {
+    background: var(--color-background-elevation-sunken);
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-default-focus);
+    outline-offset: calc(var(--border-width-focus) * -1);
+  }
+}
+
+.part[open] > .part__summary::after {
+  margin-top: var(--spacing-100);
+  transform: rotate(225deg);
+}
+
+// The name of one part, in its summary.
+.prose__part {
+  margin: 0;
+  color: var(--color-content-default);
+}
+
+.part__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+  padding: var(--spacing-100) var(--spacing-100) var(--spacing-400);
+}
+
+// How the part is monitored, under what it is: quieter than the part's name.
+.part__approach {
+  margin: var(--spacing-200) 0 0;
+  color: var(--color-content-default-secondary);
 }
 
 // ---- app-program-partners ----

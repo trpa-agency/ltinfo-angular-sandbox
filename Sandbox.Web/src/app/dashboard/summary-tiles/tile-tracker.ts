@@ -35,11 +35,13 @@ export class TileTracker {
    * @param hasSiteSource the program has a sitesLayer or a mapLayer
    * @param chartKeys one key per chart panel on the page, the sites-per-year chart included
    * @param lead the program's first measure, which the headline tile reads; null when it has none
+   * @param onlyMap on a page of more than one map, the name of the map whose sites are counted
    */
   constructor(
     hasSiteSource: Signal<boolean>,
     chartKeys: Signal<readonly string[]>,
     private readonly lead: Signal<Measure | null> = signal(null),
+    onlyMap: Signal<string | null> = signal(null),
   ) {
     this.tiles = computed(() => {
       const keys = chartKeys();
@@ -52,6 +54,7 @@ export class TileTracker {
         years: [...this.years()],
         // A headline from an earlier program is dropped when the first measure changes.
         headline: this.lead() ? this.headline() : null,
+        onlyMap: onlyMap(),
       });
     });
   }

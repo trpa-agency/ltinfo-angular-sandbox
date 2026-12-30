@@ -234,9 +234,9 @@ test.describe('All Programs list', () => {
       'Partners',
       'Featured',
     ]);
-    await expect(page.getByRole('link', { name: seed.ozone.name, exact: true })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: seed.pollutants.name, exact: true })).toHaveAttribute(
       'href',
-      programUrl(seed.ozone.id),
+      programUrl(seed.pollutants.id),
     );
   });
 
@@ -250,16 +250,16 @@ test.describe('All Programs list', () => {
       seed.templates,
     );
     // The stored word "context" is never shown; the reader sees "Content".
-    await expect(rowOf(page, seed.ozone.name).locator(LAYOUT_CELL)).toHaveText('Charts');
+    await expect(rowOf(page, seed.pollutants.name).locator(LAYOUT_CELL)).toHaveText('Charts');
     await expect(rowOf(page, seed.yellowCress.name).locator(LAYOUT_CELL)).toHaveText('Map');
     await expect(rowOf(page, seed.nearshoreHealth.name).locator(LAYOUT_CELL)).toHaveText('Content');
-    await expect(rowOf(page, seed.ozone.name).locator(`${LAYOUT_CELL} .esa-badge`)).toHaveCount(1);
+    await expect(rowOf(page, seed.pollutants.name).locator(`${LAYOUT_CELL} .esa-badge`)).toHaveCount(1);
     // Quiet badges: the neutral variant, never a color.
     await expect(rows(page).locator('.esa-badge:not(.esa-badge--neutral)')).toHaveCount(0);
   });
 
   test('the category column is plain text, with no badge and no category color', async ({ page }) => {
-    await expect(rowOf(page, seed.ozone.name).locator(CATEGORY_CELL)).toHaveText(seed.ozone.category);
+    await expect(rowOf(page, seed.pollutants.name).locator(CATEGORY_CELL)).toHaveText(seed.pollutants.category);
     await expect(rows(page).locator(`${CATEGORY_CELL} .esa-badge`)).toHaveCount(0);
     await expect(page.locator('.category-tint, [style*="--category-color"]')).toHaveCount(0);
     // Every category cell is drawn in the same text color.
@@ -277,15 +277,15 @@ test.describe('All Programs list', () => {
       MonitoringProgramID: number;
       KeyPhotoUrl: string | null;
     }[];
-    const ozone = programs.find((item) => item.MonitoringProgramID === seed.ozone.id)!;
+    const pollutants = programs.find((item) => item.MonitoringProgramID === seed.pollutants.id)!;
 
-    // Every row has the thumbnail box; 39 of them hold a photo.
+    // Every row has the thumbnail box; the programs with a photo hold one in it.
     await expect(rows(page).locator('.thumb')).toHaveCount(seed.programs);
     await expect(rows(page).locator('img.thumb__img')).toHaveCount(seed.programsWithPhotos);
 
     // A program with a photo: its key photo, loaded lazily, decorative beside the link.
-    const thumb = rowOf(page, seed.ozone.name).locator('img.thumb__img');
-    await expect(thumb).toHaveAttribute('src', ozone.KeyPhotoUrl!);
+    const thumb = rowOf(page, seed.pollutants.name).locator('img.thumb__img');
+    await expect(thumb).toHaveAttribute('src', pollutants.KeyPhotoUrl!);
     await expect(thumb).toHaveAttribute('loading', 'lazy');
     await expect(thumb).toHaveAttribute('alt', '');
     await thumb.scrollIntoViewIfNeeded();
@@ -310,11 +310,11 @@ test.describe('All Programs list', () => {
     await expect(footer(page)).toContainText(CONNECTED_LINE);
   });
 
-  test('search for "ozone" narrows the table to one row', async ({ page }) => {
-    await searchBox(page).fill('ozone');
+  test('search for a word in one program name narrows the table to one row', async ({ page }) => {
+    await searchBox(page).fill(seed.pollutants.search);
 
     await expect(rows(page)).toHaveCount(1);
-    await expect(rows(page).first()).toContainText(seed.ozone.name);
+    await expect(rows(page).first()).toContainText(seed.pollutants.name);
     await expect(resultCount(page)).toHaveText(`Showing 1 of ${seed.programs}`);
 
     // Clearing the box brings every row back.
@@ -328,9 +328,9 @@ test.describe('All Programs list', () => {
 
     await expect(rows(page)).toHaveCount(seed.airQualityPrograms);
     await expect(rows(page).locator(CATEGORY_CELL)).toHaveText(
-      Array.from({ length: seed.airQualityPrograms }, () => seed.ozone.category),
+      Array.from({ length: seed.airQualityPrograms }, () => seed.pollutants.category),
     );
-    await expect(categorySelect(page)).toContainText(seed.ozone.category);
+    await expect(categorySelect(page)).toContainText(seed.pollutants.category);
   });
 
   test('layout filter shows the 10 Content programs, then the 36 Map programs', async ({ page }) => {
@@ -350,7 +350,7 @@ test.describe('All Programs list', () => {
       `Showing ${seed.templates.context} of ${seed.programs}`,
     );
     await expect(rowOf(page, seed.standComposition.name)).toHaveCount(1);
-    await expect(rowOf(page, seed.ozone.name)).toHaveCount(0);
+    await expect(rowOf(page, seed.pollutants.name)).toHaveCount(0);
 
     await layoutSelect(page).click();
     await page.getByRole('option', { name: `Map (${seed.templates.map})` }).click();
@@ -375,7 +375,7 @@ test.describe('All Programs list', () => {
     }[];
     const charts = programs.filter((item) => item.Template === 'charts');
     const featuredCharts = charts.filter((item) => item.IsFeatured);
-    const airQualityCharts = charts.filter((item) => item.CategoryName === seed.ozone.category);
+    const airQualityCharts = charts.filter((item) => item.CategoryName === seed.pollutants.category);
 
     await layoutSelect(page).click();
     await page.getByRole('option', { name: `Charts (${seed.templates.charts})` }).click();
@@ -392,9 +392,9 @@ test.describe('All Programs list', () => {
     await expect(rows(page)).toHaveCount(airQualityCharts.length);
 
     // With a search, all three filters at once.
-    await searchBox(page).fill('ozone');
+    await searchBox(page).fill(seed.pollutants.search);
     await expect(rows(page)).toHaveCount(1);
-    await expect(rows(page).first()).toContainText(seed.ozone.name);
+    await expect(rows(page).first()).toContainText(seed.pollutants.name);
 
     // A layout the match does not use leaves nothing, and Clear filters resets all four.
     await layoutSelect(page).click();
@@ -405,7 +405,7 @@ test.describe('All Programs list', () => {
     await expect(searchBox(page)).toHaveValue('');
   });
 
-  test('featured only shows the 17 featured programs', async ({ page }) => {
+  test('featured only shows the 34 featured programs', async ({ page }) => {
     await featuredOnly(page).click();
 
     await expect(featuredOnly(page)).toHaveAttribute('aria-checked', 'true');
@@ -440,10 +440,10 @@ test.describe('All Programs list', () => {
       (window as unknown as { e2eMarker?: boolean }).e2eMarker = true;
     });
 
-    await page.getByRole('link', { name: seed.ozone.name, exact: true }).click();
+    await page.getByRole('link', { name: seed.pollutants.name, exact: true }).click();
 
-    await expect(page).toHaveURL(new RegExp(`${programUrl(seed.ozone.id)}$`));
-    await expect(page.getByRole('heading', { level: 1, name: seed.ozone.name })).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`${programUrl(seed.pollutants.id)}$`));
+    await expect(page.getByRole('heading', { level: 1, name: seed.pollutants.name })).toBeVisible();
     expect(
       await page.evaluate(() => (window as unknown as { e2eMarker?: boolean }).e2eMarker),
     ).toBe(true);
@@ -451,15 +451,15 @@ test.describe('All Programs list', () => {
 });
 
 test.describe('Program page, shared parts', () => {
-  test('program 41 shows Ozone with its category, tiles, story, 6 partners, and Featured card', async ({
+  test('program 67 shows Criteria Pollutants with its category, tiles, story, 8 partners, and Featured card', async ({
     page,
   }) => {
     // Opened by address: on the nginx build this also proves the SPA fallback.
-    await openProgram(page, seed.ozone.id, seed.ozone.name);
+    await openProgram(page, seed.pollutants.id, seed.pollutants.name);
 
     // The shared header: the name, the category as a quiet neutral badge, four tiles.
     const categoryBadge = header(page).locator('.head__badges .esa-badge').first();
-    await expect(categoryBadge).toHaveText(seed.ozone.category);
+    await expect(categoryBadge).toHaveText(seed.pollutants.category);
     await expect(categoryBadge).toHaveClass(/esa-badge--neutral/);
     await expect(header(page).locator('.esa-badge:not(.esa-badge--neutral)')).toHaveCount(0);
     // A neutral card: the top edge is the same hairline as the others, not a category rule.
@@ -478,28 +478,28 @@ test.describe('Program page, shared parts', () => {
     await expect(tile(page, 'active').locator('.esa-stat__label')).toHaveText('Active sites');
     await expect(tile(page, 'record').locator('.esa-stat__label')).toHaveText('Record');
 
-    // The story: Ozone has no description, so the card holds the monitoring approach.
-    await expect(page.locator('.prose')).toContainText('Ozone is monitored');
+    // The story: the description LT Info holds for its Air Quality program, then the approach.
+    await expect(page.locator('.prose').first()).toContainText('have monitored criteria pollutants');
     await expect(page.getByRole('heading', { name: 'Monitoring Approach', exact: true })).toBeVisible();
 
-    await expect(partnerItems(page)).toHaveCount(seed.ozone.partners);
-    await expect(partnerItems(page).first()).toHaveText('Tahoe Regional Planning Agency (TRPA)');
+    await expect(partnerItems(page)).toHaveCount(seed.pollutants.partners);
+    await expect(partnerItems(page).first()).toHaveText(seed.pollutants.firstPartner);
 
-    // The Featured card keeps the write path.
-    await expect(savedValue(page)).toHaveText('Saved value: Not featured');
-    await expect(featuredButton(page)).toHaveText('Mark as featured');
+    // The Featured card keeps the write path. The program is seeded as featured.
+    await expect(savedValue(page)).toHaveText('Saved value: Featured');
+    await expect(featuredButton(page)).toHaveText('Remove from featured');
     // The breadcrumb: the home page, the category, then this page.
     await expect(backLink(page)).toHaveAttribute('href', '/');
     const crumbs = page.locator('app-breadcrumb .crumbs__item');
-    await expect(crumbs).toHaveText(['Monitoring Programs', seed.ozone.category, seed.ozone.name]);
+    await expect(crumbs).toHaveText(['Monitoring Programs', seed.pollutants.category, seed.pollutants.name]);
     await expect(crumbs.nth(1).getByRole('link')).toHaveAttribute('href', '/category/air-quality');
-    await expect(crumbs.nth(2).locator('[aria-current="page"]')).toHaveText(seed.ozone.name);
+    await expect(crumbs.nth(2).locator('[aria-current="page"]')).toHaveText(seed.pollutants.name);
   });
 
   test('the summary tiles fill in from the panels', async ({ page }) => {
     test.setTimeout(PANEL_TIMEOUT_MS * 2);
-    await openProgram(page, seed.ozone.id, seed.ozone.name);
-    await expectPanelsSettled(page, seed.ozone.chartPanels, seed.ozone.sitesPanels);
+    await openProgram(page, seed.pollutants.id, seed.pollutants.name);
+    await expectPanelsSettled(page, seed.pollutants.chartPanels, seed.pollutants.sitesPanels);
 
     // Once every panel has settled, no tile is still waiting: each shows its figure.
     await expect(tiles(page).locator('.esa-stat__value').filter({ hasText: '…' })).toHaveCount(0);
@@ -552,7 +552,7 @@ test.describe('Program page, shared parts', () => {
     page,
     request,
   }) => {
-    const { id, name } = seed.ozone;
+    const { id, name } = seed.pollutants;
     const original = (await (await request.get(apiProgramUrl(id))).json()) as {
       IsFeatured: boolean;
     };
@@ -677,9 +677,9 @@ test.describe('The three templates', () => {
     await expectPanelsSettled(page, charts, maps);
   });
 
-  test('program 41 uses the charts template: the charts lead, then the map', async ({ page }) => {
+  test('program 67 uses the charts template: the charts lead, then the map', async ({ page }) => {
     test.setTimeout(PANEL_TIMEOUT_MS * 2);
-    const { id, name, chartPanels: charts, sitesPanels: maps } = seed.ozone;
+    const { id, name, chartPanels: charts, sitesPanels: maps } = seed.pollutants;
     await openProgram(page, id, name);
 
     await expect(program(page)).toHaveAttribute('data-template', 'charts');
@@ -687,10 +687,10 @@ test.describe('The three templates', () => {
     await expect(page.locator('app-map-template, app-content-template')).toHaveCount(0);
     await expect(layoutRadio(page, 'charts')).toHaveAttribute('aria-checked', 'true');
 
-    // Order: measurements, sites, about. One photo, so no Photos section.
+    // Order: measurements, sites, about, photos. Two photos, so the second has a Photos section.
     expect(
       await sections(page).evaluateAll((list) => list.map((el) => el.getAttribute('data-section'))),
-    ).toEqual(['measurements', 'sites', 'about']);
+    ).toEqual(['measurements', 'sites', 'about', 'photos']);
 
     // The lead: the measurement charts come first; the map and the per-year chart follow.
     const lead = sections(page).first();
@@ -795,15 +795,17 @@ test.describe('The three templates', () => {
 });
 
 test.describe('Photos', () => {
-  test('the key photo of program 41 loads, with its caption, credit, and alt text', async ({
+  test('the key photo of program 76 loads, with its caption, credit, and alt text', async ({
     page,
     request,
   }) => {
-    const detail = (await (await request.get(apiProgramUrl(seed.ozone.id))).json()) as {
+    // A program with one photo. The header is shared by every layout.
+    const detail = (await (await request.get(apiProgramUrl(seed.nearshoreHealth.id))).json()) as {
       Images: { Url: string; Caption: string; PhotoCredit: string }[];
     };
+    expect(detail.Images).toHaveLength(seed.nearshoreHealth.photos);
     const keyPhoto = detail.Images[0];
-    await openProgram(page, seed.ozone.id, seed.ozone.name);
+    await openProgram(page, seed.nearshoreHealth.id, seed.nearshoreHealth.name);
 
     await expect(header(page)).toHaveAttribute('data-photo', 'shown');
     await expect(heroImage(page)).toHaveAttribute('src', keyPhoto.Url);
@@ -902,13 +904,13 @@ test.describe('Photos', () => {
     test.use({ allowedConsoleErrors: [/net::ERR_FAILED/] });
 
     test('falls back to a neutral well in the photo slot', async ({ page, request }) => {
-      const detail = (await (await request.get(apiProgramUrl(seed.ozone.id))).json()) as {
+      const detail = (await (await request.get(apiProgramUrl(seed.pollutants.id))).json()) as {
         Images: { Url: string }[];
       };
       const keyPhotoUrl = detail.Images[0].Url;
       await page.route(keyPhotoUrl, (route) => route.abort('failed'));
 
-      await openProgram(page, seed.ozone.id, seed.ozone.name);
+      await openProgram(page, seed.pollutants.id, seed.pollutants.name);
 
       await expect(header(page)).toHaveAttribute('data-photo', 'failed');
       await expect(banner(page)).toBeVisible();
@@ -933,9 +935,9 @@ test.describe('Photos', () => {
 
 test.describe('Page layout', () => {
   test('?template= previews another layout without saving it', async ({ page, request }) => {
-    const { id, name } = seed.ozone;
+    const { id, name } = seed.pollutants;
     const saved = await savedTemplate(request, id);
-    expect(saved, 'program 41 is seeded with the charts layout').toBe('charts');
+    expect(saved, 'program 67 is seeded with the charts layout').toBe('charts');
     let patches = 0;
     page.on('request', (sent) => {
       if (sent.method() === 'PATCH') patches += 1;
@@ -975,7 +977,7 @@ test.describe('Page layout', () => {
   test('?template= with the saved layout, or an unknown word, is not a preview', async ({
     page,
   }) => {
-    const { id, name } = seed.ozone;
+    const { id, name } = seed.pollutants;
 
     await openProgram(page, id, name, '?template=charts');
     await expect(program(page)).toHaveAttribute('data-template', 'charts');
@@ -992,7 +994,7 @@ test.describe('Page layout', () => {
     page,
     request,
   }) => {
-    const { id, name } = seed.ozone;
+    const { id, name } = seed.pollutants;
     const original = await savedTemplate(request, id);
     const target: Template = original === 'map' ? 'charts' : 'map';
 
@@ -1058,7 +1060,7 @@ test.describe('API down', () => {
     await expect(page.locator('app-category-card')).toHaveCount(0);
     // An error state, not a blank page: the header, the hero, and the footer still render.
     await expect(page.getByRole('heading', { level: 1, name: 'Monitoring Programs' })).toBeVisible();
-    await expect(page.locator('.app-bar')).toContainText('Lake Tahoe Info');
+    await expect(page.locator('.app-bar').getByRole('link', { name: 'Lake Tahoe Info' })).toBeVisible();
     await expect(footer(page)).toContainText('Not connected');
 
     await page.unroute(isApiCall);
@@ -1075,7 +1077,7 @@ test.describe('API down', () => {
     const isApiCall = (url: URL): boolean => url.pathname.startsWith('/api/');
     await page.route(isApiCall, (route) => route.abort('connectionrefused'));
 
-    await page.goto(programUrl(seed.ozone.id));
+    await page.goto(programUrl(seed.pollutants.id));
 
     await expect(page.getByRole('heading', { name: 'The API did not respond' })).toBeVisible();
     await expect(program(page)).toHaveCount(0);
@@ -1101,7 +1103,7 @@ test.describe('At 375 px wide', () => {
 
   for (const target of [
     { ...seed.yellowCress, charts: seed.yellowCress.chartPanels, maps: seed.yellowCress.sitesPanels },
-    { ...seed.ozone, charts: seed.ozone.chartPanels, maps: seed.ozone.sitesPanels },
+    { ...seed.pollutants, charts: seed.pollutants.chartPanels, maps: seed.pollutants.sitesPanels },
     { ...seed.nearshoreHealth, charts: 0, maps: 0 },
     { ...seed.standComposition, charts: seed.standComposition.chartPanels, maps: 0 },
   ]) {
@@ -1158,7 +1160,7 @@ test.describe('Console on a clean load', () => {
 
   for (const target of [
     { ...seed.yellowCress, charts: seed.yellowCress.chartPanels, maps: seed.yellowCress.sitesPanels },
-    { ...seed.ozone, charts: seed.ozone.chartPanels, maps: seed.ozone.sitesPanels },
+    { ...seed.pollutants, charts: seed.pollutants.chartPanels, maps: seed.pollutants.sitesPanels },
     { ...seed.nearshoreHealth, charts: 0, maps: 0 },
   ]) {
     test(`the ${TEMPLATE_LABELS[target.template]} layout of program ${target.id} logs no errors`, async ({

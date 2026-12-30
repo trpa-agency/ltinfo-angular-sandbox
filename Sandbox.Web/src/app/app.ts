@@ -19,19 +19,29 @@ import { SandboxApiService } from './api/sandbox-api.service';
 import { StaffMode } from './staff-mode';
 import { EsaBadge } from './ecology/esa-badge';
 import { HOME_SECTIONS, HomeSectionId, HomeSections } from './pages/home/home-sections';
+import {
+  LTINFO_HOME,
+  LTINFO_PAGES,
+  LTINFO_SITES,
+  SHELL_FOOTER,
+  SHELL_SITE_NAME,
+  SHELL_UTILITY_LINKS,
+} from './lib/ltinfo-shell';
 
 /** The home page answers / and /category/:folder. */
 const isHomePath = (path: string): boolean => path === '/' || /^\/category\/[^/]+$/.test(path);
 
-// The shell: the navy LT Info bar, the sticky nav row, the routed page, and a footer line
-// that asks the API for /health so anyone can see that Angular, the API, and SQL Server
-// are connected.
+// The shell: the Lake Tahoe Info header (the photo band with the logo, this site's name, and
+// the menu of the other LT Info sites), the navy nav row that stays at the top, the routed
+// page, a line for staff that asks the API for /health so they can see that Angular, the API,
+// and SQL Server are connected, and the Lake Tahoe Info footer.
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, RouterOutlet, EsaBadge],
   // A wide page widens the header and footer column too, so their edges line up with it.
-  host: { '[class.app--wide]': 'wide()' },
+  // A click anywhere outside the sites menu closes it.
+  host: { '[class.app--wide]': 'wide()', '(document:click)': 'onDocumentClick($event)' },
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -40,6 +50,29 @@ export class App {
   private readonly router = inject(Router);
   private readonly sections = inject(HomeSections);
   protected readonly staff = inject(StaffMode);
+
+  protected readonly siteName = SHELL_SITE_NAME;
+  protected readonly ltinfoHome = LTINFO_HOME;
+  protected readonly ltinfoSites = LTINFO_SITES;
+  protected readonly ltinfoPages = LTINFO_PAGES;
+  protected readonly utilityLinks = SHELL_UTILITY_LINKS;
+  protected readonly footer = SHELL_FOOTER;
+  protected readonly year = new Date().getFullYear();
+
+  private readonly sitesMenu = viewChild.required<ElementRef<HTMLDetailsElement>>('sites');
+
+  /** Closes the menu of LT Info sites; from the keyboard, focus goes back to its button. */
+  protected closeSites(refocus = false): void {
+    const menu = this.sitesMenu().nativeElement;
+    if (!menu.open) return;
+    menu.open = false;
+    if (refocus) menu.querySelector('summary')?.focus();
+  }
+
+  protected onDocumentClick(event: Event): void {
+    const menu = this.sitesMenu().nativeElement;
+    if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+  }
 
   /** Moves focus to the page content without changing the address. */
   protected skipToMain(event: Event): void {

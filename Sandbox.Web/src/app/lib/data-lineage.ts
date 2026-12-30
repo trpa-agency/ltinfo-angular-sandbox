@@ -148,8 +148,11 @@ export function programUses(programId: number, config: DashboardConfig | null): 
     });
   }
 
+  // A page's own map layer, then the map layer of each of its other maps (moreMaps).
   const map = config.mapLayer;
-  if (map) {
+  for (const layer of [map, ...(config.moreMaps ?? []).map((more) => more.mapLayer)]) {
+    if (!layer) continue;
+    const map = layer;
     push(map.url ? fromFile(map.url) : fromService(map.service, map.layer), {
       kind: 'map',
       title: map.title || 'Map',
@@ -178,7 +181,8 @@ export function programUses(programId: number, config: DashboardConfig | null): 
     });
   }
 
-  for (const more of config.moreSites ?? []) {
+  const otherSites = (config.moreMaps ?? []).flatMap((more) => (more.sitesLayer ? [more.sitesLayer] : []));
+  for (const more of [...(config.moreSites ?? []), ...otherSites]) {
     push(fromService(more.service, more.layer), {
       kind: 'sites',
       title: `Monitoring ${more.unit || 'site'}s`,
@@ -201,7 +205,7 @@ export function programUses(programId: number, config: DashboardConfig | null): 
     });
   }
 
-  for (const o of config.overlays ?? []) {
+  for (const o of [...(config.overlays ?? []), ...(config.moreMaps ?? []).flatMap((more) => more.overlays ?? [])]) {
     push(fromService(o.service, o.layer), {
       kind: 'overlay',
       title: o.title,

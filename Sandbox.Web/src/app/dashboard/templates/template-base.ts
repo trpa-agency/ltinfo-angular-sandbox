@@ -48,6 +48,8 @@ export abstract class TemplateBase {
     computed(() => this.data().sites !== null),
     computed(() => this.data().chartKeys),
     computed(() => this.data().measures[0] ?? null),
+    // The tiles count the first map only; on a page of several, they name it.
+    computed(() => (this.data().maps.length > 1 ? this.data().maps[0].title : null)),
   );
 
   /** Every photo but the key photo: what the gallery shows. */

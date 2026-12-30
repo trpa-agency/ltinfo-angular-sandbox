@@ -1,19 +1,46 @@
-// The topic switcher beside the breadcrumb: a button that opens the list of programs in the
-// current program's category. Every value is a token.
+// The side navigation of a program page: the pages of the current page's category. A rail
+// beside the page on a wide screen, a button that opens the same list on a narrow one.
+// Every value is a token.
 
 :host {
   display: block;
   position: relative;
+  min-width: 0;
 }
+
+// ---------- The rail ----------
+
+// It stays in view while the page scrolls, under the site's sticky nav row, and scrolls
+// inside itself when a category has more pages than the screen has room for.
+:host(.is-rail) {
+  position: sticky;
+  top: calc(var(--app-nav-height, 3rem) + var(--spacing-400));
+  align-self: start;
+  max-height: calc(100dvh - var(--app-nav-height, 3rem) - var(--spacing-600));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pnav__rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  // A rule in the category's place on the page, not a box: the page's cards carry the weight.
+  padding-right: var(--spacing-300);
+  border-right: var(--border-width-default) solid var(--color-border-default-subtle);
+}
+
+// ---------- The button, on a narrow screen ----------
 
 .pnav__fold {
   position: relative;
 }
 
-// The button. A summary is focusable and toggles on Enter and Space on its own.
+// A summary is focusable and toggles on Enter and Space on its own.
 .pnav__summary {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--spacing-200);
   min-height: var(--spacing-700);
   padding: 0 var(--spacing-300);
@@ -32,6 +59,7 @@
   // The chevron: two borders of a small square, turned.
   &::after {
     content: '';
+    flex: none;
     width: var(--spacing-150);
     height: var(--spacing-150);
     margin-top: calc(var(--spacing-100) * -1);
@@ -50,23 +78,31 @@
   }
 }
 
+// The topic's name gives way before the count does, and wraps instead of pushing the chevron out.
+.pnav__summary-text {
+  min-width: 0;
+  padding-block: var(--spacing-150);
+}
+
+.pnav__summary-topic {
+  font-weight: 600;
+}
+
 .pnav__fold[open] > .pnav__summary::after {
   margin-top: var(--spacing-100);
   transform: rotate(225deg);
 }
 
-// The list opens under the button, over the page, at the button's end of the row.
+// The list opens under the button, over the page, the width of the button.
 .pnav__panel {
   position: absolute;
   z-index: 20;
   top: calc(100% + var(--spacing-100));
+  left: 0;
   right: 0;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-200);
-  width: max-content;
-  min-width: 100%;
-  max-width: min(24rem, calc(100vw - var(--spacing-600)));
   max-height: min(28rem, 70dvh);
   padding: var(--spacing-300);
   overflow-y: auto;
@@ -76,10 +112,24 @@
   background: var(--color-background-elevation-raised);
 }
 
+// ---------- The list, in either place ----------
+
+// The category: the list's heading, and the way to the category's own page.
 .pnav__topic {
-  margin: 0;
-  padding: 0 var(--spacing-200);
+  display: block;
+  padding: var(--spacing-200);
+  border-radius: var(--radius-sm);
   color: var(--color-content-default);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-default-focus);
+    outline-offset: calc(var(--border-width-focus) * -1);
+  }
 }
 
 .pnav__programs {
@@ -97,6 +147,8 @@
   border-radius: var(--radius-sm);
   color: var(--color-content-default);
   text-decoration: none;
+  // A long program name wraps inside the rail; it never widens it.
+  overflow-wrap: anywhere;
 
   &:hover {
     background: var(--color-background-elevation-sunken);
@@ -108,9 +160,75 @@
   }
 }
 
+// The page on screen: a bar at its edge and a heavier weight, not a color alone.
 .pnav__link[aria-current='page'] {
   background: var(--color-background-elevation-sunken);
+  box-shadow: inset var(--spacing-100) 0 0 var(--color-background-brand);
   font-weight: 600;
+}
+
+// ---------- On this page ----------
+
+// The sections of the page on screen, under its own link and inside its bar, so they read as
+// belonging to it.
+.pnav__outline {
+  margin: var(--spacing-100) 0 var(--spacing-200) var(--spacing-200);
+  padding-left: var(--spacing-200);
+  border-left: var(--border-width-default) solid var(--color-border-default-subtle);
+}
+
+.pnav__outline-title {
+  margin: 0;
+  padding: var(--spacing-100) var(--spacing-200);
+  color: var(--color-content-default-secondary);
+}
+
+.pnav__sections {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pnav__jump {
+  display: block;
+  padding: var(--spacing-150) var(--spacing-200);
+  border-radius: var(--radius-sm);
+  color: var(--color-content-default);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    background: var(--color-background-elevation-sunken);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-default-focus);
+    outline-offset: calc(var(--border-width-focus) * -1);
+  }
+}
+
+// A group of charts inside a section: set in, and quieter.
+.pnav__jump--group {
+  padding-left: var(--spacing-400);
+  color: var(--color-content-default-secondary);
+}
+
+// ---------- Folded: sized for a finger ----------
+
+// Below the rail's width the list is worked by touch as often as not, so every row is at
+// least as tall as the button that opened it.
+.pnav__panel {
+  .pnav__topic,
+  .pnav__link,
+  .pnav__jump,
+  .pnav__all {
+    display: flex;
+    align-items: center;
+    min-height: var(--spacing-700);
+  }
 }
 
 // The way out to every topic, set off from the list above it.
@@ -119,23 +237,10 @@
   padding-top: var(--spacing-300);
   border-top: var(--border-width-default) solid var(--color-border-default-subtle);
   border-radius: 0;
+  color: var(--color-content-default-secondary);
 }
 
 .pnav__note {
   margin: 0;
   color: var(--color-content-default-secondary);
-}
-
-// On a phone the button takes the row and the list opens at its start.
-@media (max-width: 40rem) {
-  .pnav__summary {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .pnav__panel {
-    left: 0;
-    right: auto;
-    width: auto;
-  }
 }

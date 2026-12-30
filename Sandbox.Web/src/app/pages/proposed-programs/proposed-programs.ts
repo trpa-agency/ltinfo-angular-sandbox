@@ -62,6 +62,7 @@ const LIKELIHOOD_VARIANT: Record<Likelihood, EsaBadgeVariant> = { yes: 'success'
 
 const STATE_LABEL: Record<SandboxState, string> = {
   built: 'Page built',
+  placeholder: 'Placeholder page, no data yet',
   'to-fold': 'Page built, others to fold in',
   'to-combine': 'Pages to combine',
   none: 'No page yet',
@@ -130,6 +131,20 @@ export class ProposedPrograms {
   protected readonly tally = computed(() => {
     const list = this.list();
     return list ? listTally(list.programs) : null;
+  });
+
+  /**
+   * What the sandbox itself features, beside the list's count of sure ones: it features the
+   * maybes too, so its number is larger than the tile's, and the tile says why.
+   */
+  protected readonly featuredNote = computed(() => {
+    const ready = this.ready();
+    const tally = this.tally();
+    if (!ready || !tally) return '';
+    const featured = ready.programs.filter((p) => p.IsFeatured).length;
+    return featured === tally.featured.yes + tally.featured.maybe
+      ? `The sandbox features all ${featured}, the yes and the maybe`
+      : `The sandbox features ${featured} ${featured === 1 ? 'page' : 'pages'}`;
   });
 
   /** How the list places the sandbox's pages, and how many pages the sandbox has. */

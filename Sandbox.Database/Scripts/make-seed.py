@@ -15,7 +15,9 @@ Sources, all public:
     indicators that have no monitoring program (from the Threshold Dashboard record). A page
     written there with a sitesLayer gets its mapped sites from that layer. Its extend key adds
     to a page that programs.json or LT Info already defines (program id to what is added):
-    Traffic Volumes takes the SMART cameras as a second set of sites (moreSites) with their charts
+    Traffic Volumes takes the SMART cameras as a second set of sites (moreSites) with their charts,
+    and a page the Draft Master List combines takes in its parts' charts, text, partners, photos,
+    and maps (moreMaps). Its featured key lists the featured pages, by id
 
     python Sandbox.Database/Scripts/make-seed.py [path to programs.json]
 
@@ -27,8 +29,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_PROGRAMS = os.path.join(HERE, "..", "..", "..", "ltinfo-monitoring-dashboard", "programs.json")
 API = "https://internalapi.laketahoeinfo.org"
 MAP_SERVICE = "https://maps.trpa.org/server/rest/services/LTInfo_Monitoring/MapServer"
-CONFIG_KEYS = ("measures", "sitesLayer", "moreSites", "sitesPerYear", "mapLayer", "overlays", "filters", "embeds")
+CONFIG_KEYS = ("measures", "sitesLayer", "moreSites", "sitesPerYear", "mapLayer", "overlays", "moreMaps", "filters", "embeds")
 SITE_PROFILES = os.path.join(HERE, "site-profiles.json")
+# A line that names one part of a combined page in its description or approach. The program page
+# draws it as a small heading over that part's text (partLabel in templates/program-text.ts).
+PART_LABEL = "## "
 EXTRA_CATEGORIES = os.path.join(HERE, "extra-categories.json")
 
 
@@ -123,6 +128,7 @@ DASHBOARDS = {
     "climate": "Climate Resilience Dashboard",
     "clarity": "Lake Clarity Tracker",
     "transportation": "Transportation Tracker",
+    "eip": "EIP Project Tracker",
 }
 _indicators, _outcomes = {}, {}
 
@@ -214,6 +220,15 @@ def merged_categories(data):
         c["programs"] = [extended(p, extend.pop(p["id"])) if p["id"] in extend else p for p in c["programs"]]
     if extend:
         print("  extra-categories.json extends programs that are not on the site:", sorted(extend))
+    # featured: the pages that are featured, by id, whatever programs.json and the entries say.
+    featured = extra.get("featured")
+    if featured is not None:
+        ids = set(featured.get("programs", []))
+        for c in categories:
+            c["programs"] = [dict(p, featured=p["id"] in ids) for p in c["programs"]]
+        missing = sorted(ids - {p["id"] for c in categories for p in c["programs"]})
+        if missing:
+            print("  extra-categories.json features programs that are not on the site:", missing)
     return categories, extra.get("organizations", {})
 
 
@@ -222,8 +237,12 @@ def extended(p, more):
 
     measures are added after the program's own, and measureHeading goes on its first chart so the
     two groups read apart. sitesLayer keys are added to its sites layer. description, approach,
-    and partners are kept aside and added after what LT Info holds, where main() reads them.
-    Anything else (moreSites, relatedIndicators) is set as written."""
+    partners, and images ([guid, caption, credit] each) are kept aside and added after what LT Info
+    holds, where main() reads them. For a page that becomes one part of a combined page: intro is
+    the text that opens the combined page, before what LT Info holds, and label is the name
+    LT Info's own text goes under (a "## name" line; see PART_LABEL). relatedIndicators are added
+    after the page's own, so its own links to the other dashboards stay first.
+    Anything else (name, moreSites, moreMaps) is set as written."""
     p = dict(p)
     own = [dict(m) for m in p.get("measures", [])]
     if own and more.get("measureHeading"):
@@ -232,11 +251,15 @@ def extended(p, more):
         p["measures"] = own + more.get("measures", [])
     if more.get("sitesLayer"):
         p["sitesLayer"] = dict(p.get("sitesLayer", {}), **more["sitesLayer"])
+    p["introDescription"] = paragraphs(more.get("intro"))
+    p["ownLabel"] = more.get("label")
     p["addDescription"] = paragraphs(more.get("description"))
     p["addApproach"] = paragraphs(more.get("approach"))
     p["addPartners"] = more.get("partners", [])
+    p["addImages"] = more.get("images", [])
+    p["addRelated"] = more.get("relatedIndicators", [])
     for k, v in more.items():
-        if k not in ("measures", "measureHeading", "sitesLayer", "description", "approach", "partners"):
+        if k not in ("measures", "measureHeading", "sitesLayer", "intro", "label", "description", "approach", "partners", "images", "relatedIndicators"):
             p[k] = v
     return p
 
@@ -403,12 +426,17 @@ def main():
                     images.append((p["id"], guid, caption, credit, 1 if n_images == 1 else 0, n_images * 10))
             if not name:
                 raise SystemExit(f"program {p['id']} has no name")
-            # What extend adds comes after what LT Info holds.
-            desc = paragraphs([desc, p.get("addDescription")])
-            appr = paragraphs([appr, p.get("addApproach")])
+            # What extend adds comes after what LT Info holds, but for the intro, which opens the page.
+            # LT Info's own text goes under the page's old name when extend gives one (label).
+            own_label = PART_LABEL + p["ownLabel"] if p.get("ownLabel") else None
+            desc = paragraphs([p.get("introDescription"), own_label if desc else None, desc, p.get("addDescription")])
+            appr = paragraphs([own_label if appr else None, appr, p.get("addApproach")])
             for org in p.get("addPartners", []):
                 if link_partner(p["id"], org, short_names.get(org), (n_partners + 1) * 10):
                     n_partners += 1
+            for guid, caption, credit in p.get("addImages", []):
+                n_images += 1
+                images.append((p["id"], guid, caption, credit, 1 if n_images == 1 else 0, n_images * 10))
             config = {k: p[k] for k in CONFIG_KEYS if p.get(k)}
             if p.get("ownSites") and p.get("sitesLayer"):
                 own_sites.setdefault(p["id"], []).append(p["sitesLayer"])
@@ -420,7 +448,15 @@ def main():
             indicator_ids = list(p.get("relatedIndicators", [])) + related_ids.get(str(p["id"]), [])
             if p.get("ltinfo", True):
                 indicator_ids += [i["IndicatorID"] for i in (get(f"/monitoring-programs/{p['id']}/indicators") or []) if i.get("IndicatorID")]
+            indicator_ids += p.get("addRelated", [])
             related = related_links(indicator_ids)
+            # Links a page names itself (links: [{dashboard, label, url}]), for a page whose data
+            # lives on a dashboard no indicator flag points at. A placeholder uses one to say
+            # where its numbers are today. They come after the links found from indicators.
+            for link in p.get("links", []):
+                if link["url"] not in {l["Url"] for l in related}:
+                    related.append({"Dashboard": DASHBOARDS[link["dashboard"]], "Label": link["label"], "Url": link["url"]})
+            related.sort(key=lambda l: list(DASHBOARDS.values()).index(l["Dashboard"]))
             for link in related:
                 crosslinks.append((link["Dashboard"], link["Label"], link["Url"], p["id"], name))
             programs.append((p["id"], name, c["thresholdCategoryId"], desc, appr, 1 if p.get("featured") else 0,

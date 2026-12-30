@@ -1,0 +1,20 @@
+{
+ "MonitoringProgramDescription": "The East Shore parking counts have ended. No data is loaded here.",
+ "MonitoringApproach": "Parking counts are taken annually the first Saturday and following Wednesday of August. Counts are collected hourly beginning at 10 AM and ending after 5 PM.",
+ "Partners": [],
+ "Images": [],
+ "DashboardConfig": null,
+ "RelatedLinks": [],
+ "MonitoringProgramID": 28,
+ "MonitoringProgramName": "East Shore Parking Counts",
+ "CategoryID": 10,
+ "CategoryName": "Transportation",
+ "ThemeColor": "#DB5B00",
+ "IsFeatured": false,
+ "PartnerCount": 0,
+ "Template": "context",
+ "ImageCount": 0,
+ "KeyPhotoUrl": null,
+ "SiteCount": 0,
+ "PartnerNames": []
+}

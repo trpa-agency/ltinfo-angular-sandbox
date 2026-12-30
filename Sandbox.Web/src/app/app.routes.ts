@@ -30,6 +30,27 @@ const MOVED_CATEGORIES: Readonly<Record<string, string>> = {
   'housing-and-economy': 'demographics-and-socioeconomics',
 };
 
+/**
+ * The combined pages of Dec. 30, 2026: the page that stayed, and the pages it took in.
+ * Visibility (43), the Lake Tahoe Aquatic Plant Monitoring Program (78), Fire Dynamics (9797),
+ * Stream Habitat Condition (63), Seral Stage and Canopy Cover (9790), Travel Behavior (69),
+ * Transit (36), Uncommon and Sensitive Plants (54), Pelagic Water Clarity (66), Bald Eagle
+ * Population (4), and Demographics (68).
+ */
+export const COMBINED_PAGES: Readonly<Record<number, readonly number[]>> = {
+  43: [44],
+  78: [9034],
+  9797: [9796, 9798],
+  63: [32],
+  9790: [58, 9794, 17, 21, 18, 20, 19],
+  69: [9935],
+  36: [9934],
+  54: [56, 57, 55, 53, 22, 52, 51, 50, 25, 24, 23],
+  66: [11],
+  4: [3],
+  68: [9901, 9902, 9903],
+};
+
 export const routes: Routes = [
   // Before the home page's matcher, which would take these addresses as unknown categories.
   ...Object.entries(MOVED_CATEGORIES).map(([from, to]) => ({
@@ -53,6 +74,14 @@ export const routes: Routes = [
   // Lake Level and Lake Surface Temperature were their own pages until Dec. 29, 2026; both are on Lake Conditions now.
   { path: 'programs/9913', pathMatch: 'full', redirectTo: 'programs/9939' },
   { path: 'programs/9914', pathMatch: 'full', redirectTo: 'programs/9939' },
+  // The six pollutant pages (ozone, PM2.5, PM10, carbon monoxide, nitrogen dioxide, and oxides of
+  // nitrogen) were their own pages until Dec. 30, 2026; all are on Criteria Pollutants now.
+  ...[41, 46, 45, 26, 73, 42].map((id) => ({ path: `programs/${id}`, pathMatch: 'full' as const, redirectTo: 'programs/67' })),
+  // The pages the Draft Master List of Dec. 11, 2026 combines were their own pages until
+  // Dec. 30, 2026; each old address goes to the page that took it in.
+  ...Object.entries(COMBINED_PAGES).flatMap(([to, from]) =>
+    from.map((id) => ({ path: `programs/${id}`, pathMatch: 'full' as const, redirectTo: `programs/${to}` })),
+  ),
   { path: 'programs/:id', component: ProgramDetail, title: 'Program | LT Info sandbox', data: { wide: true } },
   {
     path: 'data-model',

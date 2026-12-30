@@ -1,69 +1,230 @@
-// The shell. Neutral chrome, per Ecology: a white bar and nav on the gray canvas,
-// separated by hairlines, with brand color only on the active nav item.
+// The shell: the Lake Tahoe Info header and footer around the page. The header is the one
+// every LT Info site shares, copied from monitoring.laketahoeinfo.org (its photo band, the
+// white logo, the site's name, the menu of the other sites, and the links at the top right).
+// Under it is the dashboard's own navy nav row, which stays at the top while the page
+// scrolls, and at the foot the LT Info credits on the same navy. The colors are the
+// --mon-shell-* tokens of styles/_ltinfo-monitoring.scss; the page between is Ecology's.
 
 :host {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-}
 
-.app-bar,
-.app-nav {
-  color: var(--color-content-default);
-  background: var(--color-background-elevation-raised);
+  --_shell-navy: var(--mon-shell-navy, #0b1f41);
+  --_shell-menu: var(--mon-shell-menu, #4d7096);
+  --_shell-menu-hover: var(--mon-shell-menu-hover, #3f5f82);
+  --_shell-on: var(--mon-shell-on, #ffffff);
+  --_shell-on-quiet: var(--mon-shell-on-quiet, #c9d0dc);
+  --_shell-rule: var(--mon-shell-rule, rgb(255 255 255 / 0.28));
+  // The live header's sizes: a 108 px band, 14 px semibold links, a 20 px site name.
+  --_band-height: 6.75rem;
+  --_link-size: 0.875rem;
+  --_link-pad: 1rem;
+  --_mark: 0.1875rem;
+  // The height of the sticky nav row (a link's padding and its one line), for anything in the
+  // page that sticks under it: the side navigation of a program page.
+  --app-nav-height: calc(2 * var(--_link-pad) + 1.25 * var(--_link-size));
 }
 
 .app-bar__inner,
 .app-nav__list,
 .app-main,
-.app-footer__inner {
+.app-footer__inner,
+.site-footer__inner {
   width: 100%;
   max-width: 72rem;
   margin-inline: auto;
   padding-inline: var(--spacing-500);
 }
 
+// Every control on the photo and the navy takes a white focus ring: the theme's ring is a
+// dark green that does not show on either.
+.app-bar a:focus-visible,
+.app-sites__toggle:focus-visible,
+.app-nav__link:focus-visible,
+.site-footer a:focus-visible {
+  outline: var(--border-width-focus) solid var(--_shell-on);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+// ---------- Header: the photo band ----------
+
+.app-bar {
+  position: relative;
+  // Its menu opens over the sticky nav row below.
+  z-index: 11;
+  color: var(--_shell-on);
+  // Behind the photo, and in its place if it does not load.
+  background: var(--_shell-navy);
+}
+
+.app-bar__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .app-bar__inner {
+  position: relative;
   display: flex;
   align-items: center;
-  padding-block: var(--spacing-400);
-}
-
-.app-brand {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: var(--spacing-300);
-  color: inherit;
+  min-height: var(--_band-height);
+}
+
+.app-bar__logo {
+  display: block;
+  flex: 0 1 18.75rem;
+  min-width: 8.5rem;
+}
+
+.app-bar__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.app-bar__site {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+// The site's name, on two lines beside a white rule, as the live header sets it.
+.app-brand {
+  display: block;
+  width: min-content;
+  padding-left: 0.75rem;
+  border-left: 0.1rem solid var(--_shell-on);
+  color: var(--_shell-on);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
 }
+
 .app-brand:hover {
-  color: inherit;
+  color: var(--_shell-on);
+  text-decoration: underline;
+}
+
+.app-bar__links {
+  display: flex;
+  align-self: flex-start;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.app-bar__link {
+  display: block;
+  padding: 0.9375rem;
+  color: var(--_shell-on);
+  font-size: var(--_link-size);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.app-bar__link:hover {
+  color: var(--_shell-on);
+  text-decoration: underline;
+}
+
+// ---------- The menu of LT Info sites ----------
+
+.app-sites__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--_shell-on);
+  cursor: pointer;
+  list-style: none;
+}
+
+.app-sites__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.app-sites__toggle:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.app-sites__chevron {
+  transition: transform 120ms ease;
+}
+
+.app-sites[open] .app-sites__chevron {
+  transform: rotate(180deg);
+}
+
+.app-sites__panel {
+  position: absolute;
+  top: calc(100% + var(--spacing-100));
+  left: 0;
+  width: 18rem;
+  padding-block: var(--spacing-200);
+  border-radius: var(--radius-sm);
+  background: var(--_shell-menu);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.28);
+}
+
+.app-sites__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-sites__list + .app-sites__list {
+  margin-top: var(--spacing-200);
+  padding-top: var(--spacing-200);
+  border-top: var(--border-width-default) solid var(--_shell-rule);
+}
+
+.app-sites__link {
+  display: block;
+  padding: 0.6875rem 1rem;
+  color: var(--_shell-on);
+  font-size: var(--_link-size);
+  font-weight: 600;
   text-decoration: none;
 }
 
-.app-brand__divider {
-  width: var(--border-width-default);
-  height: 1.25em;
-  background: var(--color-border-default);
+.app-sites__link:hover {
+  color: var(--_shell-on);
+  background: var(--_shell-menu-hover);
+  text-decoration: none;
 }
 
-// ---------- Nav row: sticky under the bar, the active item underlined in the brand fill,
-// the one place brand color sits in the chrome ----------
+// This site, among the others: a white bar at its left edge.
+.app-sites__link[aria-current] {
+  box-shadow: inset var(--_mark) 0 0 var(--_shell-on);
+}
+
+// ---------- Nav row: navy, sticky under the header, the active item underlined in the
+// dashboard's green ----------
 
 .app-nav {
   position: sticky;
   top: 0;
   // Above the home map (its own stacking context at z-index 0) and the cards.
   z-index: 10;
-  border-top: var(--border-width-default) solid var(--color-border-default-subtle);
-  border-bottom: var(--border-width-default) solid var(--color-border-default);
+  color: var(--_shell-on);
+  background: var(--_shell-navy);
 }
 
 .app-nav__list {
   display: flex;
-  gap: var(--spacing-100);
   margin-block: 0;
+  // Less the links' own padding, so the first label starts at the column's edge.
+  padding-inline: calc(var(--spacing-500) - var(--_link-pad));
   list-style: none;
   // A very narrow screen scrolls the row sideways inside itself, never the page.
   overflow-x: auto;
@@ -72,26 +233,25 @@
 
 .app-nav__link {
   display: block;
-  padding: var(--spacing-300) var(--spacing-300) calc(var(--spacing-300) - var(--border-width-300));
-  border-bottom: var(--border-width-300) solid transparent;
-  color: var(--color-content-default-secondary);
+  padding: var(--_link-pad) var(--_link-pad) calc(var(--_link-pad) - var(--_mark));
+  border-bottom: var(--_mark) solid transparent;
+  color: var(--_shell-on);
+  font-size: var(--_link-size);
+  font-weight: 600;
+  line-height: 1.25;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .app-nav__link:hover {
-  color: var(--color-content-default);
+  color: var(--_shell-on);
+  border-bottom-color: var(--_shell-rule);
   text-decoration: none;
 }
 
+// The accent green on the navy is 4.7 to 1, and the mark is a bar, not the color alone.
 .app-nav__link.is-active {
-  color: var(--color-content-default);
   border-bottom-color: var(--color-background-brand);
-}
-
-.app-nav__link:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-border-default-focus);
-  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 // ---------- Page and footer ----------
@@ -106,7 +266,8 @@
 .app-main--wide,
 :host(.app--wide) .app-bar__inner,
 :host(.app--wide) .app-nav__list,
-:host(.app--wide) .app-footer__inner {
+:host(.app--wide) .app-footer__inner,
+:host(.app--wide) .site-footer__inner {
   max-width: 88rem;
 }
 
@@ -117,6 +278,7 @@
   padding-top: 0;
 }
 
+// The staff connection line, above the site footer.
 .app-footer {
   border-top: var(--border-width-default) solid var(--color-border-default-subtle);
   background: var(--color-background-elevation-raised);
@@ -132,22 +294,90 @@
   padding-block: var(--spacing-400);
 }
 
+// The Lake Tahoe Info footer, on the shell's navy.
+.site-footer {
+  color: var(--_shell-on-quiet);
+  background: var(--_shell-navy);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--spacing-300);
+  padding-block: var(--spacing-600);
+}
+
+.site-footer p {
+  max-width: 60rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.site-footer__practice,
+.site-footer__credit {
+  color: var(--_shell-on);
+  font-weight: 600;
+}
+
+.site-footer a,
+.site-footer a:hover {
+  color: var(--_shell-on);
+  text-decoration: underline;
+}
+
+.site-footer a:hover {
+  text-decoration-thickness: 0.125rem;
+}
+
+// ---------- Small screens ----------
+
+// The links at the top right give way first: the sites menu carries the same link.
+@media (max-width: 44rem) {
+  .app-bar__links {
+    display: none;
+  }
+}
+
 @media (max-width: 30rem) {
   .app-bar__inner,
-  .app-nav__list,
   .app-main,
-  .app-footer__inner {
+  .app-footer__inner,
+  .site-footer__inner {
     padding-inline: var(--spacing-400);
   }
 
+  .app-bar__inner {
+    min-height: 4.75rem;
+    gap: var(--spacing-200);
+  }
+
+  .app-bar__logo {
+    flex-basis: 10rem;
+  }
+
+  .app-brand {
+    padding-left: 0.5rem;
+    font-size: 1rem;
+  }
+
+  // The menu takes the width of the screen, under the band.
+  .app-bar__site {
+    position: static;
+  }
+
+  .app-sites__panel {
+    top: 100%;
+    left: var(--spacing-400);
+    right: var(--spacing-400);
+    width: auto;
+  }
+
   .app-nav__list {
-    padding-inline: var(--spacing-200);
-    gap: 0;
+    padding-inline: calc(var(--spacing-400) - 0.75rem);
   }
 
   .app-nav__link {
-    padding-inline: var(--spacing-200);
-    font-size: var(--typography-label-sm-font-size);
+    padding-inline: 0.75rem;
   }
 
   .app-main--full {

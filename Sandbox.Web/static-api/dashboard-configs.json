@@ -101,43 +101,6 @@
   }
  },
  {
-  "MonitoringProgramID": 3,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Wintering bald eagles",
-     "sub": "Bald eagles counted in the annual winter survey, with the threshold of 2.",
-     "layer": 96,
-     "where": "Wildlife_Species = 'Bald Eagle - winter'",
-     "x": "Year",
-     "y": "Total",
-     "yName": "Individuals",
-     "yLabel": "Individuals",
-     "type": "bar",
-     "span": "span-12",
-     "standard": {
-      "value": 2
-     }
-    }
-   ],
-   "mapLayer": {
-    "service": "https://maps.trpa.org/server/rest/services/Wildlife_Habitat/MapServer",
-    "layer": 1,
-    "title": "Bald eagle winter habitat",
-    "unit": "habitat area",
-    "unitPlural": "Habitat areas",
-    "name": "WINTER_HABITAT",
-    "countAsSites": false,
-    "fields": [
-     {
-      "field": "WINTER_HABITAT",
-      "label": "Area"
-     }
-    ]
-   }
-  }
- },
- {
   "MonitoringProgramID": 4,
   "DashboardConfig": {
    "measures": [
@@ -157,14 +120,17 @@
     },
     {
      "title": "Wintering bald eagles",
-     "sub": "Individuals counted each year.",
+     "sub": "Bald eagles counted in the annual winter survey, with the threshold of 2.",
      "layer": 96,
      "where": "Wildlife_Species = 'Bald Eagle - winter'",
      "x": "Year",
      "y": "Total",
      "yName": "Individuals",
      "yLabel": "Individuals",
-     "type": "bar"
+     "type": "bar",
+     "standard": {
+      "value": 2
+     }
     }
    ],
    "mapLayer": {
@@ -190,7 +156,26 @@
       "label": "Years reproductive"
      }
     ]
-   }
+   },
+   "moreMaps": [
+    {
+     "mapLayer": {
+      "service": "https://maps.trpa.org/server/rest/services/Wildlife_Habitat/MapServer",
+      "layer": 1,
+      "title": "Bald eagle winter habitat",
+      "unit": "habitat area",
+      "unitPlural": "Habitat areas",
+      "name": "WINTER_HABITAT",
+      "countAsSites": false,
+      "fields": [
+       {
+        "field": "WINTER_HABITAT",
+        "label": "Area"
+       }
+      ]
+     }
+    }
+   ]
   }
  },
  {
@@ -420,40 +405,6 @@
      "standard": {
       "value": 52
      },
-     "span": "span-12"
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 11,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Vertical extinction coefficient",
-     "sub": "Annual average light extinction at the Lake Tahoe Index Station, per meter, with one standard deviation above and below. Higher values mean less clear water.",
-     "layer": 89,
-     "x": "Year",
-     "y": [
-      {
-       "field": "Annual_Average",
-       "name": "Annual average"
-      },
-      {
-       "field": "sd_plus1",
-       "name": "Plus one standard deviation"
-      },
-      {
-       "field": "sd_minus1",
-       "name": "Minus one standard deviation"
-      }
-     ],
-     "yLabel": "VEC (1/m)",
-     "standard": {
-      "field": "State_Standard",
-      "label": "State standard"
-     },
-     "zero": false,
      "span": "span-12"
     }
    ]
@@ -767,711 +718,6 @@
   }
  },
  {
-  "MonitoringProgramID": 17,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Undisturbed acres by vegetation community",
-     "sub": "Acres of each vegetation community outside developed land, from the 2010 vegetation map.",
-     "layer": 91,
-     "where": "Development = 'Undeveloped' AND TRPA_VegType <> ''",
-     "x": "TRPA_VegType",
-     "xType": "category",
-     "xLabel": "Vegetation community",
-     "y": "SUM_Acres",
-     "stat": "sum",
-     "yName": "Acres",
-     "yLabel": "Acres",
-     "type": "bar",
-     "orientation": "h",
-     "sort": "desc",
-     "span": "span-12"
-    },
-    {
-     "title": "Habitat types within each community",
-     "sub": "Undisturbed acres of each California Wildlife Habitat Relationships type within each community (2010).",
-     "layer": 91,
-     "where": "Development = 'Undeveloped' AND TRPA_VegType <> ''",
-     "x": "TRPA_VegType",
-     "xType": "category",
-     "xLabel": "Vegetation community",
-     "y": "SUM_Acres",
-     "stat": "sum",
-     "seriesBy": "WHRTYPE",
-     "seriesLabel": "Habitat type",
-     "seriesNames": {
-      "ADS": "Alpine dwarf shrub",
-      "MCP": "Montane chaparral",
-      "ASP": "Aspen",
-      "MHC": "Montane hardwood-conifer",
-      "MRI": "Montane riparian",
-      "PGS": "Perennial grassland",
-      "WTM": "Wet meadow",
-      "EPN": "Eastside pine",
-      "JPN": "Jeffrey pine",
-      "LPN": "Lodgepole pine",
-      "SMC": "Sierran mixed conifer",
-      "WFR": "White fir",
-      "RFR": "Red fir",
-      "JUN": "Juniper",
-      "SCN": "Subalpine conifer",
-      "BAR": "Barren",
-      "BBR": "Bitterbrush",
-      "LSG": "Low sage",
-      "SGB": "Sagebrush",
-      "LAC": "Lacustrine"
-     },
-     "yLabel": "Acres",
-     "type": "stacked",
-     "orientation": "h",
-     "span": "span-12"
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 18,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Meadow and wetland acres",
-     "sub": "Undisturbed and disturbed acres (2010), with the minimum of 4 percent of undisturbed vegetation (6,858 acres).",
-     "layer": 91,
-     "where": "TRPA_VegType IN ('Meadow','Wetland')",
-     "x": "Development",
-     "xType": "category",
-     "xLabel": "Condition",
-     "y": "SUM_Acres",
-     "stat": "sum",
-     "seriesBy": "TRPA_VegType",
-     "seriesLabel": "Type",
-     "yLabel": "Acres",
-     "type": "stacked",
-     "standard": {
-      "value": 6857.5,
-      "label": "Threshold minimum"
-     }
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 19,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Deciduous riparian acres",
-     "sub": "Undisturbed and disturbed acres by habitat type (2010), with the minimum of 4 percent of undisturbed vegetation (6,858 acres).",
-     "layer": 91,
-     "where": "TRPA_VegType = 'Deciduous Riparian'",
-     "x": "Development",
-     "xType": "category",
-     "xLabel": "Condition",
-     "y": "SUM_Acres",
-     "stat": "sum",
-     "seriesBy": "WHRTYPE",
-     "seriesLabel": "Habitat type",
-     "seriesNames": {
-      "ADS": "Alpine dwarf shrub",
-      "MCP": "Montane chaparral",
-      "ASP": "Aspen",
-      "MHC": "Montane hardwood-conifer",
-      "MRI": "Montane riparian",
-      "PGS": "Perennial grassland",
-      "WTM": "Wet meadow",
-      "EPN": "Eastside pine",
-      "JPN": "Jeffrey pine",
-      "LPN": "Lodgepole pine",
-      "SMC": "Sierran mixed conifer",
-      "WFR": "White fir",
-      "RFR": "Red fir",
-      "JUN": "Juniper",
-      "SCN": "Subalpine conifer",
-      "BAR": "Barren",
-      "BBR": "Bitterbrush",
-      "LSG": "Low sage",
-      "SGB": "Sagebrush",
-      "LAC": "Lacustrine"
-     },
-     "yLabel": "Acres",
-     "type": "stacked",
-     "standard": {
-      "value": 6857.5,
-      "label": "Threshold minimum"
-     }
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 20,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Shrub acres",
-     "sub": "Undisturbed and disturbed acres by habitat type (2010), with the maximum of 25 percent of undisturbed vegetation (42,860 acres).",
-     "layer": 91,
-     "where": "TRPA_VegType = 'Shrub'",
-     "x": "Development",
-     "xType": "category",
-     "xLabel": "Condition",
-     "y": "SUM_Acres",
-     "stat": "sum",
-     "seriesBy": "WHRTYPE",
-     "seriesLabel": "Habitat type",
-     "seriesNames": {
-      "ADS": "Alpine dwarf shrub",
-      "MCP": "Montane chaparral",
-      "ASP": "Aspen",
-      "MHC": "Montane hardwood-conifer",
-      "MRI": "Montane riparian",
-      "PGS": "Perennial grassland",
-      "WTM": "Wet meadow",
-      "EPN": "Eastside pine",
-      "JPN": "Jeffrey pine",
-      "LPN": "Lodgepole pine",
-      "SMC": "Sierran mixed conifer",
-      "WFR": "White fir",
-      "RFR": "Red fir",
-      "JUN": "Juniper",
-      "SCN": "Subalpine conifer",
-      "BAR": "Barren",
-      "BBR": "Bitterbrush",
-      "LSG": "Low sage",
-      "SGB": "Sagebrush",
-      "LAC": "Lacustrine"
-     },
-     "yLabel": "Acres",
-     "type": "stacked",
-     "standard": {
-      "value": 42859.5,
-      "label": "Threshold maximum"
-     }
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 21,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Yellow pine and red fir forest by successional stage",
-     "sub": "Acres of yellow pine and red fir forest in each successional stage, from the 2010 EcObject LiDAR vegetation map. Every stage but mature counts toward this indicator.",
-     "layer": 98,
-     "where": "TRPA_VegType IN ('Yellow Pine Forest','Red Fir Forest') AND Top_Succes <> ''",
-     "x": "Top_Succes",
-     "xType": "category",
-     "xLabel": "Successional stage",
-     "y": "Acres",
-     "stat": "sum",
-     "seriesBy": "TRPA_VegType",
-     "seriesLabel": "Forest type",
-     "yLabel": "Acres",
-     "type": "bar",
-     "span": "span-12"
-    },
-    {
-     "title": "Jeffrey pine and red fir dominated stands outside the mature stage",
-     "sub": "Acres where Jeffrey pine or red fir is the dominant tree, by successional stage other than mature (2010).",
-     "layer": 98,
-     "where": "REGIONAL_DOMINANCE_TYPE_1 IN ('JP','RF') AND Top_Succes NOT IN ('Mature','')",
-     "x": "Top_Succes",
-     "xType": "category",
-     "xLabel": "Successional stage",
-     "y": "Acres",
-     "stat": "sum",
-     "seriesBy": "REGIONAL_DOMINANCE_TYPE_1",
-     "seriesLabel": "Dominant tree",
-     "seriesNames": {
-      "JP": "Jeffrey pine",
-      "RF": "Red fir"
-     },
-     "yLabel": "Acres",
-     "type": "stacked"
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 22,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Deepwater plants by depth",
-     "sub": "Percent of lakebed samples with macrophytes, by depth, 1962 to 1963 against 2008 to 2009. Approximate: read from the published chart image.",
-     "json": "data/threshold-evaluation/deep-water-plants.json",
-     "sourceHref": "https://thresholds.laketahoeinfo.org/ThresholdIndicator/Detail/94",
-     "sourceLabel": "Threshold Dashboard chart (image)",
-     "x": "Depth (m)",
-     "xType": "category",
-     "xLabel": "Depth (m)",
-     "xOrder": [
-      "11-20",
-      "21-30",
-      "31-40",
-      "41-50",
-      "51-60",
-      "61-70",
-      "71-80",
-      "81-90",
-      "91-100",
-      "101-110",
-      "121-130",
-      "131-140",
-      "151-160",
-      "251-300"
-     ],
-     "y": "Percent",
-     "seriesBy": "Period",
-     "seriesLabel": "Survey",
-     "yLabel": "Samples with plants (percent)",
-     "type": "bar",
-     "span": "span-12"
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 23,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Overall condition score",
-     "sub": "SEZ assessment score by threshold evaluation year, meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('UTR marsh - Trout Creek side', 'UTR Marsh - UTR side') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": "Final_Percent",
-     "stat": "avg",
-     "seriesBy": "Assessment_Unit_Name",
-     "seriesLabel": "Assessment unit",
-     "yLabel": "Score (percent)",
-     "type": "bar"
-    },
-    {
-     "title": "Vegetation indicator scores",
-     "sub": "Points out of 12 (A 12, B 9, C 6, D 3), meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('UTR marsh - Trout Creek side', 'UTR Marsh - UTR side') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": [
-      {
-       "field": "VegetationVigor_Score",
-       "name": "Vegetation vigor"
-      },
-      {
-       "field": "Invasives_Scores",
-       "name": "Invasive species"
-      },
-      {
-       "field": "Conifer_Encroachment_Score",
-       "name": "Conifer encroachment"
-      }
-     ],
-     "yLabel": "Points",
-     "type": "bar",
-     "pick": "Assessment_Unit_Name",
-     "pickLabel": "Assessment unit"
-    }
-   ],
-   "mapLayer": {
-    "layer": 106,
-    "where": "Assessment_Unit_Name IN ('UTR marsh - Trout Creek side', 'UTR Marsh - UTR side')",
-    "title": "SEZ assessment unit",
-    "unit": "assessment unit",
-    "unitPlural": "Assessment units",
-    "name": "Assessment_Unit_Name",
-    "colorBy": "Final_Rating",
-    "colorByLabel": "Overall rating",
-    "colors": {
-     "A": "var(--mon-chlorophyll-6)",
-     "B": "var(--mon-chlorophyll-5)",
-     "C": "var(--mon-chlorophyll-3)",
-     "D": "var(--mon-chlorophyll-2)",
-     "Not Assessed": "var(--color-content-disabled)"
-    },
-    "labels": {
-     "A": "Rating A",
-     "B": "Rating B",
-     "C": "Rating C",
-     "D": "Rating D"
-    },
-    "pick": "Threshold_Year",
-    "pickLabel": "Evaluation year",
-    "meta": [
-     {
-      "field": "SEZ_Type"
-     },
-     {
-      "field": "Acres",
-      "suffix": " acres"
-     }
-    ],
-    "fields": [
-     {
-      "field": "Final_Rating",
-      "label": "Overall rating"
-     },
-     {
-      "field": "Final_Percent",
-      "label": "Score (percent)"
-     },
-     {
-      "field": "VegetationVigor_Rating",
-      "label": "Vegetation vigor"
-     },
-     {
-      "field": "Invasive_Rating",
-      "label": "Invasive species"
-     },
-     {
-      "field": "Conifer_Encroachment_Rating",
-      "label": "Conifer encroachment"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "layer": 42,
-     "title": "Aquatic vegetation survey zones",
-     "name": "Location_1",
-     "geometry": "fill",
-     "color": "var(--mon-stevens4-1)",
-     "where": "Location_1 LIKE 'Upper Truckee Marsh%'",
-     "fields": [
-      {
-       "field": "Strata",
-       "label": "Stratum"
-      }
-     ]
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 24,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Overall condition score",
-     "sub": "SEZ assessment score by threshold evaluation year, meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('Taylor Creek marsh') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": "Final_Percent",
-     "stat": "avg",
-     "seriesBy": "Assessment_Unit_Name",
-     "seriesLabel": "Assessment unit",
-     "yLabel": "Score (percent)",
-     "type": "bar"
-    },
-    {
-     "title": "Vegetation indicator scores",
-     "sub": "Points out of 12 (A 12, B 9, C 6, D 3), meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('Taylor Creek marsh') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": [
-      {
-       "field": "VegetationVigor_Score",
-       "name": "Vegetation vigor"
-      },
-      {
-       "field": "Invasives_Scores",
-       "name": "Invasive species"
-      },
-      {
-       "field": "Conifer_Encroachment_Score",
-       "name": "Conifer encroachment"
-      }
-     ],
-     "yLabel": "Points",
-     "type": "bar",
-     "pick": "Assessment_Unit_Name",
-     "pickLabel": "Assessment unit"
-    }
-   ],
-   "mapLayer": {
-    "layer": 106,
-    "where": "Assessment_Unit_Name IN ('Taylor Creek marsh')",
-    "title": "SEZ assessment unit",
-    "unit": "assessment unit",
-    "unitPlural": "Assessment units",
-    "name": "Assessment_Unit_Name",
-    "colorBy": "Final_Rating",
-    "colorByLabel": "Overall rating",
-    "colors": {
-     "A": "var(--mon-chlorophyll-6)",
-     "B": "var(--mon-chlorophyll-5)",
-     "C": "var(--mon-chlorophyll-3)",
-     "D": "var(--mon-chlorophyll-2)",
-     "Not Assessed": "var(--color-content-disabled)"
-    },
-    "labels": {
-     "A": "Rating A",
-     "B": "Rating B",
-     "C": "Rating C",
-     "D": "Rating D"
-    },
-    "pick": "Threshold_Year",
-    "pickLabel": "Evaluation year",
-    "meta": [
-     {
-      "field": "SEZ_Type"
-     },
-     {
-      "field": "Acres",
-      "suffix": " acres"
-     }
-    ],
-    "fields": [
-     {
-      "field": "Final_Rating",
-      "label": "Overall rating"
-     },
-     {
-      "field": "Final_Percent",
-      "label": "Score (percent)"
-     },
-     {
-      "field": "VegetationVigor_Rating",
-      "label": "Vegetation vigor"
-     },
-     {
-      "field": "Invasive_Rating",
-      "label": "Invasive species"
-     },
-     {
-      "field": "Conifer_Encroachment_Rating",
-      "label": "Conifer encroachment"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "layer": 42,
-     "title": "Aquatic vegetation survey zones",
-     "name": "Location_1",
-     "geometry": "fill",
-     "color": "var(--mon-stevens4-1)",
-     "where": "Location_1 = 'Taylor Creek Marsh'",
-     "fields": [
-      {
-       "field": "Strata",
-       "label": "Stratum"
-      }
-     ]
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 25,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Overall condition score",
-     "sub": "SEZ assessment score by threshold evaluation year, meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('Pope marsh meadow') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": "Final_Percent",
-     "stat": "avg",
-     "seriesBy": "Assessment_Unit_Name",
-     "seriesLabel": "Assessment unit",
-     "yLabel": "Score (percent)",
-     "type": "bar"
-    },
-    {
-     "title": "Vegetation indicator scores",
-     "sub": "Points out of 12 (A 12, B 9, C 6, D 3), meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('Pope marsh meadow') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": [
-      {
-       "field": "VegetationVigor_Score",
-       "name": "Vegetation vigor"
-      },
-      {
-       "field": "Invasives_Scores",
-       "name": "Invasive species"
-      },
-      {
-       "field": "Conifer_Encroachment_Score",
-       "name": "Conifer encroachment"
-      }
-     ],
-     "yLabel": "Points",
-     "type": "bar",
-     "pick": "Assessment_Unit_Name",
-     "pickLabel": "Assessment unit"
-    }
-   ],
-   "mapLayer": {
-    "layer": 106,
-    "where": "Assessment_Unit_Name IN ('Pope marsh meadow')",
-    "title": "SEZ assessment unit",
-    "unit": "assessment unit",
-    "unitPlural": "Assessment units",
-    "name": "Assessment_Unit_Name",
-    "colorBy": "Final_Rating",
-    "colorByLabel": "Overall rating",
-    "colors": {
-     "A": "var(--mon-chlorophyll-6)",
-     "B": "var(--mon-chlorophyll-5)",
-     "C": "var(--mon-chlorophyll-3)",
-     "D": "var(--mon-chlorophyll-2)",
-     "Not Assessed": "var(--color-content-disabled)"
-    },
-    "labels": {
-     "A": "Rating A",
-     "B": "Rating B",
-     "C": "Rating C",
-     "D": "Rating D"
-    },
-    "pick": "Threshold_Year",
-    "pickLabel": "Evaluation year",
-    "meta": [
-     {
-      "field": "SEZ_Type"
-     },
-     {
-      "field": "Acres",
-      "suffix": " acres"
-     }
-    ],
-    "fields": [
-     {
-      "field": "Final_Rating",
-      "label": "Overall rating"
-     },
-     {
-      "field": "Final_Percent",
-      "label": "Score (percent)"
-     },
-     {
-      "field": "VegetationVigor_Rating",
-      "label": "Vegetation vigor"
-     },
-     {
-      "field": "Invasive_Rating",
-      "label": "Invasive species"
-     },
-     {
-      "field": "Conifer_Encroachment_Rating",
-      "label": "Conifer encroachment"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "layer": 42,
-     "title": "Aquatic vegetation survey zones",
-     "name": "Location_1",
-     "geometry": "fill",
-     "color": "var(--mon-stevens4-1)",
-     "where": "Location_1 = 'Pope Marsh'",
-     "fields": [
-      {
-       "field": "Strata",
-       "label": "Stratum"
-      }
-     ]
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 26,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Carbon monoxide by station",
-     "sub": "Yearly carbon monoxide (CO) statistic at each monitoring station, in parts per million. Choose a statistic.",
-     "layer": 46,
-     "where": "Pollutant = 'CO'",
-     "x": "Year",
-     "y": "Value",
-     "yLabel": "CO (ppm)",
-     "seriesBy": "Site",
-     "seriesLabel": "Station",
-     "pick": "Indicator",
-     "pickLabel": "Statistic",
-     "pickDefault": "CO - HIGH 8 HR",
-     "standard": {
-      "field": "Threshold_Value"
-     },
-     "span": "span-12"
-    },
-    {
-     "title": "Daily carbon monoxide by station",
-     "sub": "Daily carbon monoxide (CO) values at each station from the daily monitoring record, in the units named in each statistic. Choose a statistic.",
-     "layer": 17,
-     "where": "variable LIKE 'CO%'",
-     "x": "date",
-     "xType": "date",
-     "xLabel": "Date",
-     "y": "value",
-     "yName": "CO",
-     "yLabel": "CO",
-     "seriesBy": "id",
-     "seriesLabel": "Station",
-     "seriesNames": {
-      "STL": "Stateline",
-      "TC": "Tahoe City",
-      "IV": "Incline Village",
-      "SLT": "South Lake Tahoe",
-      "BSP": "DL Bliss State Park",
-      "LTC": "Lake Tahoe Community College"
-     },
-     "pick": "variable",
-     "pickLabel": "Statistic",
-     "span": "span-12"
-    }
-   ],
-   "sitesLayer": {
-    "layer": 16,
-    "name": "name",
-    "code": "id",
-    "active": "Active_2023",
-    "unit": "station"
-   },
-   "sitesPerYear": {
-    "layer": 46,
-    "year": "Year",
-    "site": "Site",
-    "where": "Pollutant = 'CO'",
-    "unit": "station"
-   }
-  }
- },
- {
   "MonitoringProgramID": 27,
   "DashboardConfig": {
    "measures": [
@@ -1559,83 +805,6 @@
      {
       "field": "Acres",
       "label": "Acres"
-     }
-    ]
-   }
-  }
- },
- {
-  "MonitoringProgramID": 32,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Stream miles by rating",
-     "sub": "Miles of stream in each habitat condition rating, by rating year.",
-     "layer": 32,
-     "x": "Final_Rating",
-     "xType": "category",
-     "xLabel": "Rating",
-     "y": "Stream_Miles",
-     "stat": "sum",
-     "yLabel": "Stream miles",
-     "type": "bar",
-     "seriesBy": "Rating_Year",
-     "seriesLabel": "Rating year"
-    },
-    {
-     "title": "Streams by condition class",
-     "sub": "Share of sampled streams in each CSCI condition class, by sampling period.",
-     "layer": 83,
-     "x": "Year",
-     "xType": "category",
-     "xLabel": "Period",
-     "y": "Value",
-     "yLabel": "Share of streams",
-     "format": ".0%",
-     "type": "stacked",
-     "seriesBy": "Condition_Class",
-     "seriesLabel": "Condition class"
-    }
-   ],
-   "mapLayer": {
-    "layer": 32,
-    "title": "Stream habitat condition",
-    "unit": "stream reach",
-    "unitPlural": "Stream reaches",
-    "name": "Assessment",
-    "colorBy": "Final_Rating",
-    "colorByLabel": "Rating",
-    "colors": {
-     "A": "var(--mon-chlorophyll-6)",
-     "B": "var(--mon-chlorophyll-5)",
-     "C": "var(--mon-chlorophyll-3)",
-     "D": "var(--mon-chlorophyll-2)",
-     "Not Assessed": "var(--color-content-disabled)"
-    },
-    "pick": "Rating_Year",
-    "pickLabel": "Rating year",
-    "meta": [
-     {
-      "field": "Stream_Miles",
-      "suffix": " miles"
-     }
-    ],
-    "fields": [
-     {
-      "field": "Final_Rating",
-      "label": "Rating"
-     },
-     {
-      "field": "Stream_Condition",
-      "label": "Condition"
-     },
-     {
-      "field": "Stream_Miles",
-      "label": "Miles"
-     },
-     {
-      "field": "Ownership",
-      "label": "Owner"
      }
     ]
    }
@@ -1748,7 +917,104 @@
      "seriesBy": "SEASON",
      "seriesLabel": "Season",
      "type": "stacked",
-     "span": "span-12"
+     "span": "span-12",
+     "heading": "Routes"
+    },
+    {
+     "title": "Rides each month, by service",
+     "sub": "Monthly ridership on each service, July 2017 through October 2023.",
+     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+     "layer": 131,
+     "where": "TTD_Fixed_Route > 0",
+     "x": "MONTH",
+     "xType": "date",
+     "dateStep": "month",
+     "xLabel": "Month",
+     "y": [
+      {
+       "field": "TTD_Fixed_Route",
+       "name": "TTD fixed routes"
+      },
+      {
+       "field": "TART_Fixed_Route",
+       "name": "TART fixed routes"
+      },
+      {
+       "field": "TART_Connect",
+       "name": "TART Connect"
+      },
+      {
+       "field": "Lake_Link",
+       "name": "Lake Link"
+      },
+      {
+       "field": "TTD_Paratransit",
+       "name": "TTD paratransit"
+      },
+      {
+       "field": "TART_Paratransit",
+       "name": "TART paratransit"
+      }
+     ],
+     "yLabel": "Rides a month",
+     "type": "stacked",
+     "span": "span-12",
+     "heading": "Ridership"
+    },
+    {
+     "title": "Rides each year, by service",
+     "sub": "Full years only: the record starts in July 2017, and its last complete month is October 2023.",
+     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+     "layer": 131,
+     "where": "MONTH NOT LIKE '%-17' AND MONTH NOT LIKE '%-23'",
+     "dateParts": "MONTH",
+     "x": "MONTH_year",
+     "xLabel": "Year",
+     "y": [
+      {
+       "field": "TTD_Fixed_Route",
+       "name": "TTD fixed routes"
+      },
+      {
+       "field": "TART_Fixed_Route",
+       "name": "TART fixed routes"
+      },
+      {
+       "field": "TART_Connect",
+       "name": "TART Connect"
+      },
+      {
+       "field": "Lake_Link",
+       "name": "Lake Link"
+      },
+      {
+       "field": "TTD_Paratransit",
+       "name": "TTD paratransit"
+      },
+      {
+       "field": "TART_Paratransit",
+       "name": "TART paratransit"
+      }
+     ],
+     "combine": "sum",
+     "yLabel": "Rides a year",
+     "type": "stacked"
+    },
+    {
+     "title": "Rides by month of the year",
+     "sub": "All services together, one line a year. 2017 starts in July, and 2023 ends in October.",
+     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+     "layer": 131,
+     "where": "TTD_Fixed_Route > 0",
+     "dateParts": "MONTH",
+     "x": "MONTH_month",
+     "xType": "month",
+     "xLabel": "Month",
+     "y": "Total",
+     "yLabel": "Rides a month",
+     "seriesBy": "MONTH_year",
+     "seriesLabel": "Year",
+     "type": "line"
     }
    ],
    "mapLayer": {
@@ -1901,9 +1167,50 @@
   }
  },
  {
-  "MonitoringProgramID": 41,
+  "MonitoringProgramID": 67,
   "DashboardConfig": {
    "measures": [
+    {
+     "title": "Annual average nitrogen dioxide",
+     "sub": "Annual average NO2 at the Stateline station, in parts per billion, against the California annual standard.",
+     "layer": 46,
+     "where": "Indicator = 'NO2 - ANNUAL AVG.'",
+     "x": "Year",
+     "y": "Value",
+     "yName": "NO2",
+     "yLabel": "NO2 (ppb)",
+     "standard": {
+      "value": 30,
+      "label": "California standard"
+     },
+     "span": "span-6",
+     "heading": "Nitrogen dioxide (NO2)"
+    },
+    {
+     "title": "Peak 1-hour nitrogen dioxide",
+     "sub": "Highest and 98th percentile 1-hour NO2 at Stateline, in parts per billion. Choose a statistic.",
+     "layer": 46,
+     "where": "Pollutant = 'NO2' AND Indicator <> 'NO2 - ANNUAL AVG.'",
+     "x": "Year",
+     "y": "Value",
+     "yLabel": "NO2 (ppb)",
+     "pick": "Indicator",
+     "pickLabel": "Statistic",
+     "span": "span-6"
+    },
+    {
+     "title": "Daily maximum nitrogen dioxide",
+     "sub": "Daily 1-hour maximum NO2 at Stateline.",
+     "layer": 17,
+     "where": "variable LIKE 'N_2 - 1 hr max%'",
+     "x": "date",
+     "xType": "date",
+     "xLabel": "Date",
+     "y": "value",
+     "yName": "NO2",
+     "yLabel": "NO2 (ppb)",
+     "span": "span-12"
+    },
     {
      "title": "Ozone by station",
      "sub": "Yearly ozone (O3) statistic at each monitoring station, in parts per million. Some older records are in parts per billion. Choose a statistic.",
@@ -1920,11 +1227,12 @@
      "standard": {
       "field": "Threshold_Value"
      },
-     "span": "span-12"
+     "span": "span-12",
+     "heading": "Ozone (O3)"
     },
     {
      "title": "Daily ozone by station",
-     "sub": "Daily ozone (O3) values at each station from the daily monitoring record, in the units named in each statistic. Choose a statistic.",
+     "sub": "Daily maximum ozone (O3) at each monitoring station since 2017, in parts per billion. Choose the 8-hour or the 1-hour maximum.",
      "layer": 17,
      "where": "variable LIKE 'O3%'",
      "x": "date",
@@ -1932,7 +1240,7 @@
      "xLabel": "Date",
      "y": "value",
      "yName": "O3",
-     "yLabel": "O3",
+     "yLabel": "O3 (ppb)",
      "seriesBy": "id",
      "seriesLabel": "Station",
      "seriesNames": {
@@ -1945,58 +1253,44 @@
      },
      "pick": "variable",
      "pickLabel": "Statistic",
-     "span": "span-12"
-    }
-   ],
-   "sitesLayer": {
-    "layer": 16,
-    "name": "name",
-    "code": "id",
-    "active": "Active_2023",
-    "unit": "station"
-   },
-   "sitesPerYear": {
-    "layer": 46,
-    "year": "Year",
-    "site": "Site",
-    "where": "Pollutant = 'O3'",
-    "unit": "station"
-   }
-  }
- },
- {
-  "MonitoringProgramID": 42,
-  "DashboardConfig": {
-   "measures": [
+     "span": "span-12",
+     "merge": {
+      "variable": {
+       "O3 - 8 hr max (ppm)": "8-hour maximum",
+       "O3 - 1 hr max (ppm)": "1-hour maximum"
+      }
+     }
+    },
     {
-     "title": "Nitrogen dioxide by station",
-     "sub": "Yearly nitrogen dioxide (NO2) statistic at each monitoring station, in parts per billion. NO2 is the oxide of nitrogen the stations measure. Choose a statistic.",
+     "title": "Fine particulate matter by station",
+     "sub": "Yearly fine particulate matter (PM2.5) statistic at each monitoring station, in micrograms per cubic meter. Choose a statistic.",
      "layer": 46,
-     "where": "Pollutant = 'NO2'",
+     "where": "Pollutant = 'PM2.5'",
      "x": "Year",
      "y": "Value",
-     "yLabel": "NO2 (ppb)",
+     "yLabel": "PM2.5 (µg/m³)",
      "seriesBy": "Site",
      "seriesLabel": "Station",
      "pick": "Indicator",
      "pickLabel": "Statistic",
-     "pickDefault": "NO2 - ANNUAL AVG.",
+     "pickDefault": "PM2.5 - ANNUAL AVG.",
      "standard": {
       "field": "Threshold_Value"
      },
-     "span": "span-12"
+     "span": "span-12",
+     "heading": "Particulate matter 2.5 (PM2.5)"
     },
     {
-     "title": "Daily nitrogen dioxide by station",
-     "sub": "Daily nitrogen dioxide (NO2) values at each station from the daily monitoring record, in the units named in each statistic. Choose a statistic.",
+     "title": "Daily fine particulate matter by station",
+     "sub": "Daily fine particulate matter (PM2.5) at each monitoring station since 2017, in micrograms per cubic meter. The source table files 2024 under the 24-hour maximum.",
      "layer": 17,
-     "where": "variable LIKE 'NO2%' OR variable LIKE 'N02%'",
+     "where": "variable LIKE 'PM 2.5%' OR variable LIKE 'PM2.5%'",
      "x": "date",
      "xType": "date",
      "xLabel": "Date",
      "y": "value",
-     "yName": "NO2",
-     "yLabel": "NO2",
+     "yName": "PM2.5",
+     "yLabel": "PM2.5 (µg/m³)",
      "seriesBy": "id",
      "seriesLabel": "Station",
      "seriesNames": {
@@ -2009,7 +1303,115 @@
      },
      "pick": "variable",
      "pickLabel": "Statistic",
-     "span": "span-12"
+     "span": "span-12",
+     "merge": {
+      "variable": {
+       "PM 2.5 - 24 hr average (mg/m3)": "24-hour average",
+       "PM2.5 - 24 hr avg (mg/m3)": "24-hour average",
+       "PM 2.5 - 24 hr max (mg/m3)": "24-hour maximum"
+      }
+     }
+    },
+    {
+     "title": "Particulate matter by station",
+     "sub": "Yearly particulate matter (PM10) statistic at each monitoring station, in micrograms per cubic meter. Choose a statistic.",
+     "layer": 46,
+     "where": "Pollutant = 'PM10'",
+     "x": "Year",
+     "y": "Value",
+     "yLabel": "PM10 (µg/m³)",
+     "seriesBy": "Site",
+     "seriesLabel": "Station",
+     "pick": "Indicator",
+     "pickLabel": "Statistic",
+     "pickDefault": "PM10 - ANNUAL AVG.",
+     "standard": {
+      "field": "Threshold_Value"
+     },
+     "span": "span-12",
+     "heading": "Particulate matter 10 (PM10)"
+    },
+    {
+     "title": "Daily particulate matter by station",
+     "sub": "Daily particulate matter (PM10) at each monitoring station since 2017, in micrograms per cubic meter. The source table files 2024 under the 24-hour maximum.",
+     "layer": 17,
+     "where": "variable LIKE 'PM 10%' OR variable LIKE 'PM10%'",
+     "x": "date",
+     "xType": "date",
+     "xLabel": "Date",
+     "y": "value",
+     "yName": "PM10",
+     "yLabel": "PM10 (µg/m³)",
+     "seriesBy": "id",
+     "seriesLabel": "Station",
+     "seriesNames": {
+      "STL": "Stateline",
+      "TC": "Tahoe City",
+      "IV": "Incline Village",
+      "SLT": "South Lake Tahoe",
+      "BSP": "DL Bliss State Park",
+      "LTC": "Lake Tahoe Community College"
+     },
+     "pick": "variable",
+     "pickLabel": "Statistic",
+     "span": "span-12",
+     "merge": {
+      "variable": {
+       "PM 10 - 24 hr average (mg/m3)": "24-hour average",
+       "PM10 - 24 hr avg (mg/m3)": "24-hour average",
+       "PM 10 - 24 hr max (mg/m3)": "24-hour maximum"
+      }
+     }
+    },
+    {
+     "title": "Carbon monoxide by station",
+     "sub": "Yearly carbon monoxide (CO) statistic at each monitoring station, in parts per million. Choose a statistic.",
+     "layer": 46,
+     "where": "Pollutant = 'CO'",
+     "x": "Year",
+     "y": "Value",
+     "yLabel": "CO (ppm)",
+     "seriesBy": "Site",
+     "seriesLabel": "Station",
+     "pick": "Indicator",
+     "pickLabel": "Statistic",
+     "pickDefault": "CO - HIGH 8 HR",
+     "standard": {
+      "field": "Threshold_Value"
+     },
+     "span": "span-12",
+     "heading": "Carbon monoxide (CO)"
+    },
+    {
+     "title": "Daily carbon monoxide by station",
+     "sub": "Daily maximum carbon monoxide (CO) at the Stateline station since 2017, in parts per million. Choose the 8-hour or the 1-hour maximum.",
+     "layer": 17,
+     "where": "variable LIKE 'CO%'",
+     "x": "date",
+     "xType": "date",
+     "xLabel": "Date",
+     "y": "value",
+     "yName": "CO",
+     "yLabel": "CO (ppm)",
+     "seriesBy": "id",
+     "seriesLabel": "Station",
+     "seriesNames": {
+      "STL": "Stateline",
+      "TC": "Tahoe City",
+      "IV": "Incline Village",
+      "SLT": "South Lake Tahoe",
+      "BSP": "DL Bliss State Park",
+      "LTC": "Lake Tahoe Community College"
+     },
+     "pick": "variable",
+     "pickLabel": "Statistic",
+     "span": "span-12",
+     "merge": {
+      "variable": {
+       "CO - 8 hr max (ppm)": "8-hour maximum",
+       "CO - 1 hr max (ppm)": "1-hour maximum"
+      }
+     }
     },
     {
      "title": "Nitrogen oxide emissions",
@@ -2022,7 +1424,8 @@
      "standard": {
       "field": "Threshold"
      },
-     "span": "span-12"
+     "span": "span-12",
+     "heading": "Oxides of nitrogen (NOX)"
     }
    ],
    "sitesLayer": {
@@ -2036,7 +1439,7 @@
     "layer": 46,
     "year": "Year",
     "site": "Site",
-    "where": "Pollutant = 'NO2'",
+    "where": "Pollutant IN ('O3', 'PM2.5', 'PM10', 'CO', 'NO2')",
     "unit": "station"
    }
   }
@@ -2061,29 +1464,7 @@
       "field": "Threshold_Value"
      },
      "span": "span-12"
-    }
-   ],
-   "sitesLayer": {
-    "layer": 16,
-    "name": "name",
-    "code": "id",
-    "active": "Active_2023",
-    "where": "id = 'BSP'",
-    "unit": "station"
-   },
-   "sitesPerYear": {
-    "layer": 46,
-    "year": "Year",
-    "site": "Site",
-    "where": "Pollutant = 'Regional Visibility' AND Value IS NOT NULL",
-    "unit": "station"
-   }
-  }
- },
- {
-  "MonitoringProgramID": 44,
-  "DashboardConfig": {
-   "measures": [
+    },
     {
      "title": "Sub-regional visibility",
      "sub": "Three-year mean light extinction at South Lake Tahoe, in inverse megameters. Lower is clearer. Choose average (50th percentile) or worst (90th percentile) days.",
@@ -2112,142 +1493,14 @@
     "name": "name",
     "code": "id",
     "active": "Active_2023",
-    "where": "id = 'LTC'",
+    "where": "id IN ('BSP', 'LTC')",
     "unit": "station"
    },
    "sitesPerYear": {
     "layer": 46,
     "year": "Year",
     "site": "Site",
-    "where": "Pollutant = 'Sub-Regional Visibility' AND Value IS NOT NULL",
-    "unit": "station"
-   }
-  }
- },
- {
-  "MonitoringProgramID": 45,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Particulate matter by station",
-     "sub": "Yearly particulate matter (PM10) statistic at each monitoring station, in micrograms per cubic meter. Choose a statistic.",
-     "layer": 46,
-     "where": "Pollutant = 'PM10'",
-     "x": "Year",
-     "y": "Value",
-     "yLabel": "PM10 (µg/m³)",
-     "seriesBy": "Site",
-     "seriesLabel": "Station",
-     "pick": "Indicator",
-     "pickLabel": "Statistic",
-     "pickDefault": "PM10 - ANNUAL AVG.",
-     "standard": {
-      "field": "Threshold_Value"
-     },
-     "span": "span-12"
-    },
-    {
-     "title": "Daily particulate matter by station",
-     "sub": "Daily particulate matter (PM10) values at each station from the daily monitoring record, in the units named in each statistic. Choose a statistic.",
-     "layer": 17,
-     "where": "variable LIKE 'PM 10%' OR variable LIKE 'PM10%'",
-     "x": "date",
-     "xType": "date",
-     "xLabel": "Date",
-     "y": "value",
-     "yName": "PM10",
-     "yLabel": "PM10",
-     "seriesBy": "id",
-     "seriesLabel": "Station",
-     "seriesNames": {
-      "STL": "Stateline",
-      "TC": "Tahoe City",
-      "IV": "Incline Village",
-      "SLT": "South Lake Tahoe",
-      "BSP": "DL Bliss State Park",
-      "LTC": "Lake Tahoe Community College"
-     },
-     "pick": "variable",
-     "pickLabel": "Statistic",
-     "span": "span-12"
-    }
-   ],
-   "sitesLayer": {
-    "layer": 16,
-    "name": "name",
-    "code": "id",
-    "active": "Active_2023",
-    "unit": "station"
-   },
-   "sitesPerYear": {
-    "layer": 46,
-    "year": "Year",
-    "site": "Site",
-    "where": "Pollutant = 'PM10'",
-    "unit": "station"
-   }
-  }
- },
- {
-  "MonitoringProgramID": 46,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Fine particulate matter by station",
-     "sub": "Yearly fine particulate matter (PM2.5) statistic at each monitoring station, in micrograms per cubic meter. Choose a statistic.",
-     "layer": 46,
-     "where": "Pollutant = 'PM2.5'",
-     "x": "Year",
-     "y": "Value",
-     "yLabel": "PM2.5 (µg/m³)",
-     "seriesBy": "Site",
-     "seriesLabel": "Station",
-     "pick": "Indicator",
-     "pickLabel": "Statistic",
-     "pickDefault": "PM2.5 - ANNUAL AVG.",
-     "standard": {
-      "field": "Threshold_Value"
-     },
-     "span": "span-12"
-    },
-    {
-     "title": "Daily fine particulate matter by station",
-     "sub": "Daily fine particulate matter (PM2.5) values at each station from the daily monitoring record, in the units named in each statistic. Choose a statistic.",
-     "layer": 17,
-     "where": "variable LIKE 'PM 2.5%' OR variable LIKE 'PM2.5%'",
-     "x": "date",
-     "xType": "date",
-     "xLabel": "Date",
-     "y": "value",
-     "yName": "PM2.5",
-     "yLabel": "PM2.5",
-     "seriesBy": "id",
-     "seriesLabel": "Station",
-     "seriesNames": {
-      "STL": "Stateline",
-      "TC": "Tahoe City",
-      "IV": "Incline Village",
-      "SLT": "South Lake Tahoe",
-      "BSP": "DL Bliss State Park",
-      "LTC": "Lake Tahoe Community College"
-     },
-     "pick": "variable",
-     "pickLabel": "Statistic",
-     "span": "span-12"
-    }
-   ],
-   "sitesLayer": {
-    "layer": 16,
-    "name": "name",
-    "code": "id",
-    "active": "Active_2023",
-    "unit": "station"
-   },
-   "sitesPerYear": {
-    "layer": 46,
-    "year": "Year",
-    "site": "Site",
-    "where": "Pollutant = 'PM2.5'",
+    "where": "Pollutant IN ('Regional Visibility', 'Sub-Regional Visibility') AND Value IS NOT NULL",
     "unit": "station"
    }
   }
@@ -2655,450 +1908,11 @@
   }
  },
  {
-  "MonitoringProgramID": 50,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Overall condition score",
-     "sub": "SEZ assessment score by threshold evaluation year, meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('Osgood Swamp') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": "Final_Percent",
-     "stat": "avg",
-     "seriesBy": "Assessment_Unit_Name",
-     "seriesLabel": "Assessment unit",
-     "yLabel": "Score (percent)",
-     "type": "bar"
-    },
-    {
-     "title": "Vegetation indicator scores",
-     "sub": "Points out of 12 (A 12, B 9, C 6, D 3), meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('Osgood Swamp') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": [
-      {
-       "field": "VegetationVigor_Score",
-       "name": "Vegetation vigor"
-      },
-      {
-       "field": "Invasives_Scores",
-       "name": "Invasive species"
-      },
-      {
-       "field": "Conifer_Encroachment_Score",
-       "name": "Conifer encroachment"
-      }
-     ],
-     "yLabel": "Points",
-     "type": "bar",
-     "pick": "Assessment_Unit_Name",
-     "pickLabel": "Assessment unit"
-    }
-   ],
-   "mapLayer": {
-    "layer": 106,
-    "where": "Assessment_Unit_Name IN ('Osgood Swamp')",
-    "title": "SEZ assessment unit",
-    "unit": "assessment unit",
-    "unitPlural": "Assessment units",
-    "name": "Assessment_Unit_Name",
-    "colorBy": "Final_Rating",
-    "colorByLabel": "Overall rating",
-    "colors": {
-     "A": "var(--mon-chlorophyll-6)",
-     "B": "var(--mon-chlorophyll-5)",
-     "C": "var(--mon-chlorophyll-3)",
-     "D": "var(--mon-chlorophyll-2)",
-     "Not Assessed": "var(--color-content-disabled)"
-    },
-    "labels": {
-     "A": "Rating A",
-     "B": "Rating B",
-     "C": "Rating C",
-     "D": "Rating D"
-    },
-    "pick": "Threshold_Year",
-    "pickLabel": "Evaluation year",
-    "meta": [
-     {
-      "field": "SEZ_Type"
-     },
-     {
-      "field": "Acres",
-      "suffix": " acres"
-     }
-    ],
-    "fields": [
-     {
-      "field": "Final_Rating",
-      "label": "Overall rating"
-     },
-     {
-      "field": "Final_Percent",
-      "label": "Score (percent)"
-     },
-     {
-      "field": "VegetationVigor_Rating",
-      "label": "Vegetation vigor"
-     },
-     {
-      "field": "Invasive_Rating",
-      "label": "Invasive species"
-     },
-     {
-      "field": "Conifer_Encroachment_Rating",
-      "label": "Conifer encroachment"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "service": "https://maps.trpa.org/server/rest/services/DataDownloader_SoilsandHydro/MapServer",
-     "layer": 41,
-     "title": "USFS fen mapping",
-     "name": "LOCATION_N",
-     "geometry": "fill",
-     "color": "var(--mon-stevens4-1)",
-     "where": "LOCATION_N = 'Osgood Swamp'",
-     "fields": [
-      {
-       "field": "PERC_FEN",
-       "label": "Percent fen"
-      },
-      {
-       "field": "MEADOW_TYP",
-       "label": "Type"
-      },
-      {
-       "field": "DESCRIPTIO",
-       "label": "Description"
-      }
-     ]
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 51,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Overall condition score",
-     "sub": "SEZ assessment score by threshold evaluation year, meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('Hell Hole meadows - 1', 'Hell Hole Meadows - 2') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": "Final_Percent",
-     "stat": "avg",
-     "seriesBy": "Assessment_Unit_Name",
-     "seriesLabel": "Assessment unit",
-     "yLabel": "Score (percent)",
-     "type": "bar"
-    },
-    {
-     "title": "Vegetation indicator scores",
-     "sub": "Points out of 12 (A 12, B 9, C 6, D 3), meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('Hell Hole meadows - 1', 'Hell Hole Meadows - 2') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": [
-      {
-       "field": "VegetationVigor_Score",
-       "name": "Vegetation vigor"
-      },
-      {
-       "field": "Invasives_Scores",
-       "name": "Invasive species"
-      },
-      {
-       "field": "Conifer_Encroachment_Score",
-       "name": "Conifer encroachment"
-      }
-     ],
-     "yLabel": "Points",
-     "type": "bar",
-     "pick": "Assessment_Unit_Name",
-     "pickLabel": "Assessment unit"
-    }
-   ],
-   "mapLayer": {
-    "layer": 106,
-    "where": "Assessment_Unit_Name IN ('Hell Hole meadows - 1', 'Hell Hole Meadows - 2')",
-    "title": "SEZ assessment unit",
-    "unit": "assessment unit",
-    "unitPlural": "Assessment units",
-    "name": "Assessment_Unit_Name",
-    "colorBy": "Final_Rating",
-    "colorByLabel": "Overall rating",
-    "colors": {
-     "A": "var(--mon-chlorophyll-6)",
-     "B": "var(--mon-chlorophyll-5)",
-     "C": "var(--mon-chlorophyll-3)",
-     "D": "var(--mon-chlorophyll-2)",
-     "Not Assessed": "var(--color-content-disabled)"
-    },
-    "labels": {
-     "A": "Rating A",
-     "B": "Rating B",
-     "C": "Rating C",
-     "D": "Rating D"
-    },
-    "pick": "Threshold_Year",
-    "pickLabel": "Evaluation year",
-    "meta": [
-     {
-      "field": "SEZ_Type"
-     },
-     {
-      "field": "Acres",
-      "suffix": " acres"
-     }
-    ],
-    "fields": [
-     {
-      "field": "Final_Rating",
-      "label": "Overall rating"
-     },
-     {
-      "field": "Final_Percent",
-      "label": "Score (percent)"
-     },
-     {
-      "field": "VegetationVigor_Rating",
-      "label": "Vegetation vigor"
-     },
-     {
-      "field": "Invasive_Rating",
-      "label": "Invasive species"
-     },
-     {
-      "field": "Conifer_Encroachment_Rating",
-      "label": "Conifer encroachment"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "service": "https://maps.trpa.org/server/rest/services/DataDownloader_SoilsandHydro/MapServer",
-     "layer": 41,
-     "title": "USFS fen mapping",
-     "name": "LOCATION_N",
-     "geometry": "fill",
-     "color": "var(--mon-stevens4-1)",
-     "where": "LOCATION_N LIKE '%Hell Hole%'",
-     "fields": [
-      {
-       "field": "PERC_FEN",
-       "label": "Percent fen"
-      },
-      {
-       "field": "MEADOW_TYP",
-       "label": "Type"
-      },
-      {
-       "field": "DESCRIPTIO",
-       "label": "Description"
-      }
-     ]
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 52,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Overall condition score",
-     "sub": "SEZ assessment score by threshold evaluation year, meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('Grass Lake meadow') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": "Final_Percent",
-     "stat": "avg",
-     "seriesBy": "Assessment_Unit_Name",
-     "seriesLabel": "Assessment unit",
-     "yLabel": "Score (percent)",
-     "type": "bar"
-    },
-    {
-     "title": "Vegetation indicator scores",
-     "sub": "Points out of 12 (A 12, B 9, C 6, D 3), meadow units.",
-     "layer": 106,
-     "where": "Assessment_Unit_Name IN ('Grass Lake meadow') AND SEZ_Type LIKE '%Meadow%'",
-     "x": "Threshold_Year",
-     "xType": "category",
-     "xLabel": "Evaluation year",
-     "y": [
-      {
-       "field": "VegetationVigor_Score",
-       "name": "Vegetation vigor"
-      },
-      {
-       "field": "Invasives_Scores",
-       "name": "Invasive species"
-      },
-      {
-       "field": "Conifer_Encroachment_Score",
-       "name": "Conifer encroachment"
-      }
-     ],
-     "yLabel": "Points",
-     "type": "bar",
-     "pick": "Assessment_Unit_Name",
-     "pickLabel": "Assessment unit"
-    },
-    {
-     "title": "Moss cover classes",
-     "sub": "Hectares of Meesia and Sphagnum moss cover by class, USFS fen monitoring. Approximate: read from the published chart image.",
-     "json": "data/threshold-evaluation/grass-lake-fen-cover.json",
-     "sourceHref": "https://thresholds.laketahoeinfo.org/ThresholdIndicator/Detail/95",
-     "sourceLabel": "Threshold Dashboard chart (image)",
-     "x": "Cover class",
-     "xType": "category",
-     "xLabel": "Cover class",
-     "y": "Hectares",
-     "seriesBy": "Year",
-     "seriesLabel": "Year",
-     "yLabel": "Hectares",
-     "type": "bar",
-     "span": "span-12"
-    }
-   ],
-   "mapLayer": {
-    "layer": 106,
-    "where": "Assessment_Unit_Name IN ('Grass Lake meadow')",
-    "title": "SEZ assessment unit",
-    "unit": "assessment unit",
-    "unitPlural": "Assessment units",
-    "name": "Assessment_Unit_Name",
-    "colorBy": "Final_Rating",
-    "colorByLabel": "Overall rating",
-    "colors": {
-     "A": "var(--mon-chlorophyll-6)",
-     "B": "var(--mon-chlorophyll-5)",
-     "C": "var(--mon-chlorophyll-3)",
-     "D": "var(--mon-chlorophyll-2)",
-     "Not Assessed": "var(--color-content-disabled)"
-    },
-    "labels": {
-     "A": "Rating A",
-     "B": "Rating B",
-     "C": "Rating C",
-     "D": "Rating D"
-    },
-    "pick": "Threshold_Year",
-    "pickLabel": "Evaluation year",
-    "meta": [
-     {
-      "field": "SEZ_Type"
-     },
-     {
-      "field": "Acres",
-      "suffix": " acres"
-     }
-    ],
-    "fields": [
-     {
-      "field": "Final_Rating",
-      "label": "Overall rating"
-     },
-     {
-      "field": "Final_Percent",
-      "label": "Score (percent)"
-     },
-     {
-      "field": "VegetationVigor_Rating",
-      "label": "Vegetation vigor"
-     },
-     {
-      "field": "Invasive_Rating",
-      "label": "Invasive species"
-     },
-     {
-      "field": "Conifer_Encroachment_Rating",
-      "label": "Conifer encroachment"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "service": "https://maps.trpa.org/server/rest/services/DataDownloader_SoilsandHydro/MapServer",
-     "layer": 41,
-     "title": "USFS fen mapping",
-     "name": "LOCATION_N",
-     "geometry": "fill",
-     "color": "var(--mon-stevens4-1)",
-     "where": "LOCATION_N = 'Grass Lake'",
-     "fields": [
-      {
-       "field": "PERC_FEN",
-       "label": "Percent fen"
-      },
-      {
-       "field": "MEADOW_TYP",
-       "label": "Type"
-      },
-      {
-       "field": "DESCRIPTIO",
-       "label": "Description"
-      }
-     ]
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 53,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Species richness on the Freel Peak summits",
-     "sub": "Plant species recorded in the GLORIA summit plots in each survey year. Read from the published chart.",
-     "json": "data/threshold-evaluation/freel-peak-species-richness.json",
-     "sourceHref": "https://thresholds.laketahoeinfo.org/ThresholdIndicator/Detail/97",
-     "sourceLabel": "Threshold Dashboard chart (image)",
-     "x": "Year",
-     "y": "Species",
-     "seriesBy": "Summit",
-     "seriesLabel": "Summit",
-     "yLabel": "Species",
-     "zero": false,
-     "span": "span-12"
-    }
-   ]
-  }
- },
- {
   "MonitoringProgramID": 54,
   "DashboardConfig": {
    "measures": [
     {
-     "title": "Subpopulations over time",
+     "title": "Tahoe draba subpopulations over time",
      "sub": "Known Tahoe draba subpopulations in each survey year, with the threshold minimum, 2023 Threshold Evaluation.",
      "json": "data/threshold-evaluation/tahoe-draba-subpopulations.json",
      "sourceHref": "https://trpa-agency.github.io/ThresholdEvaluation/2023/Vegetation/Chart/Final/Vegetation_TahoeDraba.html",
@@ -3111,96 +1925,27 @@
      "standard": {
       "field": "Threshold"
      },
+     "span": "span-12",
+     "heading": "Rare plants"
+    },
+    {
+     "title": "Cup Lake draba subpopulations over time",
+     "sub": "Known Cup Lake draba subpopulations in each survey year, with the threshold minimum, 2023 Threshold Evaluation.",
+     "json": "data/threshold-evaluation/cup-lake-draba-subpopulations.json",
+     "sourceHref": "https://trpa-agency.github.io/ThresholdEvaluation/2023/Vegetation/Chart/Final/Vegetation_CupDraba.html",
+     "sourceLabel": "2023 Threshold Evaluation",
+     "x": "Year",
+     "y": "Subpopulations",
+     "yName": "Subpopulations",
+     "yLabel": "Subpopulations",
+     "type": "bar",
+     "standard": {
+      "field": "Threshold"
+     },
      "span": "span-12"
     },
     {
-     "title": "Subpopulation sites by population",
-     "sub": "Mapped Tahoe draba subpopulation sites in each population, with the threshold minimum.",
-     "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
-     "layer": 1,
-     "where": "USDA_Code = 'DRASA2'",
-     "x": "EOName",
-     "xType": "category",
-     "xLabel": "Population",
-     "y": "OBJECTID",
-     "stat": "count",
-     "yName": "Subpopulation sites",
-     "yLabel": "Subpopulation sites",
-     "type": "bar"
-    },
-    {
-     "title": "Plants by population",
-     "sub": "Plants counted or estimated at the last survey of each site (USFS, through 2018).",
-     "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
-     "layer": 1,
-     "where": "USDA_Code = 'DRASA2'",
-     "x": "EOName",
-     "xType": "category",
-     "xLabel": "Population",
-     "y": "PlantCount",
-     "stat": "sum",
-     "yName": "Plants",
-     "yLabel": "Plants",
-     "type": "bar"
-    }
-   ],
-   "mapLayer": {
-    "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
-    "layer": 1,
-    "where": "USDA_Code = 'DRASA2'",
-    "title": "Tahoe draba subpopulations",
-    "unit": "subpopulation",
-    "unitPlural": "Subpopulations",
-    "name": "SITE_ID_FS",
-    "countAsSites": false,
-    "colorBy": "EOName",
-    "colorByLabel": "Population",
-    "colors": {
-     "Freel Peak": "var(--mon-stevens4-1)",
-     "Heavenly": "var(--mon-stevens4-2)",
-     "Hell Hole": "var(--mon-stevens4-3)",
-     "Relay Peak": "var(--mon-stevens4-4)"
-    },
-    "meta": [
-     {
-      "field": "EOName"
-     },
-     {
-      "field": "PlantCount",
-      "suffix": " plants"
-     }
-    ],
-    "fields": [
-     {
-      "field": "EOName",
-      "label": "Population"
-     },
-     {
-      "field": "PlantCount",
-      "label": "Plants"
-     },
-     {
-      "field": "CountType",
-      "label": "Count type"
-     },
-     {
-      "field": "SurveyLast",
-      "label": "Last survey"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres"
-     }
-    ]
-   }
-  }
- },
- {
-  "MonitoringProgramID": 55,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Subpopulations over time",
+     "title": "Long-petaled lewisia subpopulations over time",
      "sub": "Known long-petaled lewisia subpopulations in each survey year, with the threshold minimum, 2023 Threshold Evaluation.",
      "json": "data/threshold-evaluation/long-petaled-lewisia-subpopulations.json",
      "sourceHref": "https://trpa-agency.github.io/ThresholdEvaluation/2023/Vegetation/Chart/Final/Vegetation_Lewisia.html",
@@ -3217,10 +1962,10 @@
     },
     {
      "title": "Subpopulation sites by population",
-     "sub": "Mapped long-petaled lewisia subpopulation sites in each population, with the threshold minimum.",
+     "sub": "Mapped subpopulation sites in each population of the chosen plant.",
      "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
      "layer": 1,
-     "where": "USDA_Code = 'LELO2'",
+     "where": "USDA_Code IN ('DRASA2', 'DRASM', 'ARRID', 'LELO2')",
      "x": "EOName",
      "xType": "category",
      "xLabel": "Population",
@@ -3228,117 +1973,24 @@
      "stat": "count",
      "yName": "Subpopulation sites",
      "yLabel": "Subpopulation sites",
-     "type": "bar"
-    },
-    {
-     "title": "Plants by population",
-     "sub": "Plants counted or estimated at the last survey of each site (USFS, through 2018).",
-     "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
-     "layer": 1,
-     "where": "USDA_Code = 'LELO2'",
-     "x": "EOName",
-     "xType": "category",
-     "xLabel": "Population",
-     "y": "PlantCount",
-     "stat": "sum",
-     "yName": "Plants",
-     "yLabel": "Plants",
-     "type": "bar"
-    }
-   ],
-   "mapLayer": {
-    "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
-    "layer": 1,
-    "where": "USDA_Code = 'LELO2'",
-    "title": "Long-petaled lewisia subpopulations",
-    "unit": "subpopulation",
-    "unitPlural": "Subpopulations",
-    "name": "SITE_ID_FS",
-    "countAsSites": false,
-    "colorBy": "EOName",
-    "colorByLabel": "Population",
-    "colors": {
-     "Azure Lake": "var(--mon-stevens9-1)",
-     "Dicks Peak": "var(--mon-stevens9-2)",
-     "Jacks Peak": "var(--mon-stevens9-3)",
-     "Ralston Peak": "var(--mon-stevens9-4)",
-     "Triangle Lake": "var(--mon-stevens9-5)"
-    },
-    "meta": [
-     {
-      "field": "EOName"
-     },
-     {
-      "field": "PlantCount",
-      "suffix": " plants"
-     }
-    ],
-    "fields": [
-     {
-      "field": "EOName",
-      "label": "Population"
-     },
-     {
-      "field": "PlantCount",
-      "label": "Plants"
-     },
-     {
-      "field": "CountType",
-      "label": "Count type"
-     },
-     {
-      "field": "SurveyLast",
-      "label": "Last survey"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres"
-     }
-    ]
-   }
-  }
- },
- {
-  "MonitoringProgramID": 56,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Subpopulations over time",
-     "sub": "Known Cup Lake draba subpopulations in each survey year, with the threshold minimum, 2023 Threshold Evaluation.",
-     "json": "data/threshold-evaluation/cup-lake-draba-subpopulations.json",
-     "sourceHref": "https://trpa-agency.github.io/ThresholdEvaluation/2023/Vegetation/Chart/Final/Vegetation_CupDraba.html",
-     "sourceLabel": "2023 Threshold Evaluation",
-     "x": "Year",
-     "y": "Subpopulations",
-     "yName": "Subpopulations",
-     "yLabel": "Subpopulations",
      "type": "bar",
-     "standard": {
-      "field": "Threshold"
-     },
-     "span": "span-12"
-    },
-    {
-     "title": "Subpopulation sites by population",
-     "sub": "Mapped Cup Lake draba subpopulation sites in each population, with the threshold minimum.",
-     "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
-     "layer": 1,
-     "where": "USDA_Code = 'DRASM'",
-     "x": "EOName",
-     "xType": "category",
-     "xLabel": "Population",
-     "y": "OBJECTID",
-     "stat": "count",
-     "yName": "Subpopulation sites",
-     "yLabel": "Subpopulation sites",
-     "type": "bar"
+     "pick": "USDA_Code",
+     "pickLabel": "Plant",
+     "merge": {
+      "USDA_Code": {
+       "DRASA2": "Tahoe draba",
+       "DRASM": "Cup Lake draba",
+       "ARRID": "Galena Creek rockcress",
+       "LELO2": "Long-petaled lewisia"
+      }
+     }
     },
     {
      "title": "Plants by population",
-     "sub": "Plants counted or estimated at the last survey of each site (USFS, through 2018).",
+     "sub": "Plants counted or estimated at the last survey of each site of the chosen plant (USFS, through 2018).",
      "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
      "layer": 1,
-     "where": "USDA_Code = 'DRASM'",
+     "where": "USDA_Code IN ('DRASA2', 'DRASM', 'ARRID', 'LELO2')",
      "x": "EOName",
      "xType": "category",
      "xLabel": "Population",
@@ -3346,215 +1998,284 @@
      "stat": "sum",
      "yName": "Plants",
      "yLabel": "Plants",
-     "type": "bar"
-    }
-   ],
-   "mapLayer": {
-    "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
-    "layer": 1,
-    "where": "USDA_Code = 'DRASM'",
-    "title": "Cup Lake draba subpopulations",
-    "unit": "subpopulation",
-    "unitPlural": "Subpopulations",
-    "name": "SITE_ID_FS",
-    "countAsSites": false,
-    "colorBy": "EOName",
-    "colorByLabel": "Population",
-    "colors": {
-     "Saucer Lake": "var(--mon-stevens4-1)"
-    },
-    "meta": [
-     {
-      "field": "EOName"
-     },
-     {
-      "field": "PlantCount",
-      "suffix": " plants"
+     "type": "bar",
+     "pick": "USDA_Code",
+     "pickLabel": "Plant",
+     "merge": {
+      "USDA_Code": {
+       "DRASA2": "Tahoe draba",
+       "DRASM": "Cup Lake draba",
+       "ARRID": "Galena Creek rockcress",
+       "LELO2": "Long-petaled lewisia"
+      }
      }
-    ],
-    "fields": [
-     {
-      "field": "EOName",
-      "label": "Population"
-     },
-     {
-      "field": "PlantCount",
-      "label": "Plants"
-     },
-     {
-      "field": "CountType",
-      "label": "Count type"
-     },
-     {
-      "field": "SurveyLast",
-      "label": "Last survey"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres"
-     }
-    ]
-   }
-  }
- },
- {
-  "MonitoringProgramID": 57,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Subpopulation sites by population",
-     "sub": "Mapped Galena Creek rockcress subpopulation sites in each population, with the threshold minimum.",
-     "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
-     "layer": 1,
-     "where": "USDA_Code = 'ARRID'",
-     "x": "EOName",
-     "xType": "category",
-     "xLabel": "Population",
-     "y": "OBJECTID",
-     "stat": "count",
-     "yName": "Subpopulation sites",
-     "yLabel": "Subpopulation sites",
-     "type": "bar"
     },
     {
-     "title": "Plants by population",
-     "sub": "Plants counted or estimated at the last survey of each site (USFS, through 2018).",
-     "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
-     "layer": 1,
-     "where": "USDA_Code = 'ARRID'",
-     "x": "EOName",
-     "xType": "category",
-     "xLabel": "Population",
-     "y": "PlantCount",
-     "stat": "sum",
-     "yName": "Plants",
-     "yLabel": "Plants",
-     "type": "bar"
-    }
-   ],
-   "mapLayer": {
-    "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
-    "layer": 1,
-    "where": "USDA_Code = 'ARRID'",
-    "title": "Galena Creek rockcress subpopulations",
-    "unit": "subpopulation",
-    "unitPlural": "Subpopulations",
-    "name": "SITE_ID_FS",
-    "countAsSites": false,
-    "colorBy": "EOName",
-    "colorByLabel": "Population",
-    "colors": {
-     "Incline": "var(--mon-stevens4-1)",
-     "Martis": "var(--mon-stevens4-2)"
+     "title": "Species richness on the Freel Peak summits",
+     "sub": "Plant species recorded in the GLORIA summit plots in each survey year. Read from the published chart.",
+     "json": "data/threshold-evaluation/freel-peak-species-richness.json",
+     "sourceHref": "https://thresholds.laketahoeinfo.org/ThresholdIndicator/Detail/97",
+     "sourceLabel": "Threshold Dashboard chart (image)",
+     "x": "Year",
+     "y": "Species",
+     "seriesBy": "Summit",
+     "seriesLabel": "Summit",
+     "yLabel": "Species",
+     "zero": false,
+     "span": "span-12",
+     "heading": "Plant communities"
     },
-    "meta": [
-     {
-      "field": "EOName"
-     },
-     {
-      "field": "PlantCount",
-      "suffix": " plants"
-     }
-    ],
-    "fields": [
-     {
-      "field": "EOName",
-      "label": "Population"
-     },
-     {
-      "field": "PlantCount",
-      "label": "Plants"
-     },
-     {
-      "field": "CountType",
-      "label": "Count type"
-     },
-     {
-      "field": "SurveyLast",
-      "label": "Last survey"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres"
-     }
-    ]
-   }
-  }
- },
- {
-  "MonitoringProgramID": 58,
-  "DashboardConfig": {
-   "measures": [
     {
-     "title": "Seral stage by elevation zone",
-     "sub": "Percent of undisturbed vegetation in each seral stage, across all forest and in each elevation zone, 2023 Threshold Evaluation.",
-     "json": "data/threshold-evaluation/seral-stage-by-zone.json",
-     "sourceHref": "https://trpa-agency.github.io/ThresholdEvaluation/2023/Vegetation/Chart/Final/Vegetation_SeralStage.html",
-     "sourceLabel": "2023 Threshold Evaluation",
-     "x": "Zone",
+     "title": "Deepwater plants by depth",
+     "sub": "Percent of lakebed samples with macrophytes, by depth, 1962 to 1963 against 2008 to 2009. Approximate: read from the published chart image.",
+     "json": "data/threshold-evaluation/deep-water-plants.json",
+     "sourceHref": "https://thresholds.laketahoeinfo.org/ThresholdIndicator/Detail/94",
+     "sourceLabel": "Threshold Dashboard chart (image)",
+     "x": "Depth (m)",
      "xType": "category",
-     "xLabel": "Zone",
+     "xLabel": "Depth (m)",
      "xOrder": [
-      "All forest",
-      "Montane",
-      "Upper montane",
-      "Subalpine"
+      "11-20",
+      "21-30",
+      "31-40",
+      "41-50",
+      "51-60",
+      "61-70",
+      "71-80",
+      "81-90",
+      "91-100",
+      "101-110",
+      "121-130",
+      "131-140",
+      "151-160",
+      "251-300"
      ],
      "y": "Percent",
-     "seriesBy": "Seral stage",
-     "seriesLabel": "Seral stage",
-     "seriesOrder": [
-      "Early Seral",
-      "Mid Seral",
-      "Late Seral",
-      "Not Classified",
-      "Not classified"
+     "seriesBy": "Period",
+     "seriesLabel": "Survey",
+     "yLabel": "Samples with plants (percent)",
+     "type": "bar",
+     "span": "span-12"
+    },
+    {
+     "title": "Overall condition score",
+     "sub": "SEZ assessment score by threshold evaluation year, meadow units.",
+     "layer": 106,
+     "where": "(Assessment_Unit_Name IN ('Grass Lake meadow') AND SEZ_Type LIKE '%Meadow%') OR (Assessment_Unit_Name IN ('Hell Hole meadows - 1', 'Hell Hole Meadows - 2') AND SEZ_Type LIKE '%Meadow%') OR (Assessment_Unit_Name IN ('Osgood Swamp') AND SEZ_Type LIKE '%Meadow%') OR (Assessment_Unit_Name IN ('Pope marsh meadow') AND SEZ_Type LIKE '%Meadow%') OR (Assessment_Unit_Name IN ('Taylor Creek marsh') AND SEZ_Type LIKE '%Meadow%') OR (Assessment_Unit_Name IN ('UTR marsh - Trout Creek side', 'UTR Marsh - UTR side') AND SEZ_Type LIKE '%Meadow%')",
+     "x": "Threshold_Year",
+     "xType": "category",
+     "xLabel": "Evaluation year",
+     "y": "Final_Percent",
+     "stat": "avg",
+     "seriesBy": "Assessment_Unit_Name",
+     "seriesLabel": "Assessment unit",
+     "yLabel": "Score (percent)",
+     "type": "bar",
+     "heading": "Fens, marshes, and swamps"
+    },
+    {
+     "title": "Vegetation indicator scores",
+     "sub": "Points out of 12 (A 12, B 9, C 6, D 3), meadow units.",
+     "layer": 106,
+     "where": "(Assessment_Unit_Name IN ('Grass Lake meadow') AND SEZ_Type LIKE '%Meadow%') OR (Assessment_Unit_Name IN ('Hell Hole meadows - 1', 'Hell Hole Meadows - 2') AND SEZ_Type LIKE '%Meadow%') OR (Assessment_Unit_Name IN ('Osgood Swamp') AND SEZ_Type LIKE '%Meadow%') OR (Assessment_Unit_Name IN ('Pope marsh meadow') AND SEZ_Type LIKE '%Meadow%') OR (Assessment_Unit_Name IN ('Taylor Creek marsh') AND SEZ_Type LIKE '%Meadow%') OR (Assessment_Unit_Name IN ('UTR marsh - Trout Creek side', 'UTR Marsh - UTR side') AND SEZ_Type LIKE '%Meadow%')",
+     "x": "Threshold_Year",
+     "xType": "category",
+     "xLabel": "Evaluation year",
+     "y": [
+      {
+       "field": "VegetationVigor_Score",
+       "name": "Vegetation vigor"
+      },
+      {
+       "field": "Invasives_Scores",
+       "name": "Invasive species"
+      },
+      {
+       "field": "Conifer_Encroachment_Score",
+       "name": "Conifer encroachment"
+      }
      ],
-     "seriesColors": {
-      "Early Seral": "var(--mon-greens-1)",
-      "Mid Seral": "var(--mon-greens-3)",
-      "Late Seral": "var(--mon-greens-6)",
-      "Not Classified": "var(--color-content-disabled)"
-     },
-     "yLabel": "Percent of undisturbed vegetation",
-     "type": "stacked",
+     "yLabel": "Points",
+     "type": "bar",
+     "pick": "Assessment_Unit_Name",
+     "pickLabel": "Assessment unit"
+    },
+    {
+     "title": "Grass Lake moss cover classes",
+     "sub": "Hectares of Meesia and Sphagnum moss cover by class, USFS fen monitoring. Approximate: read from the published chart image.",
+     "json": "data/threshold-evaluation/grass-lake-fen-cover.json",
+     "sourceHref": "https://thresholds.laketahoeinfo.org/ThresholdIndicator/Detail/95",
+     "sourceLabel": "Threshold Dashboard chart (image)",
+     "x": "Cover class",
+     "xType": "category",
+     "xLabel": "Cover class",
+     "y": "Hectares",
+     "seriesBy": "Year",
+     "seriesLabel": "Year",
+     "yLabel": "Hectares",
+     "type": "bar",
      "span": "span-12"
     }
    ],
    "mapLayer": {
-    "service": "https://maps.trpa.org/server/rest/services/Vegetation_Late_Seral/MapServer",
-    "layer": 0,
-    "title": "Late seral forest (2010)",
-    "unit": "stand",
-    "unitPlural": "Stands",
-    "name": "TRPA_VegType",
-    "list": false,
+    "service": "https://maps.trpa.org/server/rest/services/Vegetation/MapServer",
+    "layer": 1,
+    "where": "USDA_Code IN ('DRASA2', 'DRASM', 'ARRID', 'LELO2')",
+    "title": "Rare plant subpopulations",
+    "unit": "subpopulation",
+    "unitPlural": "Subpopulations",
+    "name": "SITE_ID_FS",
     "countAsSites": false,
-    "colorBy": "SeralStage",
-    "colorByLabel": "Seral stage",
+    "colorBy": "USDA_Code",
+    "colorByLabel": "Plant",
     "colors": {
-     "Late Seral Open": "var(--mon-greens-4)",
-     "Late Seral Closed": "var(--mon-greens-6)"
+     "DRASA2": "var(--mon-stevens4-1)",
+     "DRASM": "var(--mon-stevens4-2)",
+     "ARRID": "var(--mon-stevens4-3)",
+     "LELO2": "var(--mon-stevens4-4)"
     },
+    "meta": [
+     {
+      "field": "EOName"
+     },
+     {
+      "field": "PlantCount",
+      "suffix": " plants"
+     }
+    ],
     "fields": [
      {
-      "field": "TRPA_VegType",
-      "label": "Vegetation type"
+      "field": "EOName",
+      "label": "Population"
      },
      {
-      "field": "SeralStage",
-      "label": "Seral stage"
+      "field": "PlantCount",
+      "label": "Plants"
      },
      {
-      "field": "QMD",
-      "label": "Quadratic mean diameter (in.)"
+      "field": "CountType",
+      "label": "Count type"
+     },
+     {
+      "field": "SurveyLast",
+      "label": "Last survey"
      },
      {
       "field": "Acres",
       "label": "Acres"
      }
-    ]
-   }
+    ],
+    "labels": {
+     "DRASA2": "Tahoe draba",
+     "DRASM": "Cup Lake draba",
+     "ARRID": "Galena Creek rockcress",
+     "LELO2": "Long-petaled lewisia"
+    }
+   },
+   "moreMaps": [
+    {
+     "title": "Fen, marsh, and swamp assessment units",
+     "mapLayer": {
+      "layer": 106,
+      "where": "(Assessment_Unit_Name IN ('Grass Lake meadow')) OR (Assessment_Unit_Name IN ('Hell Hole meadows - 1', 'Hell Hole Meadows - 2')) OR (Assessment_Unit_Name IN ('Osgood Swamp')) OR (Assessment_Unit_Name IN ('Pope marsh meadow')) OR (Assessment_Unit_Name IN ('Taylor Creek marsh')) OR (Assessment_Unit_Name IN ('UTR marsh - Trout Creek side', 'UTR Marsh - UTR side'))",
+      "title": "Fen, marsh, and swamp assessment units",
+      "unit": "assessment unit",
+      "unitPlural": "Assessment units",
+      "name": "Assessment_Unit_Name",
+      "colorBy": "Final_Rating",
+      "colorByLabel": "Overall rating",
+      "colors": {
+       "A": "var(--mon-chlorophyll-6)",
+       "B": "var(--mon-chlorophyll-5)",
+       "C": "var(--mon-chlorophyll-3)",
+       "D": "var(--mon-chlorophyll-2)",
+       "Not Assessed": "var(--color-content-disabled)"
+      },
+      "labels": {
+       "A": "Rating A",
+       "B": "Rating B",
+       "C": "Rating C",
+       "D": "Rating D"
+      },
+      "pick": "Threshold_Year",
+      "pickLabel": "Evaluation year",
+      "meta": [
+       {
+        "field": "SEZ_Type"
+       },
+       {
+        "field": "Acres",
+        "suffix": " acres"
+       }
+      ],
+      "fields": [
+       {
+        "field": "Final_Rating",
+        "label": "Overall rating"
+       },
+       {
+        "field": "Final_Percent",
+        "label": "Score (percent)"
+       },
+       {
+        "field": "VegetationVigor_Rating",
+        "label": "Vegetation vigor"
+       },
+       {
+        "field": "Invasive_Rating",
+        "label": "Invasive species"
+       },
+       {
+        "field": "Conifer_Encroachment_Rating",
+        "label": "Conifer encroachment"
+       },
+       {
+        "field": "Acres",
+        "label": "Acres"
+       }
+      ]
+     },
+     "overlays": [
+      {
+       "service": "https://maps.trpa.org/server/rest/services/DataDownloader_SoilsandHydro/MapServer",
+       "layer": 41,
+       "title": "USFS fen mapping",
+       "name": "LOCATION_N",
+       "geometry": "fill",
+       "color": "var(--mon-stevens4-1)",
+       "where": "(LOCATION_N = 'Grass Lake') OR (LOCATION_N LIKE '%Hell Hole%') OR (LOCATION_N = 'Osgood Swamp')",
+       "fields": [
+        {
+         "field": "PERC_FEN",
+         "label": "Percent fen"
+        },
+        {
+         "field": "MEADOW_TYP",
+         "label": "Type"
+        },
+        {
+         "field": "DESCRIPTIO",
+         "label": "Description"
+        }
+       ]
+      },
+      {
+       "layer": 42,
+       "title": "Aquatic vegetation survey zones",
+       "name": "Location_1",
+       "geometry": "fill",
+       "color": "var(--mon-stevens4-3)",
+       "where": "(Location_1 = 'Pope Marsh') OR (Location_1 = 'Taylor Creek Marsh') OR (Location_1 LIKE 'Upper Truckee Marsh%')",
+       "fields": [
+        {
+         "field": "Strata",
+         "label": "Stratum"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  },
  {
@@ -3969,7 +2690,8 @@
       "Both": "All trend sites",
       "A": "Panel A",
       "B": "Panel B"
-     }
+     },
+     "heading": "Bioassessment sites"
     },
     {
      "title": "Streams by condition class",
@@ -4022,6 +2744,21 @@
      "pick": "SITE_NAME",
      "pickLabel": "Site",
      "span": "span-12"
+    },
+    {
+     "title": "Stream miles by rating",
+     "sub": "Miles of stream in each habitat condition rating, by rating year.",
+     "layer": 32,
+     "x": "Final_Rating",
+     "xType": "category",
+     "xLabel": "Rating",
+     "y": "Stream_Miles",
+     "stat": "sum",
+     "yLabel": "Stream miles",
+     "type": "bar",
+     "seriesBy": "Rating_Year",
+     "seriesLabel": "Rating year",
+     "heading": "Stream reaches"
     }
    ],
    "sitesLayer": {
@@ -4035,6 +2772,52 @@
     "year": "YEAR_OF_COUNT",
     "site": "SITE_NAME"
    },
+   "moreMaps": [
+    {
+     "mapLayer": {
+      "layer": 32,
+      "title": "Stream habitat condition",
+      "unit": "stream reach",
+      "unitPlural": "Stream reaches",
+      "name": "Assessment",
+      "colorBy": "Final_Rating",
+      "colorByLabel": "Rating",
+      "colors": {
+       "A": "var(--mon-chlorophyll-6)",
+       "B": "var(--mon-chlorophyll-5)",
+       "C": "var(--mon-chlorophyll-3)",
+       "D": "var(--mon-chlorophyll-2)",
+       "Not Assessed": "var(--color-content-disabled)"
+      },
+      "pick": "Rating_Year",
+      "pickLabel": "Rating year",
+      "meta": [
+       {
+        "field": "Stream_Miles",
+        "suffix": " miles"
+       }
+      ],
+      "fields": [
+       {
+        "field": "Final_Rating",
+        "label": "Rating"
+       },
+       {
+        "field": "Stream_Condition",
+        "label": "Condition"
+       },
+       {
+        "field": "Stream_Miles",
+        "label": "Miles"
+       },
+       {
+        "field": "Ownership",
+        "label": "Owner"
+       }
+      ]
+     }
+    }
+   ],
    "siteProfile": {
     "record": {
      "year": "YEAR_OF_COUNT",
@@ -4638,6 +3421,33 @@
      "yLabel": "Secchi depth (m)",
      "zero": false,
      "span": "span-12"
+    },
+    {
+     "title": "Vertical extinction coefficient",
+     "sub": "Annual average light extinction at the Lake Tahoe Index Station, per meter, with one standard deviation above and below. Higher values mean less clear water.",
+     "layer": 89,
+     "x": "Year",
+     "y": [
+      {
+       "field": "Annual_Average",
+       "name": "Annual average"
+      },
+      {
+       "field": "sd_plus1",
+       "name": "Plus one standard deviation"
+      },
+      {
+       "field": "sd_minus1",
+       "name": "Minus one standard deviation"
+      }
+     ],
+     "yLabel": "VEC (1/m)",
+     "standard": {
+      "field": "State_Standard",
+      "label": "State standard"
+     },
+     "zero": false,
+     "span": "span-12"
     }
    ],
    "sitesLayer": {
@@ -4664,71 +3474,166 @@
      "y": "VMT",
      "yName": "VMT",
      "yLabel": "Vehicle miles traveled",
-     "span": "span-12"
+     "span": "span-12",
+     "heading": "Vehicle miles traveled"
+    },
+    {
+     "title": "Mode share in TRPA travel surveys",
+     "sub": "Share of survey responses by way of traveling. Choose summer or winter surveys.",
+     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+     "layer": 136,
+     "where": "Source = 'Survey'",
+     "x": "Year",
+     "xType": "category",
+     "xLabel": "Survey year",
+     "seriesBy": "Mode",
+     "seriesLabel": "Travel",
+     "seriesOrder": [
+      "Car_Truck_Van",
+      "Walk",
+      "Bicycle",
+      "Public Transit",
+      "Others"
+     ],
+     "seriesNames": {
+      "Car_Truck_Van": "Car, truck, or van",
+      "Walk": "Walking",
+      "Bicycle": "Bicycle",
+      "Public Transit": "Public transit",
+      "Others": "Other"
+     },
+     "seriesColors": {
+      "Car_Truck_Van": "var(--color-background-dataviz-categorical-1)",
+      "Walk": "var(--color-background-dataviz-categorical-2)",
+      "Bicycle": "var(--color-background-dataviz-categorical-3)",
+      "Public Transit": "var(--color-background-dataviz-categorical-4)",
+      "Others": "var(--color-background-dataviz-categorical-5)"
+     },
+     "y": "Number",
+     "share": true,
+     "type": "stacked",
+     "yName": "Responses",
+     "yLabel": "Share of responses",
+     "format": ".0%",
+     "pick": "Season",
+     "pickLabel": "Season",
+     "pickDefault": "Summer",
+     "span": "span-12",
+     "heading": "Mode share"
+    },
+    {
+     "title": "Mode share in Replica",
+     "sub": "Share of estimated trips on one day in each season modeled. Choose the day.",
+     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+     "layer": 136,
+     "where": "Source = 'Replica'",
+     "x": "Year",
+     "xWith": "Season",
+     "xType": "category",
+     "xLabel": "Season",
+     "xOrder": [
+      "2019 Fall",
+      "2021 Spring",
+      "2021 Fall",
+      "2022 Fall",
+      "2023 Spring"
+     ],
+     "xNames": {
+      "2019 Fall": "Fall 2019",
+      "2021 Spring": "Spring 2021",
+      "2021 Fall": "Fall 2021",
+      "2022 Fall": "Fall 2022",
+      "2023 Spring": "Spring 2023"
+     },
+     "seriesBy": "Mode",
+     "seriesLabel": "Travel",
+     "seriesOrder": [
+      "Car_Truck_Van",
+      "Walk",
+      "Bicycle",
+      "Public Transit",
+      "Others"
+     ],
+     "seriesNames": {
+      "Car_Truck_Van": "Car, truck, or van",
+      "Walk": "Walking",
+      "Bicycle": "Bicycle",
+      "Public Transit": "Public transit",
+      "Others": "Other"
+     },
+     "seriesColors": {
+      "Car_Truck_Van": "var(--color-background-dataviz-categorical-1)",
+      "Walk": "var(--color-background-dataviz-categorical-2)",
+      "Bicycle": "var(--color-background-dataviz-categorical-3)",
+      "Public Transit": "var(--color-background-dataviz-categorical-4)",
+      "Others": "var(--color-background-dataviz-categorical-5)"
+     },
+     "y": "Number",
+     "share": true,
+     "type": "stacked",
+     "yName": "Trips",
+     "yLabel": "Share of trips",
+     "format": ".1%",
+     "pick": "Day",
+     "pickLabel": "Day",
+     "pickDefault": "Thursday"
+    },
+    {
+     "title": "Mode share in LOCUS",
+     "sub": "Share of estimated trips on one kind of day in each quarter measured. Choose the day.",
+     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+     "layer": 136,
+     "where": "Source = 'LOCUS'",
+     "x": "Year",
+     "xWith": "Season",
+     "xType": "category",
+     "xLabel": "Quarter",
+     "xOrder": [
+      "2019 Q1",
+      "2019 Q3",
+      "2023 Q1",
+      "2023 Q3"
+     ],
+     "xNames": {
+      "2019 Q1": "Jan. to March 2019",
+      "2019 Q3": "July to Sept. 2019",
+      "2023 Q1": "Jan. to March 2023",
+      "2023 Q3": "July to Sept. 2023"
+     },
+     "seriesBy": "Mode",
+     "seriesLabel": "Travel",
+     "seriesOrder": [
+      "Car_Truck_Van",
+      "Walk",
+      "Bicycle",
+      "Public Transit",
+      "Others"
+     ],
+     "seriesNames": {
+      "Car_Truck_Van": "Car, truck, or van",
+      "Walk": "Walking",
+      "Bicycle": "Bicycle",
+      "Public Transit": "Public transit",
+      "Others": "Other"
+     },
+     "seriesColors": {
+      "Car_Truck_Van": "var(--color-background-dataviz-categorical-1)",
+      "Walk": "var(--color-background-dataviz-categorical-2)",
+      "Bicycle": "var(--color-background-dataviz-categorical-3)",
+      "Public Transit": "var(--color-background-dataviz-categorical-4)",
+      "Others": "var(--color-background-dataviz-categorical-5)"
+     },
+     "y": "Number",
+     "share": true,
+     "type": "stacked",
+     "yName": "Trips",
+     "yLabel": "Share of trips",
+     "format": ".1%",
+     "pick": "Day",
+     "pickLabel": "Day",
+     "pickDefault": "Weekday"
     }
    ]
-  }
- },
- {
-  "MonitoringProgramID": 73,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Annual average nitrogen dioxide",
-     "sub": "Annual average NO2 at the Stateline station, in parts per billion, against the California annual standard.",
-     "layer": 46,
-     "where": "Indicator = 'NO2 - ANNUAL AVG.'",
-     "x": "Year",
-     "y": "Value",
-     "yName": "NO2",
-     "yLabel": "NO2 (ppb)",
-     "standard": {
-      "value": 30,
-      "label": "California standard"
-     },
-     "span": "span-6"
-    },
-    {
-     "title": "Peak 1-hour nitrogen dioxide",
-     "sub": "Highest and 98th percentile 1-hour NO2 at Stateline, in parts per billion. Choose a statistic.",
-     "layer": 46,
-     "where": "Pollutant = 'NO2' AND Indicator <> 'NO2 - ANNUAL AVG.'",
-     "x": "Year",
-     "y": "Value",
-     "yLabel": "NO2 (ppb)",
-     "pick": "Indicator",
-     "pickLabel": "Statistic",
-     "span": "span-6"
-    },
-    {
-     "title": "Daily maximum nitrogen dioxide",
-     "sub": "Daily 1-hour maximum NO2 at Stateline.",
-     "layer": 17,
-     "where": "variable LIKE 'N_2 - 1 hr max%'",
-     "x": "date",
-     "xType": "date",
-     "xLabel": "Date",
-     "y": "value",
-     "yName": "NO2",
-     "yLabel": "NO2 (ppb)",
-     "span": "span-12"
-    }
-   ],
-   "sitesLayer": {
-    "layer": 16,
-    "name": "name",
-    "code": "id",
-    "active": "Active_2023",
-    "where": "id = 'STL'",
-    "unit": "station"
-   },
-   "sitesPerYear": {
-    "layer": 46,
-    "year": "Year",
-    "site": "Site",
-    "where": "Pollutant = 'NO2'",
-    "unit": "station"
-   }
   }
  },
  {
@@ -4863,7 +3768,25 @@
       "label": "Orientation"
      }
     ]
-   }
+   },
+   "moreMaps": [
+    {
+     "mapLayer": {
+      "layer": 34,
+      "title": "Targeted submerged aquatic vegetation",
+      "unit": "vegetation patch",
+      "unitPlural": "Vegetation patches",
+      "list": false,
+      "countAsSites": false,
+      "fields": [
+       {
+        "field": "Type",
+        "label": "Type"
+       }
+      ]
+     }
+    }
+   ]
   }
  },
  {
@@ -4952,25 +3875,6 @@
      "type": "bar"
     }
    ]
-  }
- },
- {
-  "MonitoringProgramID": 9034,
-  "DashboardConfig": {
-   "mapLayer": {
-    "layer": 34,
-    "title": "Targeted submerged aquatic vegetation",
-    "unit": "vegetation patch",
-    "unitPlural": "Vegetation patches",
-    "list": false,
-    "countAsSites": false,
-    "fields": [
-     {
-      "field": "Type",
-      "label": "Type"
-     }
-    ]
-   }
   }
  },
  {
@@ -5618,15 +4522,45 @@
      "yName": "Acres",
      "yLabel": "Acres",
      "type": "bar",
-     "span": "span-12"
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 9794,
-  "DashboardConfig": {
-   "measures": [
+     "span": "span-12",
+     "heading": "Seral stage and canopy cover"
+    },
+    {
+     "title": "Seral stage by elevation zone",
+     "sub": "Percent of undisturbed vegetation in each seral stage, across all forest and in each elevation zone, 2023 Threshold Evaluation.",
+     "json": "data/threshold-evaluation/seral-stage-by-zone.json",
+     "sourceHref": "https://trpa-agency.github.io/ThresholdEvaluation/2023/Vegetation/Chart/Final/Vegetation_SeralStage.html",
+     "sourceLabel": "2023 Threshold Evaluation",
+     "x": "Zone",
+     "xType": "category",
+     "xLabel": "Zone",
+     "xOrder": [
+      "All forest",
+      "Montane",
+      "Upper montane",
+      "Subalpine"
+     ],
+     "y": "Percent",
+     "seriesBy": "Seral stage",
+     "seriesLabel": "Seral stage",
+     "seriesOrder": [
+      "Early Seral",
+      "Mid Seral",
+      "Late Seral",
+      "Not Classified",
+      "Not classified"
+     ],
+     "seriesColors": {
+      "Early Seral": "var(--mon-greens-1)",
+      "Mid Seral": "var(--mon-greens-3)",
+      "Late Seral": "var(--mon-greens-6)",
+      "Not Classified": "var(--color-content-disabled)"
+     },
+     "yLabel": "Percent of undisturbed vegetation",
+     "type": "stacked",
+     "span": "span-12",
+     "heading": "Late seral and old growth forest"
+    },
     {
      "title": "Large trees by diameter",
      "sub": "Trees more than 36 inches in diameter at breast height, by estimated diameter, 2010 LiDAR.",
@@ -5640,56 +4574,290 @@
      "yName": "Trees",
      "yLabel": "Trees",
      "type": "bar",
+     "span": "span-12",
+     "heading": "Large trees"
+    },
+    {
+     "title": "Undisturbed acres by vegetation community",
+     "sub": "Acres of each vegetation community outside developed land, from the 2010 vegetation map.",
+     "layer": 91,
+     "where": "Development = 'Undeveloped' AND TRPA_VegType <> ''",
+     "x": "TRPA_VegType",
+     "xType": "category",
+     "xLabel": "Vegetation community",
+     "y": "SUM_Acres",
+     "stat": "sum",
+     "yName": "Acres",
+     "yLabel": "Acres",
+     "type": "bar",
+     "orientation": "h",
+     "sort": "desc",
+     "span": "span-12",
+     "heading": "Vegetation types"
+    },
+    {
+     "title": "Habitat types within each community",
+     "sub": "Undisturbed acres of each California Wildlife Habitat Relationships type within each community (2010).",
+     "layer": 91,
+     "where": "Development = 'Undeveloped' AND TRPA_VegType <> ''",
+     "x": "TRPA_VegType",
+     "xType": "category",
+     "xLabel": "Vegetation community",
+     "y": "SUM_Acres",
+     "stat": "sum",
+     "seriesBy": "WHRTYPE",
+     "seriesLabel": "Habitat type",
+     "seriesNames": {
+      "ADS": "Alpine dwarf shrub",
+      "MCP": "Montane chaparral",
+      "ASP": "Aspen",
+      "MHC": "Montane hardwood-conifer",
+      "MRI": "Montane riparian",
+      "PGS": "Perennial grassland",
+      "WTM": "Wet meadow",
+      "EPN": "Eastside pine",
+      "JPN": "Jeffrey pine",
+      "LPN": "Lodgepole pine",
+      "SMC": "Sierran mixed conifer",
+      "WFR": "White fir",
+      "RFR": "Red fir",
+      "JUN": "Juniper",
+      "SCN": "Subalpine conifer",
+      "BAR": "Barren",
+      "BBR": "Bitterbrush",
+      "LSG": "Low sage",
+      "SGB": "Sagebrush",
+      "LAC": "Lacustrine"
+     },
+     "yLabel": "Acres",
+     "type": "stacked",
+     "orientation": "h",
      "span": "span-12"
+    },
+    {
+     "title": "Yellow pine and red fir forest by successional stage",
+     "sub": "Acres of yellow pine and red fir forest in each successional stage, from the 2010 EcObject LiDAR vegetation map. Every stage but mature counts toward this indicator.",
+     "layer": 98,
+     "where": "TRPA_VegType IN ('Yellow Pine Forest','Red Fir Forest') AND Top_Succes <> ''",
+     "x": "Top_Succes",
+     "xType": "category",
+     "xLabel": "Successional stage",
+     "y": "Acres",
+     "stat": "sum",
+     "seriesBy": "TRPA_VegType",
+     "seriesLabel": "Forest type",
+     "yLabel": "Acres",
+     "type": "bar",
+     "span": "span-12",
+     "heading": "Yellow pine and red fir"
+    },
+    {
+     "title": "Jeffrey pine and red fir dominated stands outside the mature stage",
+     "sub": "Acres where Jeffrey pine or red fir is the dominant tree, by successional stage other than mature (2010).",
+     "layer": 98,
+     "where": "REGIONAL_DOMINANCE_TYPE_1 IN ('JP','RF') AND Top_Succes NOT IN ('Mature','')",
+     "x": "Top_Succes",
+     "xType": "category",
+     "xLabel": "Successional stage",
+     "y": "Acres",
+     "stat": "sum",
+     "seriesBy": "REGIONAL_DOMINANCE_TYPE_1",
+     "seriesLabel": "Dominant tree",
+     "seriesNames": {
+      "JP": "Jeffrey pine",
+      "RF": "Red fir"
+     },
+     "yLabel": "Acres",
+     "type": "stacked"
+    },
+    {
+     "title": "Meadow and wetland acres",
+     "sub": "Undisturbed and disturbed acres (2010), with the minimum of 4 percent of undisturbed vegetation (6,858 acres).",
+     "layer": 91,
+     "where": "TRPA_VegType IN ('Meadow','Wetland')",
+     "x": "Development",
+     "xType": "category",
+     "xLabel": "Condition",
+     "y": "SUM_Acres",
+     "stat": "sum",
+     "seriesBy": "TRPA_VegType",
+     "seriesLabel": "Type",
+     "yLabel": "Acres",
+     "type": "stacked",
+     "standard": {
+      "value": 6857.5,
+      "label": "Threshold minimum"
+     },
+     "heading": "Meadow, shrub, and riparian vegetation"
+    },
+    {
+     "title": "Shrub acres",
+     "sub": "Undisturbed and disturbed acres by habitat type (2010), with the maximum of 25 percent of undisturbed vegetation (42,860 acres).",
+     "layer": 91,
+     "where": "TRPA_VegType = 'Shrub'",
+     "x": "Development",
+     "xType": "category",
+     "xLabel": "Condition",
+     "y": "SUM_Acres",
+     "stat": "sum",
+     "seriesBy": "WHRTYPE",
+     "seriesLabel": "Habitat type",
+     "seriesNames": {
+      "ADS": "Alpine dwarf shrub",
+      "MCP": "Montane chaparral",
+      "ASP": "Aspen",
+      "MHC": "Montane hardwood-conifer",
+      "MRI": "Montane riparian",
+      "PGS": "Perennial grassland",
+      "WTM": "Wet meadow",
+      "EPN": "Eastside pine",
+      "JPN": "Jeffrey pine",
+      "LPN": "Lodgepole pine",
+      "SMC": "Sierran mixed conifer",
+      "WFR": "White fir",
+      "RFR": "Red fir",
+      "JUN": "Juniper",
+      "SCN": "Subalpine conifer",
+      "BAR": "Barren",
+      "BBR": "Bitterbrush",
+      "LSG": "Low sage",
+      "SGB": "Sagebrush",
+      "LAC": "Lacustrine"
+     },
+     "yLabel": "Acres",
+     "type": "stacked",
+     "standard": {
+      "value": 42859.5,
+      "label": "Threshold maximum"
+     }
+    },
+    {
+     "title": "Deciduous riparian acres",
+     "sub": "Undisturbed and disturbed acres by habitat type (2010), with the minimum of 4 percent of undisturbed vegetation (6,858 acres).",
+     "layer": 91,
+     "where": "TRPA_VegType = 'Deciduous Riparian'",
+     "x": "Development",
+     "xType": "category",
+     "xLabel": "Condition",
+     "y": "SUM_Acres",
+     "stat": "sum",
+     "seriesBy": "WHRTYPE",
+     "seriesLabel": "Habitat type",
+     "seriesNames": {
+      "ADS": "Alpine dwarf shrub",
+      "MCP": "Montane chaparral",
+      "ASP": "Aspen",
+      "MHC": "Montane hardwood-conifer",
+      "MRI": "Montane riparian",
+      "PGS": "Perennial grassland",
+      "WTM": "Wet meadow",
+      "EPN": "Eastside pine",
+      "JPN": "Jeffrey pine",
+      "LPN": "Lodgepole pine",
+      "SMC": "Sierran mixed conifer",
+      "WFR": "White fir",
+      "RFR": "Red fir",
+      "JUN": "Juniper",
+      "SCN": "Subalpine conifer",
+      "BAR": "Barren",
+      "BBR": "Bitterbrush",
+      "LSG": "Low sage",
+      "SGB": "Sagebrush",
+      "LAC": "Lacustrine"
+     },
+     "yLabel": "Acres",
+     "type": "stacked",
+     "standard": {
+      "value": 6857.5,
+      "label": "Threshold minimum"
+     }
     }
    ],
    "mapLayer": {
-    "url": "data/large-trees/large-tree-hexagons.geojson",
-    "sourceHref": "https://maps.trpa.org/server/rest/services/Large_Trees_Reference/FeatureServer/0",
-    "sourceLabel": "TRPA Large_Trees_Reference map service, layer 0, counted in 100-acre hexagons",
+    "service": "https://maps.trpa.org/server/rest/services/Vegetation_Late_Seral/MapServer",
     "layer": 0,
-    "title": "Large trees per 100 acres",
-    "unit": "hexagon",
-    "unitPlural": "Hexagons",
-    "name": "Cell",
-    "countAsSites": false,
+    "title": "Late seral forest (2010)",
+    "unit": "stand",
+    "unitPlural": "Stands",
+    "name": "TRPA_VegType",
     "list": false,
-    "colorBy": "Trees",
-    "colorByLabel": "Large trees per 100 acres",
-    "breaks": [
-     {
-      "max": 10,
-      "label": "1 to 10",
-      "color": "var(--mon-turbid-2)"
-     },
-     {
-      "max": 50,
-      "label": "11 to 50",
-      "color": "var(--mon-turbid-3)"
-     },
-     {
-      "max": 100,
-      "label": "51 to 100",
-      "color": "var(--mon-turbid-4)"
-     },
-     {
-      "max": 250,
-      "label": "101 to 250",
-      "color": "var(--mon-turbid-5)"
-     },
-     {
-      "max": 100000,
-      "label": "More than 250",
-      "color": "var(--mon-turbid-7)"
-     }
-    ],
+    "countAsSites": false,
+    "colorBy": "SeralStage",
+    "colorByLabel": "Seral stage",
+    "colors": {
+     "Late Seral Open": "var(--mon-greens-4)",
+     "Late Seral Closed": "var(--mon-greens-6)"
+    },
     "fields": [
      {
-      "field": "Trees",
-      "label": "Large trees"
+      "field": "TRPA_VegType",
+      "label": "Vegetation type"
+     },
+     {
+      "field": "SeralStage",
+      "label": "Seral stage"
+     },
+     {
+      "field": "QMD",
+      "label": "Quadratic mean diameter (in.)"
+     },
+     {
+      "field": "Acres",
+      "label": "Acres"
      }
     ]
-   }
+   },
+   "moreMaps": [
+    {
+     "mapLayer": {
+      "url": "data/large-trees/large-tree-hexagons.geojson",
+      "sourceHref": "https://maps.trpa.org/server/rest/services/Large_Trees_Reference/FeatureServer/0",
+      "sourceLabel": "TRPA Large_Trees_Reference map service, layer 0, counted in 100-acre hexagons",
+      "layer": 0,
+      "title": "Large trees per 100 acres",
+      "unit": "hexagon",
+      "unitPlural": "Hexagons",
+      "name": "Cell",
+      "countAsSites": false,
+      "list": false,
+      "colorBy": "Trees",
+      "colorByLabel": "Large trees per 100 acres",
+      "breaks": [
+       {
+        "max": 10,
+        "label": "1 to 10",
+        "color": "var(--mon-turbid-2)"
+       },
+       {
+        "max": 50,
+        "label": "11 to 50",
+        "color": "var(--mon-turbid-3)"
+       },
+       {
+        "max": 100,
+        "label": "51 to 100",
+        "color": "var(--mon-turbid-4)"
+       },
+       {
+        "max": 250,
+        "label": "101 to 250",
+        "color": "var(--mon-turbid-5)"
+       },
+       {
+        "max": 100000,
+        "label": "More than 250",
+        "color": "var(--mon-turbid-7)"
+       }
+      ],
+      "fields": [
+       {
+        "field": "Trees",
+        "label": "Large trees"
+       }
+      ]
+     }
+    }
+   ]
   }
  },
  {
@@ -5872,7 +5040,8 @@
      },
      "yLabel": "Acres",
      "type": "stacked",
-     "span": "span-12"
+     "span": "span-12",
+     "heading": "Likely fire severity"
     },
     {
      "title": "WUI Defense Zone by most likely fire severity",
@@ -5915,6 +5084,38 @@
      "type": "bar",
      "orientation": "h",
      "sort": "desc"
+    },
+    {
+     "title": "Acres burned in the Basin by year",
+     "sub": "Acres inside the TRPA boundary within mapped fire perimeters, California side.",
+     "json": "data/fire-history/area-burned-by-year.json",
+     "sourceHref": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+     "sourceLabel": "CAL FIRE California Historic Fire Perimeters, clipped to the TRPA boundary",
+     "x": "Year",
+     "xLabel": "Year",
+     "y": "Acres",
+     "yName": "Acres burned",
+     "yLabel": "Acres",
+     "type": "bar",
+     "span": "span-12",
+     "heading": "Area burned"
+    },
+    {
+     "title": "Largest fires in the Basin",
+     "sub": "Acres each fire burned inside the TRPA boundary, the 12 largest in the record.",
+     "json": "data/fire-history/largest-fires.json",
+     "sourceHref": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+     "sourceLabel": "CAL FIRE California Historic Fire Perimeters, clipped to the TRPA boundary",
+     "x": "Fire",
+     "xType": "category",
+     "xLabel": "Fire",
+     "y": "Acres",
+     "yName": "Acres in the Basin",
+     "yLabel": "Acres",
+     "type": "bar",
+     "orientation": "h",
+     "sort": "desc",
+     "span": "span-12"
     }
    ],
    "mapLayer": {
@@ -5951,116 +5152,82 @@
      "Mt. Rose Wilderness": "#728944",
      "Granite Chief Wilderness": "#728944"
     }
-   }
-  }
- },
- {
-  "MonitoringProgramID": 9798,
-  "DashboardConfig": {
-   "measures": [
+   },
+   "moreMaps": [
     {
-     "title": "Acres burned in the Basin by year",
-     "sub": "Acres inside the TRPA boundary within mapped fire perimeters, California side.",
-     "json": "data/fire-history/area-burned-by-year.json",
-     "sourceHref": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
-     "sourceLabel": "CAL FIRE California Historic Fire Perimeters, clipped to the TRPA boundary",
-     "x": "Year",
-     "xLabel": "Year",
-     "y": "Acres",
-     "yName": "Acres burned",
-     "yLabel": "Acres",
-     "type": "bar",
-     "span": "span-12"
-    },
-    {
-     "title": "Largest fires in the Basin",
-     "sub": "Acres each fire burned inside the TRPA boundary, the 12 largest in the record.",
-     "json": "data/fire-history/largest-fires.json",
-     "sourceHref": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
-     "sourceLabel": "CAL FIRE California Historic Fire Perimeters, clipped to the TRPA boundary",
-     "x": "Fire",
-     "xType": "category",
-     "xLabel": "Fire",
-     "y": "Acres",
-     "yName": "Acres in the Basin",
-     "yLabel": "Acres",
-     "type": "bar",
-     "orientation": "h",
-     "sort": "desc",
-     "span": "span-12"
+     "mapLayer": {
+      "url": "data/fire-history/fire-perimeters.geojson",
+      "sourceHref": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
+      "sourceLabel": "CAL FIRE California Historic Fire Perimeters, clipped to the TRPA boundary",
+      "layer": 0,
+      "title": "Fire perimeters in the Basin",
+      "unit": "fire",
+      "unitPlural": "Fires",
+      "name": "Fire",
+      "countAsSites": false,
+      "colorBy": "Year",
+      "colorByLabel": "Year",
+      "breaks": [
+       {
+        "max": 1949,
+        "label": "Before 1950",
+        "color": "var(--mon-turbid-2)"
+       },
+       {
+        "max": 1989,
+        "label": "1950 to 1989",
+        "color": "var(--mon-turbid-3)"
+       },
+       {
+        "max": 2009,
+        "label": "1990 to 2009",
+        "color": "var(--mon-turbid-4)"
+       },
+       {
+        "max": 2019,
+        "label": "2010 to 2019",
+        "color": "var(--mon-turbid-5)"
+       },
+       {
+        "max": 9999,
+        "label": "2020 and later",
+        "color": "var(--mon-turbid-7)"
+       }
+      ],
+      "meta": [
+       {
+        "field": "Year"
+       },
+       {
+        "field": "Acres",
+        "suffix": " acres"
+       }
+      ],
+      "fields": [
+       {
+        "field": "Fire",
+        "label": "Fire"
+       },
+       {
+        "field": "Year",
+        "label": "Year"
+       },
+       {
+        "field": "Acres",
+        "label": "Acres in the Basin"
+       },
+       {
+        "field": "Cause",
+        "label": "Cause"
+       }
+      ]
+     }
     }
-   ],
-   "mapLayer": {
-    "url": "data/fire-history/fire-perimeters.geojson",
-    "sourceHref": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0",
-    "sourceLabel": "CAL FIRE California Historic Fire Perimeters, clipped to the TRPA boundary",
-    "layer": 0,
-    "title": "Fire perimeters in the Basin",
-    "unit": "fire",
-    "unitPlural": "Fires",
-    "name": "Fire",
-    "countAsSites": false,
-    "colorBy": "Year",
-    "colorByLabel": "Year",
-    "breaks": [
-     {
-      "max": 1949,
-      "label": "Before 1950",
-      "color": "var(--mon-turbid-2)"
-     },
-     {
-      "max": 1989,
-      "label": "1950 to 1989",
-      "color": "var(--mon-turbid-3)"
-     },
-     {
-      "max": 2009,
-      "label": "1990 to 2009",
-      "color": "var(--mon-turbid-4)"
-     },
-     {
-      "max": 2019,
-      "label": "2010 to 2019",
-      "color": "var(--mon-turbid-5)"
-     },
-     {
-      "max": 9999,
-      "label": "2020 and later",
-      "color": "var(--mon-turbid-7)"
-     }
-    ],
-    "meta": [
-     {
-      "field": "Year"
-     },
-     {
-      "field": "Acres",
-      "suffix": " acres"
-     }
-    ],
-    "fields": [
-     {
-      "field": "Fire",
-      "label": "Fire"
-     },
-     {
-      "field": "Year",
-      "label": "Year"
-     },
-     {
-      "field": "Acres",
-      "label": "Acres in the Basin"
-     },
-     {
-      "field": "Cause",
-      "label": "Cause"
-     }
-    ]
-   }
+   ]
   }
  },
  {
-  "MonitoringProgramID": 9901,
+  "MonitoringProgramID": 68,
   "DashboardConfig": {
    "measures": [
     {
@@ -6073,7 +5240,8 @@
      "y": "Value",
      "yName": "Residents",
      "yLabel": "Residents",
-     "type": "bar"
+     "type": "bar",
+     "heading": "Population"
     },
     {
      "title": "Population estimates between censuses",
@@ -6103,6 +5271,140 @@
      "orientation": "h",
      "sort": "desc",
      "span": "span-12"
+    },
+    {
+     "title": "Age profile, Tahoe Basin",
+     "sub": "Share of men (left) and of women (right) in each five-year age group. Choose a census year.",
+     "json": "data/demographics/age-profile.json",
+     "sourceHref": "https://trpa-agency.github.io/Demographics/Open_Data_Figures/Demographics_Tahoe_AgeProfile.html",
+     "sourceLabel": "Tahoe Open Data demographics",
+     "x": "Age",
+     "xType": "category",
+     "xLabel": "Age",
+     "xOrder": [
+      "Over 85",
+      "80 to 84",
+      "75 to 79",
+      "70 to 74",
+      "65 to 69",
+      "60 to 64",
+      "55 to 59",
+      "50 to 54",
+      "45 to 49",
+      "40 to 44",
+      "35 to 39",
+      "30 to 34",
+      "25 to 29",
+      "20 to 24",
+      "15 to 19",
+      "10 to 14",
+      "5 to 9",
+      "Under 5"
+     ],
+     "y": "Percent",
+     "seriesBy": "Sex",
+     "seriesLabel": "Sex",
+     "seriesOrder": [
+      "Men",
+      "Women"
+     ],
+     "mirror": "Men",
+     "pick": "Year",
+     "pickLabel": "Census",
+     "pickDefault": "2020",
+     "yLabel": "Percent of men or of women",
+     "type": "stacked",
+     "orientation": "h",
+     "span": "span-6",
+     "heading": "Age"
+    },
+    {
+     "title": "Age profile, five surrounding counties",
+     "sub": "The same profile for the five counties around the Basin, for comparison.",
+     "json": "data/demographics/age-profile-counties.json",
+     "sourceHref": "https://trpa-agency.github.io/Demographics/Open_Data_Figures/Demographics_County_AgeProfile.html",
+     "sourceLabel": "Tahoe Open Data demographics",
+     "x": "Age",
+     "xType": "category",
+     "xLabel": "Age",
+     "xOrder": [
+      "Over 85",
+      "80 to 84",
+      "75 to 79",
+      "70 to 74",
+      "65 to 69",
+      "60 to 64",
+      "55 to 59",
+      "50 to 54",
+      "45 to 49",
+      "40 to 44",
+      "35 to 39",
+      "30 to 34",
+      "25 to 29",
+      "20 to 24",
+      "15 to 19",
+      "10 to 14",
+      "5 to 9",
+      "Under 5"
+     ],
+     "y": "Percent",
+     "seriesBy": "Sex",
+     "seriesLabel": "Sex",
+     "seriesOrder": [
+      "Men",
+      "Women"
+     ],
+     "mirror": "Men",
+     "pick": "Year",
+     "pickLabel": "Census",
+     "pickDefault": "2020",
+     "yLabel": "Percent of men or of women",
+     "type": "stacked",
+     "orientation": "h",
+     "span": "span-6"
+    },
+    {
+     "title": "Residents 65 and older",
+     "sub": "Share of the population 65 and older, the Basin against the five surrounding counties.",
+     "json": "data/demographics/population-over-65.json",
+     "sourceHref": "https://trpa-agency.github.io/Demographics/Open_Data_Figures/Demographics_Tahoe_Senior_Population.html",
+     "sourceLabel": "Tahoe Open Data demographics",
+     "x": "Year",
+     "xType": "category",
+     "xLabel": "Census",
+     "y": "Percent",
+     "seriesBy": "Area",
+     "seriesLabel": "Area",
+     "yLabel": "Percent of residents",
+     "type": "bar",
+     "span": "span-12"
+    },
+    {
+     "title": "Race and Hispanic origin",
+     "sub": "Share of residents by race and Hispanic origin at each census since 2000.",
+     "json": "data/demographics/race-and-ethnicity.json",
+     "sourceHref": "https://trpa-agency.github.io/Demographics/Open_Data_Figures/Demographics_Tahoe_RaceDistribution.html",
+     "sourceLabel": "Tahoe Open Data demographics",
+     "x": "Year",
+     "xType": "category",
+     "xLabel": "Census",
+     "y": "Percent",
+     "seriesBy": "Group",
+     "seriesLabel": "Race and Hispanic origin",
+     "seriesOrder": [
+      "White (non-Hispanic)",
+      "Hispanic or Latino",
+      "Asian",
+      "Two or more races",
+      "Black or African American",
+      "American Indian/Alaskan Native",
+      "Pacific Islander/Hawaiian Native",
+      "Other race"
+     ],
+     "yLabel": "Percent of residents",
+     "type": "stacked",
+     "span": "span-12",
+     "heading": "Race and ethnicity"
     }
    ],
    "mapLayer": {
@@ -6169,210 +5471,68 @@
       "label": "Seasonal homes change (percent)"
      }
     ]
-   }
-  }
- },
- {
-  "MonitoringProgramID": 9902,
-  "DashboardConfig": {
-   "measures": [
+   },
+   "moreMaps": [
     {
-     "title": "Age profile, Tahoe Basin",
-     "sub": "Share of men (left) and of women (right) in each five-year age group. Choose a census year.",
-     "json": "data/demographics/age-profile.json",
-     "sourceHref": "https://trpa-agency.github.io/Demographics/Open_Data_Figures/Demographics_Tahoe_AgeProfile.html",
-     "sourceLabel": "Tahoe Open Data demographics",
-     "x": "Age",
-     "xType": "category",
-     "xLabel": "Age",
-     "xOrder": [
-      "Over 85",
-      "80 to 84",
-      "75 to 79",
-      "70 to 74",
-      "65 to 69",
-      "60 to 64",
-      "55 to 59",
-      "50 to 54",
-      "45 to 49",
-      "40 to 44",
-      "35 to 39",
-      "30 to 34",
-      "25 to 29",
-      "20 to 24",
-      "15 to 19",
-      "10 to 14",
-      "5 to 9",
-      "Under 5"
-     ],
-     "y": "Percent",
-     "seriesBy": "Sex",
-     "seriesLabel": "Sex",
-     "seriesOrder": [
-      "Men",
-      "Women"
-     ],
-     "mirror": "Men",
-     "pick": "Year",
-     "pickLabel": "Census",
-     "pickDefault": "2020",
-     "yLabel": "Percent of men or of women",
-     "type": "stacked",
-     "orientation": "h",
-     "span": "span-6"
-    },
-    {
-     "title": "Age profile, five surrounding counties",
-     "sub": "The same profile for the five counties around the Basin, for comparison.",
-     "json": "data/demographics/age-profile-counties.json",
-     "sourceHref": "https://trpa-agency.github.io/Demographics/Open_Data_Figures/Demographics_County_AgeProfile.html",
-     "sourceLabel": "Tahoe Open Data demographics",
-     "x": "Age",
-     "xType": "category",
-     "xLabel": "Age",
-     "xOrder": [
-      "Over 85",
-      "80 to 84",
-      "75 to 79",
-      "70 to 74",
-      "65 to 69",
-      "60 to 64",
-      "55 to 59",
-      "50 to 54",
-      "45 to 49",
-      "40 to 44",
-      "35 to 39",
-      "30 to 34",
-      "25 to 29",
-      "20 to 24",
-      "15 to 19",
-      "10 to 14",
-      "5 to 9",
-      "Under 5"
-     ],
-     "y": "Percent",
-     "seriesBy": "Sex",
-     "seriesLabel": "Sex",
-     "seriesOrder": [
-      "Men",
-      "Women"
-     ],
-     "mirror": "Men",
-     "pick": "Year",
-     "pickLabel": "Census",
-     "pickDefault": "2020",
-     "yLabel": "Percent of men or of women",
-     "type": "stacked",
-     "orientation": "h",
-     "span": "span-6"
-    },
-    {
-     "title": "Residents 65 and older",
-     "sub": "Share of the population 65 and older, the Basin against the five surrounding counties.",
-     "json": "data/demographics/population-over-65.json",
-     "sourceHref": "https://trpa-agency.github.io/Demographics/Open_Data_Figures/Demographics_Tahoe_Senior_Population.html",
-     "sourceLabel": "Tahoe Open Data demographics",
-     "x": "Year",
-     "xType": "category",
-     "xLabel": "Census",
-     "y": "Percent",
-     "seriesBy": "Area",
-     "seriesLabel": "Area",
-     "yLabel": "Percent of residents",
-     "type": "bar",
-     "span": "span-12"
+     "mapLayer": {
+      "service": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Population_by_Race_and_Hispanic_Origin_Boundaries/FeatureServer",
+      "layer": 2,
+      "where": "GEOID IN ('06017030201','06017030202','06017030301','06017030302','06017030402','06017030403','06017030404','06017030502','06017030504','06017030506','06017030507','06017031601','06017031602','06017032001','06017032002','06061020104','06061020105','06061020106','06061020107','06061022100','06061022200','06061022300','32005001600','32005001700','32005001800','32031003305','32031003306','32031003307','32031003308','32031003310','32031003311')",
+      "title": "Race and Hispanic origin, one dot for 25 people",
+      "unit": "census tract",
+      "unitPlural": "Census tracts",
+      "name": "NAME",
+      "list": false,
+      "countAsSites": false,
+      "colorByLabel": "Race and Hispanic origin",
+      "dotDensity": {
+       "dotValue": 25,
+       "fields": [
+        {
+         "field": "B03002_003E",
+         "label": "White (non-Hispanic)",
+         "color": "var(--mon-stevens9-3)"
+        },
+        {
+         "field": "B03002_012E",
+         "label": "Hispanic or Latino",
+         "color": "var(--mon-stevens9-5)"
+        },
+        {
+         "field": "B03002_006E",
+         "label": "Asian",
+         "color": "var(--mon-stevens9-7)"
+        },
+        {
+         "field": "B03002_009E",
+         "label": "Two or more races",
+         "color": "var(--mon-stevens9-9)"
+        },
+        {
+         "field": "B03002_004E",
+         "label": "Black or African American",
+         "color": "var(--mon-stevens9-1)"
+        },
+        {
+         "field": "B03002_005E",
+         "label": "American Indian or Alaska Native",
+         "color": "var(--mon-stevens9-2)"
+        },
+        {
+         "field": "B03002_007E",
+         "label": "Pacific Islander or Native Hawaiian",
+         "color": "var(--mon-stevens9-6)"
+        },
+        {
+         "field": "B03002_008E",
+         "label": "Other race",
+         "color": "var(--mon-stevens9-8)"
+        }
+       ]
+      }
+     }
     }
    ]
-  }
- },
- {
-  "MonitoringProgramID": 9903,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Race and Hispanic origin",
-     "sub": "Share of residents by race and Hispanic origin at each census since 2000.",
-     "json": "data/demographics/race-and-ethnicity.json",
-     "sourceHref": "https://trpa-agency.github.io/Demographics/Open_Data_Figures/Demographics_Tahoe_RaceDistribution.html",
-     "sourceLabel": "Tahoe Open Data demographics",
-     "x": "Year",
-     "xType": "category",
-     "xLabel": "Census",
-     "y": "Percent",
-     "seriesBy": "Group",
-     "seriesLabel": "Race and Hispanic origin",
-     "seriesOrder": [
-      "White (non-Hispanic)",
-      "Hispanic or Latino",
-      "Asian",
-      "Two or more races",
-      "Black or African American",
-      "American Indian/Alaskan Native",
-      "Pacific Islander/Hawaiian Native",
-      "Other race"
-     ],
-     "yLabel": "Percent of residents",
-     "type": "stacked",
-     "span": "span-12"
-    }
-   ],
-   "mapLayer": {
-    "service": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Population_by_Race_and_Hispanic_Origin_Boundaries/FeatureServer",
-    "layer": 2,
-    "where": "GEOID IN ('06017030201','06017030202','06017030301','06017030302','06017030402','06017030403','06017030404','06017030502','06017030504','06017030506','06017030507','06017031601','06017031602','06017032001','06017032002','06061020104','06061020105','06061020106','06061020107','06061022100','06061022200','06061022300','32005001600','32005001700','32005001800','32031003305','32031003306','32031003307','32031003308','32031003310','32031003311')",
-    "title": "Race and Hispanic origin, one dot for 25 people",
-    "unit": "census tract",
-    "unitPlural": "Census tracts",
-    "name": "NAME",
-    "list": false,
-    "countAsSites": false,
-    "colorByLabel": "Race and Hispanic origin",
-    "dotDensity": {
-     "dotValue": 25,
-     "fields": [
-      {
-       "field": "B03002_003E",
-       "label": "White (non-Hispanic)",
-       "color": "var(--mon-stevens9-3)"
-      },
-      {
-       "field": "B03002_012E",
-       "label": "Hispanic or Latino",
-       "color": "var(--mon-stevens9-5)"
-      },
-      {
-       "field": "B03002_006E",
-       "label": "Asian",
-       "color": "var(--mon-stevens9-7)"
-      },
-      {
-       "field": "B03002_009E",
-       "label": "Two or more races",
-       "color": "var(--mon-stevens9-9)"
-      },
-      {
-       "field": "B03002_004E",
-       "label": "Black or African American",
-       "color": "var(--mon-stevens9-1)"
-      },
-      {
-       "field": "B03002_005E",
-       "label": "American Indian or Alaska Native",
-       "color": "var(--mon-stevens9-2)"
-      },
-      {
-       "field": "B03002_007E",
-       "label": "Pacific Islander or Native Hawaiian",
-       "color": "var(--mon-stevens9-6)"
-      },
-      {
-       "field": "B03002_008E",
-       "label": "Other race",
-       "color": "var(--mon-stevens9-8)"
-      }
-     ]
-    }
-   }
   }
  },
  {
@@ -7300,270 +6460,6 @@
      "yName": "Average visitors",
      "yLabel": "Visitors",
      "type": "bar"
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 9934,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Rides each month, by service",
-     "sub": "Monthly ridership on each service, July 2017 through October 2023.",
-     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
-     "layer": 131,
-     "where": "TTD_Fixed_Route > 0",
-     "x": "MONTH",
-     "xType": "date",
-     "dateStep": "month",
-     "xLabel": "Month",
-     "y": [
-      {
-       "field": "TTD_Fixed_Route",
-       "name": "TTD fixed routes"
-      },
-      {
-       "field": "TART_Fixed_Route",
-       "name": "TART fixed routes"
-      },
-      {
-       "field": "TART_Connect",
-       "name": "TART Connect"
-      },
-      {
-       "field": "Lake_Link",
-       "name": "Lake Link"
-      },
-      {
-       "field": "TTD_Paratransit",
-       "name": "TTD paratransit"
-      },
-      {
-       "field": "TART_Paratransit",
-       "name": "TART paratransit"
-      }
-     ],
-     "yLabel": "Rides a month",
-     "type": "stacked",
-     "span": "span-12"
-    },
-    {
-     "title": "Rides each year, by service",
-     "sub": "Full years only: the record starts in July 2017, and its last complete month is October 2023.",
-     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
-     "layer": 131,
-     "where": "MONTH NOT LIKE '%-17' AND MONTH NOT LIKE '%-23'",
-     "dateParts": "MONTH",
-     "x": "MONTH_year",
-     "xLabel": "Year",
-     "y": [
-      {
-       "field": "TTD_Fixed_Route",
-       "name": "TTD fixed routes"
-      },
-      {
-       "field": "TART_Fixed_Route",
-       "name": "TART fixed routes"
-      },
-      {
-       "field": "TART_Connect",
-       "name": "TART Connect"
-      },
-      {
-       "field": "Lake_Link",
-       "name": "Lake Link"
-      },
-      {
-       "field": "TTD_Paratransit",
-       "name": "TTD paratransit"
-      },
-      {
-       "field": "TART_Paratransit",
-       "name": "TART paratransit"
-      }
-     ],
-     "combine": "sum",
-     "yLabel": "Rides a year",
-     "type": "stacked"
-    },
-    {
-     "title": "Rides by month of the year",
-     "sub": "All services together, one line a year. 2017 starts in July, and 2023 ends in October.",
-     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
-     "layer": 131,
-     "where": "TTD_Fixed_Route > 0",
-     "dateParts": "MONTH",
-     "x": "MONTH_month",
-     "xType": "month",
-     "xLabel": "Month",
-     "y": "Total",
-     "yLabel": "Rides a month",
-     "seriesBy": "MONTH_year",
-     "seriesLabel": "Year",
-     "type": "line"
-    }
-   ]
-  }
- },
- {
-  "MonitoringProgramID": 9935,
-  "DashboardConfig": {
-   "measures": [
-    {
-     "title": "Mode share in TRPA travel surveys",
-     "sub": "Share of survey responses by way of traveling. Choose summer or winter surveys.",
-     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
-     "layer": 136,
-     "where": "Source = 'Survey'",
-     "x": "Year",
-     "xType": "category",
-     "xLabel": "Survey year",
-     "seriesBy": "Mode",
-     "seriesLabel": "Travel",
-     "seriesOrder": [
-      "Car_Truck_Van",
-      "Walk",
-      "Bicycle",
-      "Public Transit",
-      "Others"
-     ],
-     "seriesNames": {
-      "Car_Truck_Van": "Car, truck, or van",
-      "Walk": "Walking",
-      "Bicycle": "Bicycle",
-      "Public Transit": "Public transit",
-      "Others": "Other"
-     },
-     "seriesColors": {
-      "Car_Truck_Van": "var(--color-background-dataviz-categorical-1)",
-      "Walk": "var(--color-background-dataviz-categorical-2)",
-      "Bicycle": "var(--color-background-dataviz-categorical-3)",
-      "Public Transit": "var(--color-background-dataviz-categorical-4)",
-      "Others": "var(--color-background-dataviz-categorical-5)"
-     },
-     "y": "Number",
-     "share": true,
-     "type": "stacked",
-     "yName": "Responses",
-     "yLabel": "Share of responses",
-     "format": ".0%",
-     "pick": "Season",
-     "pickLabel": "Season",
-     "pickDefault": "Summer",
-     "span": "span-12"
-    },
-    {
-     "title": "Mode share in Replica",
-     "sub": "Share of estimated trips on one day in each season modeled. Choose the day.",
-     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
-     "layer": 136,
-     "where": "Source = 'Replica'",
-     "x": "Year",
-     "xWith": "Season",
-     "xType": "category",
-     "xLabel": "Season",
-     "xOrder": [
-      "2019 Fall",
-      "2021 Spring",
-      "2021 Fall",
-      "2022 Fall",
-      "2023 Spring"
-     ],
-     "xNames": {
-      "2019 Fall": "Fall 2019",
-      "2021 Spring": "Spring 2021",
-      "2021 Fall": "Fall 2021",
-      "2022 Fall": "Fall 2022",
-      "2023 Spring": "Spring 2023"
-     },
-     "seriesBy": "Mode",
-     "seriesLabel": "Travel",
-     "seriesOrder": [
-      "Car_Truck_Van",
-      "Walk",
-      "Bicycle",
-      "Public Transit",
-      "Others"
-     ],
-     "seriesNames": {
-      "Car_Truck_Van": "Car, truck, or van",
-      "Walk": "Walking",
-      "Bicycle": "Bicycle",
-      "Public Transit": "Public transit",
-      "Others": "Other"
-     },
-     "seriesColors": {
-      "Car_Truck_Van": "var(--color-background-dataviz-categorical-1)",
-      "Walk": "var(--color-background-dataviz-categorical-2)",
-      "Bicycle": "var(--color-background-dataviz-categorical-3)",
-      "Public Transit": "var(--color-background-dataviz-categorical-4)",
-      "Others": "var(--color-background-dataviz-categorical-5)"
-     },
-     "y": "Number",
-     "share": true,
-     "type": "stacked",
-     "yName": "Trips",
-     "yLabel": "Share of trips",
-     "format": ".1%",
-     "pick": "Day",
-     "pickLabel": "Day",
-     "pickDefault": "Thursday"
-    },
-    {
-     "title": "Mode share in LOCUS",
-     "sub": "Share of estimated trips on one kind of day in each quarter measured. Choose the day.",
-     "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
-     "layer": 136,
-     "where": "Source = 'LOCUS'",
-     "x": "Year",
-     "xWith": "Season",
-     "xType": "category",
-     "xLabel": "Quarter",
-     "xOrder": [
-      "2019 Q1",
-      "2019 Q3",
-      "2023 Q1",
-      "2023 Q3"
-     ],
-     "xNames": {
-      "2019 Q1": "Jan. to March 2019",
-      "2019 Q3": "July to Sept. 2019",
-      "2023 Q1": "Jan. to March 2023",
-      "2023 Q3": "July to Sept. 2023"
-     },
-     "seriesBy": "Mode",
-     "seriesLabel": "Travel",
-     "seriesOrder": [
-      "Car_Truck_Van",
-      "Walk",
-      "Bicycle",
-      "Public Transit",
-      "Others"
-     ],
-     "seriesNames": {
-      "Car_Truck_Van": "Car, truck, or van",
-      "Walk": "Walking",
-      "Bicycle": "Bicycle",
-      "Public Transit": "Public transit",
-      "Others": "Other"
-     },
-     "seriesColors": {
-      "Car_Truck_Van": "var(--color-background-dataviz-categorical-1)",
-      "Walk": "var(--color-background-dataviz-categorical-2)",
-      "Bicycle": "var(--color-background-dataviz-categorical-3)",
-      "Public Transit": "var(--color-background-dataviz-categorical-4)",
-      "Others": "var(--color-background-dataviz-categorical-5)"
-     },
-     "y": "Number",
-     "share": true,
-     "type": "stacked",
-     "yName": "Trips",
-     "yLabel": "Share of trips",
-     "format": ".1%",
-     "pick": "Day",
-     "pickLabel": "Day",
-     "pickDefault": "Weekday"
     }
    ]
   }

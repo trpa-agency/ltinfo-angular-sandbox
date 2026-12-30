@@ -92,7 +92,7 @@
  "CategoryID": 8,
  "CategoryName": "Wildlife",
  "ThemeColor": "#9E2220",
- "IsFeatured": false,
+ "IsFeatured": true,
  "PartnerCount": 4,
  "Template": "charts",
  "ImageCount": 1,

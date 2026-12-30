@@ -23,6 +23,7 @@ import {
   computed,
   inject,
   input,
+  linkedSignal,
   output,
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -37,7 +38,13 @@ import { EsaEmptyState } from '../../ecology/esa-empty-state';
 import { ChartPanel } from '../chart-panel/chart-panel';
 import { SitesPanel } from '../sites-panel/sites-panel';
 import { TileTracker } from '../summary-tiles/tile-tracker';
+import { PHONE_QUERY, TOUCH_QUERY, WIDE_SCREEN_QUERY, mediaSignal } from '../../lib/media';
+import { OutlineMark } from '../../shared/page-outline';
 import { EMPTY_TEXT, ProgramData, SITES_PER_YEAR_KEY, measureKey } from './program-data';
+import { FOLD_PARTS_FROM, splitStory } from './program-text';
+
+/** The change event of an Ecology control. */
+type EcologyChange = CustomEvent<{ value?: string | string[] }>;
 
 let bandCount = 0;
 
@@ -45,13 +52,15 @@ let bandCount = 0;
 // The templates put data-section on it so the order of a page can be read
 // from the document. The band a template leads with passes `lead`: its heading
 // stays in the outline for screen readers but is not drawn, so the lead cards
-// sit straight under the header.
+// sit straight under the header. Each band is on the page outline, so the side navigation's
+// "On this page" list can jump to it.
 @Component({
   selector: 'app-band',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [OutlineMark],
   host: { '[attr.data-lead]': 'lead() ? "" : null' },
   template: `
-    <section class="band" [attr.aria-labelledby]="id">
+    <section class="band" [appOutline]="title()" [attr.aria-labelledby]="id">
       <h2
         class="band__title typography-title-sm-strong"
         [class.visually-hidden]="lead()"
@@ -74,13 +83,19 @@ export class Band {
 @Component({
   selector: 'app-measurements-block',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ChartPanel, EsaCard, EsaEmptyState],
+  imports: [ChartPanel, EsaCard, EsaEmptyState, OutlineMark],
   template: `
     @if (data().measures.length > 0) {
       <div class="measures">
         @for (measure of data().measures; track $index) {
           @if (measure.heading) {
-            <h4 class="measures__heading typography-label-md-strong">{{ measure.heading }}</h4>
+            <h4
+              class="measures__heading typography-label-md-strong"
+              [appOutline]="measure.heading"
+              [outlineLevel]="2"
+            >
+              {{ measure.heading }}
+            </h4>
           }
           <app-chart-panel
             [class]="data().spans[$index]"
@@ -114,17 +129,48 @@ export class MeasurementsBlock {
   protected readonly key = measureKey;
 }
 
+// The map and its list. A page that maps more than one thing (moreMaps) shows one map at a
+// time behind a chooser, so each keeps its own colors, legend, and list. The header tiles count
+// the first map only, and say so: it is the program's own.
+//
+// The chooser shows every map's name at once where the names fit in a row. On a phone they do
+// not, so it is a select there; on any screen worked by finger, and below the wide layout, the
+// control takes the large size, which is tall enough to hit.
+//
+// Lego: esa-button-toggle or esa-select (Ecology web components) above the panel.
 @Component({
   selector: 'app-sites-block',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SitesPanel],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    @if (data().sites; as sites) {
+    @if (options().length > 1) {
+      @if (phone()) {
+        <esa-select
+          class="map-choice map-choice--select"
+          size="lg"
+          label="Map"
+          [options]="options()"
+          [value]="shown()"
+          (change)="onChoose($event)"
+        ></esa-select>
+      } @else {
+        <esa-button-toggle
+          class="map-choice"
+          label="Map"
+          [size]="large() ? 'lg' : 'sm'"
+          [options]="options()"
+          [value]="shown()"
+          (change)="onChoose($event)"
+        ></esa-button-toggle>
+      }
+    }
+    @if (current(); as map) {
       <app-sites-panel
-        [config]="sites"
+        [config]="map.config"
         [tall]="tall()"
-        (loaded)="tracker().sitesLoaded($event)"
-        (settled)="tracker().sitesSettled($event)"
+        (loaded)="first() && tracker().sitesLoaded($event)"
+        (settled)="first() && tracker().sitesSettled($event)"
       />
     }
   `,
@@ -135,6 +181,28 @@ export class SitesBlock {
   readonly tracker = input.required<TileTracker>();
   /** A taller map, for the map template. */
   readonly tall = input(false, { transform: booleanAttribute });
+
+  /** Too narrow for the map names in a row. */
+  protected readonly phone = mediaSignal(PHONE_QUERY);
+  private readonly wide = mediaSignal(WIDE_SCREEN_QUERY);
+  private readonly touch = mediaSignal(TOUCH_QUERY);
+  /** A screen where the chooser is hit with a finger, or may be. */
+  protected readonly large = computed(() => this.touch() || !this.wide());
+
+  protected readonly options = computed(() =>
+    this.data().maps.map((map, index) => ({ label: map.title, value: String(index) })),
+  );
+  // The titles stay the same when a filter changes, so a choice holds until the page changes.
+  private readonly titles = computed(() => this.data().maps.map((map) => map.title).join('\n'));
+  /** Which map is shown, as its place in the list; the first one again when the page changes. */
+  protected readonly shown = linkedSignal<string, string>({ source: this.titles, computation: () => '0' });
+  protected readonly current = computed(() => this.data().maps[Number(this.shown())] ?? null);
+  protected readonly first = computed(() => this.shown() === '0');
+
+  protected onChoose(event: Event): void {
+    const value = (event as EcologyChange).detail?.value;
+    if (typeof value === 'string' && value !== this.shown()) this.shown.set(value);
+  }
 }
 
 @Component({
@@ -248,15 +316,48 @@ export class EmbedsBlock {
   template: `
     <esa-card [title]="'Program Description'">
       @if (description().length > 0 || approach().length > 0) {
+        @let text = story();
         <div class="prose">
-          @for (paragraph of description(); track $index) {
+          @for (paragraph of text.description; track $index) {
             <p>{{ paragraph }}</p>
           }
-          @if (approach().length > 0) {
+          @if (text.approach.length > 0) {
             <h4 class="prose__heading typography-label-md-strong">Monitoring Approach</h4>
-            @for (paragraph of approach(); track $index) {
+            @for (paragraph of text.approach; track $index) {
               <p>{{ paragraph }}</p>
             }
+          }
+          <!-- A combined page names each part it took in. Each part is a disclosure holding what
+               it is and how it is monitored; on a page of many parts they start closed, so the
+               reader sees the names and opens the one they came for. -->
+          @if (text.parts.length > 0) {
+            <div class="parts">
+              @if (text.parts.length >= foldFrom) {
+                <button type="button" class="parts__all typography-body-sm" (click)="open.set(!open())">
+                  {{ open() ? 'Close all parts' : 'Open all ' + text.parts.length + ' parts' }}
+                </button>
+              }
+              @for (part of text.parts; track part.name) {
+                <details class="part" [open]="open()">
+                  <summary class="part__summary">
+                    <h4 class="prose__part typography-label-md-strong">{{ part.name }}</h4>
+                  </summary>
+                  <div class="part__text">
+                    @for (paragraph of part.description; track $index) {
+                      <p>{{ paragraph }}</p>
+                    }
+                    @if (part.approach.length > 0) {
+                      @if (part.description.length > 0) {
+                        <h5 class="part__approach typography-label-md">Monitoring approach</h5>
+                      }
+                      @for (paragraph of part.approach; track $index) {
+                        <p>{{ paragraph }}</p>
+                      }
+                    }
+                  </div>
+                </details>
+              }
+            </div>
           }
         </div>
       } @else {
@@ -279,6 +380,14 @@ export class ProgramStory {
   readonly approach = input.required<readonly string[]>();
 
   protected readonly empty = EMPTY_TEXT.about;
+  protected readonly foldFrom = FOLD_PARTS_FROM;
+  /** The page's own text, and each named part with its description and approach together. */
+  protected readonly story = computed(() => splitStory(this.description(), this.approach()));
+  /** Whether the parts are open: a few start open, many start closed. Open all and Close all set it. */
+  protected readonly open = linkedSignal<number, boolean>({
+    source: () => this.story().parts.length,
+    computation: (count) => count < FOLD_PARTS_FROM,
+  });
 }
 
 @Component({
@@ -351,8 +460,6 @@ export class ProgramPartners {
 export class HeaderLinks {
   readonly links = input.required<readonly RelatedLink[]>();
 }
-
-type EcologyChange = CustomEvent<{ value?: string | string[] }>;
 
 interface FilterView {
   filter: PageFilter;

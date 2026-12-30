@@ -6,7 +6,7 @@ export const STAFF_MODE_KEY = 'mon-staff';
 /**
  * Staff mode shows the controls that write to the database or describe the stack: the page
  * layout control, Program Settings, the layout column and filter in the list, and the
- * connection line in the footer. A visitor never sees them.
+ * connection line above the footer. A visitor never sees them.
  *
  * Turn it on with ?staff=1 on any address and off with ?staff=0; the choice is remembered in
  * this browser. It hides controls, it does not secure them: in LT Info the same controls sit

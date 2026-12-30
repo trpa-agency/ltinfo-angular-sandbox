@@ -268,7 +268,7 @@ test.describe('Sandbox.API contract', () => {
     expect(categories.reduce((sum, category) => sum + category.ProgramCount, 0)).toBe(
       seed.programs,
     );
-    expect(categories.find((category) => category.CategoryName === seed.ozone.category)).toEqual(
+    expect(categories.find((category) => category.CategoryName === seed.pollutants.category)).toEqual(
       expect.objectContaining({ ProgramCount: seed.airQualityPrograms }),
     );
   });
@@ -367,7 +367,7 @@ test.describe('Sandbox.API contract', () => {
 
     // The four programs the page tests open are seeded with the layout each test expects.
     for (const expected of [
-      seed.ozone,
+      seed.pollutants,
       seed.yellowCress,
       seed.nearshoreHealth,
       seed.standComposition,
@@ -382,30 +382,30 @@ test.describe('Sandbox.API contract', () => {
     }
   });
 
-  test('GET /monitoring-programs/41 returns the Ozone detail with its partners', async ({
+  test('GET /monitoring-programs/67 returns the Criteria Pollutants detail with its partners', async ({
     request,
   }) => {
-    const response = await request.get(programPath(seed.ozone.id));
+    const response = await request.get(programPath(seed.pollutants.id));
     expect(response.status()).toBe(200);
     const program = (await response.json()) as ProgramDetail;
 
     expect(Object.keys(program).sort()).toEqual(DETAIL_KEYS);
     expect(program).toEqual(
       expect.objectContaining({
-        MonitoringProgramID: seed.ozone.id,
-        MonitoringProgramName: seed.ozone.name,
-        CategoryName: seed.ozone.category,
-        IsFeatured: seed.ozone.isFeatured,
-        PartnerCount: seed.ozone.partners,
+        MonitoringProgramID: seed.pollutants.id,
+        MonitoringProgramName: seed.pollutants.name,
+        CategoryName: seed.pollutants.category,
+        IsFeatured: seed.pollutants.isFeatured,
+        PartnerCount: seed.pollutants.partners,
         MonitoringProgramDescription: null,
-        Template: seed.ozone.template,
-        ImageCount: seed.ozone.photos,
+        Template: seed.pollutants.template,
+        ImageCount: seed.pollutants.photos,
       }),
     );
     expect(program.ThemeColor).toMatch(HEX_COLOR);
     expect(program.MonitoringApproach).toEqual(expect.any(String));
 
-    expect(program.Partners).toHaveLength(seed.ozone.partners);
+    expect(program.Partners).toHaveLength(seed.pollutants.partners);
     for (const partner of program.Partners) {
       expect(Object.keys(partner).sort()).toEqual([
         'OrganizationID',
@@ -420,18 +420,18 @@ test.describe('Sandbox.API contract', () => {
       ).toBe(true);
     }
     expect(new Set(program.Partners.map((partner) => partner.OrganizationID)).size).toBe(
-      seed.ozone.partners,
+      seed.pollutants.partners,
     );
   });
 
-  test('GET /monitoring-programs/41 returns its photo and its chart and map settings', async ({
+  test('GET /monitoring-programs/67 returns its photos and its chart and map settings', async ({
     request,
   }) => {
-    const program = (await (await request.get(programPath(seed.ozone.id))).json()) as ProgramDetail;
+    const program = (await (await request.get(programPath(seed.pollutants.id))).json()) as ProgramDetail;
 
-    // One photo, which is the key photo, with a caption and a credit.
+    // Two photos; the first is the key photo, with a caption and a credit.
     expectImages(program);
-    expect(program.Images).toHaveLength(seed.ozone.photos);
+    expect(program.Images).toHaveLength(seed.pollutants.photos);
     expect(program.Images[0]).toEqual(
       expect.objectContaining({
         IsKeyPhoto: true,
@@ -440,11 +440,11 @@ test.describe('Sandbox.API contract', () => {
       }),
     );
 
-    // Two measures, a sites layer, and a sites-per-year count: three charts and one map.
+    // Twelve measures, a sites layer, and a sites-per-year count: 13 charts and one map.
     expectDashboardConfig(program);
     const config = program.DashboardConfig;
     expect(config).not.toBeNull();
-    expect(config!.measures).toHaveLength(seed.ozone.chartPanels - 1);
+    expect(config!.measures).toHaveLength(seed.pollutants.chartPanels - 1);
     expect(config!.sitesLayer).toEqual(expect.any(Object));
     expect(config!.sitesPerYear).toEqual(expect.any(Object));
   });
@@ -600,7 +600,7 @@ test.describe('Sandbox.API contract', () => {
     }
   });
 
-  test('GET /monitoring-sites returns 1,842 points: 881 sites, 927 areas, and 34 lines', async ({
+  test('GET /monitoring-sites returns 1,818 points: 857 sites, 927 areas, and 34 lines', async ({
     request,
   }) => {
     const sitesResponse = await request.get('monitoring-sites');
@@ -658,11 +658,11 @@ test.describe('Sandbox.API contract', () => {
     }
 
     // The same settings the program's own route returns.
-    const ozone = rows.find((row) => row.MonitoringProgramID === seed.ozone.id)!;
-    const detail = (await (await request.get(`monitoring-programs/${seed.ozone.id}`)).json()) as {
+    const pollutants = rows.find((row) => row.MonitoringProgramID === seed.pollutants.id)!;
+    const detail = (await (await request.get(`monitoring-programs/${seed.pollutants.id}`)).json()) as {
       DashboardConfig: Record<string, unknown>;
     };
-    expect(ozone.DashboardConfig).toEqual(detail.DashboardConfig);
+    expect(pollutants.DashboardConfig).toEqual(detail.DashboardConfig);
 
     // A program with no settings is left out.
     expect(ids).not.toContain(seed.instreamFlow.id);
@@ -687,22 +687,22 @@ test.describe('Sandbox.API contract', () => {
   test('PATCH /monitoring-programs/{id} rejects a value that is not a boolean', async ({
     request,
   }) => {
-    const before = (await (await request.get(programPath(seed.ozone.id))).json()) as ProgramDetail;
+    const before = (await (await request.get(programPath(seed.pollutants.id))).json()) as ProgramDetail;
 
-    const response = await request.patch(programPath(seed.ozone.id), {
+    const response = await request.patch(programPath(seed.pollutants.id), {
       data: { IsFeatured: 'yes' },
     });
     expect(response.status()).toBe(400);
 
     // A refused request changes nothing.
-    const after = (await (await request.get(programPath(seed.ozone.id))).json()) as ProgramDetail;
+    const after = (await (await request.get(programPath(seed.pollutants.id))).json()) as ProgramDetail;
     expect(after.IsFeatured).toBe(before.IsFeatured);
   });
 
   test('PATCH /monitoring-programs/{id} answers 400 for an unknown template', async ({
     request,
   }) => {
-    const path = programPath(seed.ozone.id);
+    const path = programPath(seed.pollutants.id);
     const before = (await (await request.get(path)).json()) as ProgramDetail;
 
     for (const value of ['grid', 'Map', '', 5]) {
@@ -750,10 +750,10 @@ test.describe('Sandbox.API contract', () => {
     expect(methodsByPath.get('/summary')).toEqual(['get']);
   });
 
-  test('PATCH /monitoring-programs/41 saves IsFeatured, reads back, and is restored', async ({
+  test('PATCH /monitoring-programs/67 saves IsFeatured, reads back, and is restored', async ({
     request,
   }) => {
-    const path = programPath(seed.ozone.id);
+    const path = programPath(seed.pollutants.id);
     const original = (await (await request.get(path)).json()) as ProgramDetail;
     const flipped = !original.IsFeatured;
     const featuredBefore = (
@@ -774,7 +774,7 @@ test.describe('Sandbox.API contract', () => {
       const programs = (await (
         await request.get('monitoring-programs')
       ).json()) as ProgramSummary[];
-      expect(programs.find((program) => program.MonitoringProgramID === seed.ozone.id)).toEqual(
+      expect(programs.find((program) => program.MonitoringProgramID === seed.pollutants.id)).toEqual(
         expect.objectContaining({ IsFeatured: flipped }),
       );
       expect(programs.filter((program) => program.IsFeatured)).toHaveLength(
@@ -792,10 +792,10 @@ test.describe('Sandbox.API contract', () => {
     expect(programs.filter((program) => program.IsFeatured)).toHaveLength(featuredBefore);
   });
 
-  test('PATCH /monitoring-programs/41 saves Template, reads back, and is restored', async ({
+  test('PATCH /monitoring-programs/67 saves Template, reads back, and is restored', async ({
     request,
   }) => {
-    const path = programPath(seed.ozone.id);
+    const path = programPath(seed.pollutants.id);
     const original = (await (await request.get(path)).json()) as ProgramDetail;
     const countOf = async (template: Template): Promise<number> =>
       ((await (await request.get('monitoring-programs')).json()) as ProgramSummary[]).filter(
@@ -819,7 +819,7 @@ test.describe('Sandbox.API contract', () => {
         const programs = (await (
           await request.get('monitoring-programs')
         ).json()) as ProgramSummary[];
-        expect(programs.find((program) => program.MonitoringProgramID === seed.ozone.id)).toEqual(
+        expect(programs.find((program) => program.MonitoringProgramID === seed.pollutants.id)).toEqual(
           expect.objectContaining({ Template: template }),
         );
         expect(await countOf(original.Template)).toBe(originalCountBefore - 1);

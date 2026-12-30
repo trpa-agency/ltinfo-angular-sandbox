@@ -3,7 +3,7 @@
 // with its topic legend, All Programs, and About Monitoring, plus the sticky nav row that
 // scrolls to those sections. The topic grouping is checked first, in Node.
 //
-// The map draws 1,842 points on one canvas, so the tests read what it shows from
+// The map draws 1,818 points on one canvas, so the tests read what it shows from
 // its host element: data-state (loading, ready, error), data-points (sites drawn),
 // and data-highlighted (sites in color; the rest are gray). The canvas itself is sampled
 // to check that the colors are the topic colors and gray. The map tiles come from Esri's
@@ -357,14 +357,14 @@ test.describe('Home page', () => {
 
     // By program name: one card stays, open, under its topic, with just the match; the map
     // shows its sites. The headline measures step aside, so the results sit under the hero.
-    await searchBox(page).fill('ozone');
+    await searchBox(page).fill(seed.pollutants.search);
     await expect(cards(page)).toHaveCount(1);
     await expect(page.locator('.topic')).toHaveCount(1);
     await expect(page.locator('.topic__name')).toHaveText(['Air, Climate, and Noise']);
     await expect(headlines(page)).toHaveCount(0);
-    await expect(programLinks(page)).toHaveText([new RegExp(`^${seed.ozone.name.replace(/[()]/g, '\\$&')}`)]);
-    const ozone = all.find((program) => program.MonitoringProgramID === seed.ozone.id)!;
-    await expectHighlighted(page, ozone.SiteCount);
+    await expect(programLinks(page)).toHaveText([new RegExp(`^${seed.pollutants.name.replace(/[()]/g, '\\$&')}`)]);
+    const pollutants = all.find((program) => program.MonitoringProgramID === seed.pollutants.id)!;
+    await expectHighlighted(page, pollutants.SiteCount);
     await expect(mapTitle(page)).toHaveText('Search results');
 
     // By partner name: every program that partner works on, in its category's card.
@@ -425,7 +425,7 @@ test.describe('Home page', () => {
     await expect(page.locator('.cat__head[aria-expanded="true"]')).toHaveCount(0);
   });
 
-  test('the site map draws all 1,842 sites in their topic colors, and the rest gray when a category is open', async ({
+  test('the site map draws all 1,818 sites in their topic colors, and the rest gray when a category is open', async ({
     page,
   }) => {
     await page.goto('/');
@@ -559,7 +559,7 @@ test.describe('A search explains its matches', () => {
     const hints = page.locator('.prog__partner:visible');
     await expect(hints.first()).toHaveText('Partner: Desert Research Institute');
     // A match on the program's own name needs no explaining.
-    await searchBox(page).fill('ozone');
+    await searchBox(page).fill(seed.pollutants.search);
     await expect(programLinks(page).first()).toBeVisible();
     await expect(page.locator('.prog__partner:visible')).toHaveCount(0);
   });
@@ -613,8 +613,8 @@ test.describe('Nav row and sections', () => {
   test('on a program page no nav item is current, and a nav item opens the home page at its section', async ({
     page,
   }) => {
-    await page.goto(`/programs/${seed.ozone.id}`);
-    await expect(page.getByRole('heading', { level: 1, name: seed.ozone.name })).toBeVisible();
+    await page.goto(`/programs/${seed.pollutants.id}`);
+    await expect(page.getByRole('heading', { level: 1, name: seed.pollutants.name })).toBeVisible();
     await expectActiveNav(page, null);
 
     await navLink(page, LAST.nav).click();

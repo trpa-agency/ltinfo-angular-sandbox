@@ -1,6 +1,6 @@
 {
- "MonitoringProgramDescription": null,
- "MonitoringApproach": "Known nest sites are visited regularly during the incubation and fledging periods to determine reproductive success. Monthly boat surveys during non-winter months are conducted to identify any new nest sites surrounding Lake Tahoe, and ad-hoc surveys are conducted in other areas in support of environmental assessments for proposed projects.",
+ "MonitoringProgramDescription": "Bald eagles nest around Lake Tahoe and spend the winter here. This page reports the active nests found each breeding season and the eagles counted in the yearly winter survey.\n\n## Wintering bald eagles\n\nProvide a minimum of 2 Bald Eagle (Winter) population sites.\n\nProvide disturbance zones and influence zones for Bald Eagle (Winter).",
+ "MonitoringApproach": "## Nesting bald eagles\n\nKnown nest sites are visited regularly during the incubation and fledging periods to determine reproductive success. Monthly boat surveys during non-winter months are conducted to identify any new nest sites surrounding Lake Tahoe, and ad-hoc surveys are conducted in other areas in support of environmental assessments for proposed projects.\n\n## Wintering bald eagles\n\nProfessional and volunteer biologists stationed at a series of observation points surrounding Lake Tahoe record all observed eagles over the same four-hour period once a year following protocols developed by the National Wildlife Federation.",
  "Partners": [
   {
    "OrganizationID": 7,
@@ -21,6 +21,16 @@
    "OrganizationID": 9,
    "OrganizationName": "U.S. Forest Service - Lake Tahoe Basin Management Unit",
    "OrganizationShortName": "USFS - LTBMU"
+  },
+  {
+   "OrganizationID": 52,
+   "OrganizationName": "Tahoe Institute for Natural Science",
+   "OrganizationShortName": "TINS"
+  },
+  {
+   "OrganizationID": 42,
+   "OrganizationName": "California Department of Fish & Wildlife",
+   "OrganizationShortName": "CDFW"
   }
  ],
  "Images": [
@@ -30,6 +40,13 @@
    "Caption": "Adult Bald Eagle",
    "PhotoCredit": null,
    "IsKeyPhoto": true
+  },
+  {
+   "MonitoringProgramImageID": 3003,
+   "Url": "https://internalapi.laketahoeinfo.org/file-resources/4fc15216-360b-4088-8857-f332b5e37171",
+   "Caption": "Bald Eagle in the wintertime in Lake Tahoe",
+   "PhotoCredit": "TRPA",
+   "IsKeyPhoto": false
   }
  ],
  "DashboardConfig": {
@@ -50,14 +67,17 @@
    },
    {
     "title": "Wintering bald eagles",
-    "sub": "Individuals counted each year.",
+    "sub": "Bald eagles counted in the annual winter survey, with the threshold of 2.",
     "layer": 96,
     "where": "Wildlife_Species = 'Bald Eagle - winter'",
     "x": "Year",
     "y": "Total",
     "yName": "Individuals",
     "yLabel": "Individuals",
-    "type": "bar"
+    "type": "bar",
+    "standard": {
+     "value": 2
+    }
    }
   ],
   "mapLayer": {
@@ -83,30 +103,56 @@
      "label": "Years reproductive"
     }
    ]
-  }
+  },
+  "moreMaps": [
+   {
+    "mapLayer": {
+     "service": "https://maps.trpa.org/server/rest/services/Wildlife_Habitat/MapServer",
+     "layer": 1,
+     "title": "Bald eagle winter habitat",
+     "unit": "habitat area",
+     "unitPlural": "Habitat areas",
+     "name": "WINTER_HABITAT",
+     "countAsSites": false,
+     "fields": [
+      {
+       "field": "WINTER_HABITAT",
+       "label": "Area"
+      }
+     ]
+    }
+   }
+  ]
  },
  "RelatedLinks": [
   {
    "Dashboard": "Threshold Dashboard",
    "Label": "Nesting Bald Eagle Population Sites",
    "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/160"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Wintering Bald Eagle Population Sites",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/159"
   }
  ],
  "MonitoringProgramID": 4,
- "MonitoringProgramName": "Nesting Bald Eagle",
+ "MonitoringProgramName": "Bald Eagle Population",
  "CategoryID": 8,
  "CategoryName": "Wildlife",
  "ThemeColor": "#9E2220",
- "IsFeatured": false,
- "PartnerCount": 4,
+ "IsFeatured": true,
+ "PartnerCount": 6,
  "Template": "charts",
- "ImageCount": 1,
+ "ImageCount": 2,
  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/a12cd824-a57b-45b8-a81b-cca05b501c99",
  "SiteCount": 0,
  "PartnerNames": [
   "California Department of Parks and Recreation",
   "Nevada Tahoe Resource Team – Nevada Department of Wildlife",
   "Tahoe Regional Planning Agency",
-  "U.S. Forest Service - Lake Tahoe Basin Management Unit"
+  "U.S. Forest Service - Lake Tahoe Basin Management Unit",
+  "Tahoe Institute for Natural Science",
+  "California Department of Fish & Wildlife"
  ]
 }

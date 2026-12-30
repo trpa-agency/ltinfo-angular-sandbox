@@ -25,30 +25,75 @@ export const TEMPLATE_LABELS: Record<Template, string> = {
 /** What Sandbox.Database seeds. Change a number here when the seed changes. */
 export const seed = {
   database: 'LTInfoSandbox',
-  programs: 114,
+  programs: 84,
   /** The Draft Master List's 12 categories, plus Recreation, Scenic Resources, and Climate and Lake Conditions. */
   categories: 15,
-  featured: 16,
-  /** The 16 programs seed.sql marks IsFeatured = 1, so a stray one is named in the failure. */
-  featuredIds: [13, 16, 33, 34, 36, 39, 61, 62, 63, 64, 65, 66, 69, 76, 77, 82],
-  partnerLinks: 318,
+  /**
+   * The programs the Draft Master List marks Yes or Maybe under Featured (the featured list of
+   * extra-categories.json), since Dec. 30, 2026. Forest Treatments (9942) is one of them and is
+   * a placeholder page.
+   */
+  featured: 34,
+  /** The 34 programs seed.sql marks IsFeatured = 1, so a stray one is named in the failure. */
+  featuredIds: [
+    2, 4, 6, 10, 12, 13, 14, 15, 33, 34, 36, 39, 43, 48, 49, 61, 62, 63, 64, 65, 66, 67, 68, 69, 76, 77, 78, 82, 9093, 9787, 9789,
+    9790, 9797, 9942,
+  ],
+  partnerLinks: 249,
   /** How many programs use each page layout. */
-  templates: { map: 42, charts: 63, context: 9 },
-  /** Program photos: 67 files across 40 programs; the other 74 programs have none. */
-  photos: 67,
-  programsWithPhotos: 40,
-  /** The charts layout, and the program the detail and write tests use. One photo. */
-  ozone: {
-    id: 41,
-    name: 'Ozone (O3)',
+  templates: { map: 27, charts: 44, context: 13 },
+  /** Program photos: 66 files across 35 programs; the other 49 programs have none. */
+  photos: 66,
+  programsWithPhotos: 35,
+  /**
+   * Criteria Pollutants: the charts layout, and the program the detail and write tests use. LT
+   * Info's Air Quality program (67) renamed, with the charts of the six pollutant pages (Ozone 41,
+   * PM2.5 46, PM10 45, Carbon Monoxide 26, Nitrogen Dioxide 73, and Oxides of Nitrogen 42), which
+   * were their own pages until Dec. 30, 2026. Two photos: the key photo and one in the gallery.
+   */
+  pollutants: {
+    id: 67,
+    name: 'Criteria Pollutants',
     category: 'Air Quality',
-    partners: 6,
-    isFeatured: false,
+    partners: 8,
+    firstPartner: 'Lake Tahoe Community College (LTCC)',
+    isFeatured: true,
     template: 'charts',
-    photos: 1,
-    /** Two measures, plus the sites-monitored-each-year chart. */
-    chartPanels: 3,
+    photos: 2,
+    /** Twelve measures, plus the stations-monitored-each-year chart. */
+    chartPanels: 13,
     sitesPanels: 1,
+    /** A word only this program's name holds, for the search tests. */
+    search: 'criteria',
+    /** Another program of the same category, for the tests that move between them. */
+    neighbor: 'Visibility',
+    neighborId: 43,
+    /**
+     * The headings that group the charts by pollutant, in page order. Nitrogen dioxide leads:
+     * its annual average is the one chart with a single latest value, so it is the headline.
+     */
+    headings: [
+      'Nitrogen dioxide (NO2)',
+      'Ozone (O3)',
+      'Particulate matter 2.5 (PM2.5)',
+      'Particulate matter 10 (PM10)',
+      'Carbon monoxide (CO)',
+      'Oxides of nitrogen (NOX)',
+    ],
+    /** The first chart, which the header's headline tile and the home page tile read. */
+    leadChart: 'Annual average nitrogen dioxide',
+    headlineLabel: 'NO2 (ppb)',
+    /**
+     * The daily charts that offer a statistic, with the choices as the page names them. The
+     * source table files each under several spellings, which the `merge` setting reads as one.
+     */
+    dailyChoices: {
+      'Daily ozone by station': ['1-hour maximum', '8-hour maximum'],
+      'Daily fine particulate matter by station': ['24-hour average', '24-hour maximum'],
+      'Daily particulate matter by station': ['24-hour average', '24-hour maximum'],
+      'Daily carbon monoxide by station': ['1-hour maximum', '8-hour maximum'],
+    },
+    oldIds: [41, 46, 45, 26, 73, 42],
   },
   /** The map layout. Four photos: the key photo and three in the gallery. */
   yellowCress: {
@@ -163,24 +208,40 @@ export const seed = {
       'Sand Harbor visitors by month',
     ],
   },
-  /** A charts page on a table with a row a month and a column a service, the month as text. */
-  transitRidership: {
-    id: 9934,
-    name: 'Transit Ridership',
+  /**
+   * Transit: the routes map and its chart, with the ridership charts (a table with a row a month
+   * and a column a service, the month as text). The ridership charts were the Transit Ridership
+   * page (9934) until Dec. 30, 2026.
+   */
+  transit: {
+    id: 36,
+    name: 'Transit',
     category: 'Transportation',
     partners: 4,
+    /** The 21 routes, each a mapped line. */
+    sites: 21,
+    headings: ['Routes', 'Ridership'],
+    ownCharts: ['Transit routes by provider'],
     charts: ['Rides each month, by service', 'Rides each year, by service', 'Rides by month of the year'],
+    oldIds: [9934],
     /** The six service columns, in the order the charts stack them. */
     services: ['TTD fixed routes', 'TART fixed routes', 'TART Connect', 'Lake Link', 'TTD paratransit', 'TART paratransit'],
   },
-  /** A charts page on one table of counts from three sources, each charted as shares. */
-  modeShare: {
-    id: 9935,
-    name: 'Travel Mode Share',
+  /**
+   * Travel Behavior: vehicle miles traveled, with the mode share charts (one table of counts
+   * from three sources, each charted as shares). The mode share charts were the Travel Mode
+   * Share page (9935) until Dec. 30, 2026.
+   */
+  travelBehavior: {
+    id: 69,
+    name: 'Travel Behavior',
     category: 'Transportation',
     partners: 1,
+    headings: ['Vehicle miles traveled', 'Mode share'],
+    ownCharts: ['Vehicle miles traveled'],
     charts: ['Mode share in TRPA travel surveys', 'Mode share in Replica', 'Mode share in LOCUS'],
     sources: ['Survey', 'Replica', 'LOCUS'],
+    oldIds: [9935],
   },
   /** A charts page on a table with a Year column and a Month column, read as one date axis. */
   effectivePopulation: {
@@ -213,15 +274,103 @@ export const seed = {
     charts: ['Planned plots by forest type', 'Forest the plots represent', 'Expected margin of error for a forest type'],
     files: ['planned-plots.json', 'frame-acres.json', 'margin-of-error.json'],
   },
-  airQualityPrograms: 8,
+  /**
+   * The pages the Draft Master List combines, combined on Dec. 30, 2026: the page that stayed
+   * and the pages it took in, whose addresses go to it now (COMBINED_PAGES in app.routes.ts).
+   */
+  combined: {
+    43: [44],
+    78: [9034],
+    9797: [9796, 9798],
+    63: [32],
+    9790: [58, 9794, 17, 21, 18, 20, 19],
+    69: [9935],
+    36: [9934],
+    54: [56, 57, 55, 53, 22, 52, 51, 50, 25, 24, 23],
+    66: [11],
+    4: [3],
+    68: [9901, 9902, 9903],
+  },
+  /**
+   * Uncommon and Sensitive Plants: a combined page with two maps (a chooser picks one), its
+   * charts under three headings, and its text in parts, each under the name of the page it
+   * came from. It was the Tahoe Draba page.
+   */
+  sensitivePlants: {
+    id: 54,
+    name: 'Uncommon and Sensitive Plants',
+    category: 'Uncommon and Sensitive Plants',
+    headings: ['Rare plants', 'Plant communities', 'Fens, marshes, and swamps'],
+    charts: 10,
+    maps: ['Rare plant subpopulations', 'Fen, marsh, and swamp assessment units'],
+    /** The first part names of the description: the page's own text, then the pages it took in. */
+    firstParts: ['Tahoe draba', 'Cup Lake draba'],
+    /** Every part of the text: ten the description names, and two marshes only the approach names. */
+    parts: 12,
+    /** What the site count tile says it counts, on a page of two maps. */
+    siteCountNote: 'Rare plant subpopulations map only',
+    /** The four plants the two population charts offer. */
+    plants: ['Tahoe draba', 'Cup Lake draba', 'Galena Creek rockcress', 'Long-petaled lewisia'],
+  },
+  /** Demographics: LT Info's Socio-Economic program (68), with the population, age, and race and ethnicity pages. */
+  demographics: {
+    id: 68,
+    name: 'Demographics',
+    category: 'Demographics and Socioeconomics',
+    headings: ['Population', 'Age', 'Race and ethnicity'],
+    charts: 7,
+    maps: 2,
+    /** The parts of its text carry the same names as the chart headings; three parts start open. */
+    parts: ['Population', 'Age', 'Race and ethnicity'],
+    /** "On this page" in the side navigation: the sections, and the chart groups inside Measurements. */
+    outline: ['Measurements', 'Population', 'Age', 'Race and ethnicity', 'Sites', 'About This Program'],
+  },
+  /** The list programs with no data yet: a content page that says what it will show. */
+  placeholders: [
+    { id: 9940, name: 'AIS Fish Ecological Impact Study', category: 'Aquatic Invasive Species', featured: false },
+    { id: 9941, name: 'Eyes on the Lake and Early Detection', category: 'Aquatic Invasive Species', featured: false },
+    { id: 9942, name: 'Forest Treatments', category: 'Fire Dynamics', featured: true },
+    { id: 28, name: 'East Shore Parking Counts', category: 'Transportation', featured: false },
+  ],
+  /** Forest Treatments is featured with no data yet, so it points to where its numbers are today. */
+  forestTreatmentsLink: {
+    id: 9942,
+    text: 'EIP Project Tracker: Acres of Forest Fuels Reduction Treatment',
+    href: 'https://eip.laketahoeinfo.org/eip-performance-measures/19',
+  },
+  airQualityPrograms: 2,
   unknownId: 999999,
+  /**
+   * The Lake Tahoe Info header and footer around every page (src/app/lib/ltinfo-shell.ts): where
+   * the logo goes, the navy of the nav row and footer, the menu of LT Info sites in its order,
+   * and the live dashboard the footer points to.
+   */
+  shell: {
+    home: 'https://laketahoeinfo.org',
+    navy: 'rgb(11, 31, 65)',
+    siteName: 'Monitoring Dashboard',
+    sites: [
+      'LT Info Home',
+      'Climate Resilience Dashboard',
+      'EIP Project Tracker',
+      'Lake Clarity Tracker',
+      'Monitoring Dashboard',
+      'Parcel Tracker',
+      'Threshold Dashboard',
+      'Transportation Tracker',
+      'Projects',
+      'Data Center',
+      'News and Announcements',
+    ],
+    live: 'https://monitoring.laketahoeinfo.org/',
+  },
   /** GET /summary, and the totals in the home page hero. */
-  summary: { programs: 114, categories: 15, mappedSites: 1842, partners: 61, photos: 67 },
+  summary: { programs: 84, categories: 15, mappedSites: 1818, partners: 61, photos: 66 },
   /** GET /monitoring-sites: one point per site, and one per mapped area or line. */
-  sites: { total: 1842, site: 881, area: 927, line: 34 },
+  sites: { total: 1818, site: 857, area: 927, line: 34 },
   /** Three categories the home page tests open. Folder is the /category/:folder address. */
-  airQuality: { name: 'Air Quality', folder: 'air-quality', programs: 8, sites: 30 },
-  waterQuality: { name: 'Water Quality', folder: 'water-quality', programs: 12, sites: 107 },
+  airQuality: { name: 'Air Quality', folder: 'air-quality', programs: 2, sites: 6 },
+  waterQuality: { name: 'Water Quality', folder: 'water-quality', programs: 11, sites: 107 },
   /** One program and no mapped sites. */
   recreation: { name: 'Recreation', folder: 'recreation', programs: 1, sites: 0, program: 'Recreation Threshold Monitoring' },
   /**
@@ -236,7 +385,7 @@ export const seed = {
   },
   splitCategory: 'biodiversity',
   /** The category pages that were under Biodiversity are under now, by program id. */
-  regrouped: { 63: 'Fisheries', 2: 'Wildlife', 39: 'Uncommon and Sensitive Plants', 17: 'Forest Structure', 40: 'Transportation' },
+  regrouped: { 63: 'Fisheries', 2: 'Wildlife', 39: 'Uncommon and Sensitive Plants', 9682: 'Forest Structure', 40: 'Transportation' },
   /** A Water Quality program with mapped sites, for the program hover. */
   periphyton: { id: 13, name: 'Periphyton', sites: 54 },
 } as const;

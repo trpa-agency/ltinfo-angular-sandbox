@@ -1159,6 +1159,19 @@ export interface SitesPanelConfig {
   siteProfile?: SiteProfileConfig | null;
 }
 
+/**
+ * One entry of a program's moreMaps: another map on a page that maps more than one thing, such
+ * as fire perimeters beside management zones. Each map is kept whole, with its own colors,
+ * list, and overlays, and the page shows one at a time behind a chooser.
+ */
+export interface MoreMapConfig {
+  /** What the chooser calls this map; the panel's own title when omitted. */
+  title?: string;
+  sitesLayer?: SitesLayerConfig;
+  mapLayer?: MapLayerConfig;
+  overlays?: OverlayConfig[];
+}
+
 export type SitesSourceKind = 'sites' | 'areas' | 'geojson' | 'none';
 
 /** Which source the panel will load, in the order of preference the page template used. */
@@ -1320,6 +1333,11 @@ export interface TileState {
   years: number[];
   /** The first measure's latest value, once its rows are in; null when it has none. */
   headline?: TileHeadline | null;
+  /**
+   * On a page of more than one map, the name of the map the site count comes from. The count
+   * is that map's alone, and the tile says so. Null or absent on a page of one map.
+   */
+  onlyMap?: string | null;
 }
 
 export const TILE_LOADING = '…';
@@ -1364,14 +1382,18 @@ export function summaryTiles(state: TileState): Tile[] {
     active = { key: 'active', label: 'Active sites', value: TILE_NA, sub: 'No fixed sites' };
   } else if (sites.kind === 'areas') {
     const pickedText = sites.picked != null && sites.picked !== '' ? `, ${sites.picked}` : '';
-    total = { key: 'total', label: 'Total sites', value: n(sites.total), sub: `${sites.unitPlural}${pickedText}` };
+    // A page of several maps counts the first one only; its name says what the count covers.
+    const what = state.onlyMap ? `${state.onlyMap} map only` : sites.unitPlural;
+    total = { key: 'total', label: 'Total sites', value: n(sites.total), sub: `${what}${pickedText}` };
     active = { key: 'active', label: 'Active sites', value: TILE_NA, sub: `Not tracked for ${sites.unitPlural.toLowerCase()}` };
   } else {
+    const mappedText = sites.mapped === sites.total ? '' : `${n(sites.mapped)} mapped`;
+    const only = state.onlyMap ? `${state.onlyMap} map only` : '';
     total = {
       key: 'total',
       label: 'Total sites',
       value: n(sites.total),
-      sub: sites.mapped === sites.total ? '' : `${n(sites.mapped)} mapped`,
+      sub: [only, mappedText].filter(Boolean).join(', '),
     };
     active =
       sites.active == null

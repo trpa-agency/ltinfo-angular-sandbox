@@ -53,7 +53,7 @@
  "CategoryID": 11,
  "CategoryName": "Forest Structure",
  "ThemeColor": "#415414",
- "IsFeatured": false,
+ "IsFeatured": true,
  "PartnerCount": 2,
  "Template": "charts",
  "ImageCount": 0,

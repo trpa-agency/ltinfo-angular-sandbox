@@ -1,0 +1,415 @@
+{
+ "MonitoringProgramDescription": "The Tahoe Regional Planning Agency (TRPA) and its partners have monitored criteria pollutants, aerosol species concentrations, and meteorology since the late 1980’s to assess air quality and visibility in the Lake Tahoe Basin. Below are the air quality constituents currently monitored:\n\nOzone (O3) - In the Earth's lower atmosphere, near ground level, ozone is formed when pollutants emitted by cars, power plants, industrial boilers, refineries, chemical plants, and other sources react chemically in the presence of sunlight. Ozone at ground level is a harmful air pollutant. It takes a long time to form and travels long distances from large metro areas to less populated areas such as the Tahoe Basin.\n\nCarbon Monoxide (CO) - CO is a very localized pollutant of concern that mostly comes from automobile exhaust. It is very harmful to human health at sufficiently high concentrations. Because it is a very localized pollutant, it generally only is of concern immediately adjacent to busy roadways or indoors.\n\nOxides of Nitrogen (NOX) - NOX and NO2 is a pollutant that is mostly a concern in large metropolitan areas (over 1 million) and along freeways. It is created mostly through the burning of fossil fuels and automobiles and is mostly a concern due to its impacts on human health at sufficiently high concentrations.\n\nParticulate Matter 2.5 (PM2.5) - PM2.5 in the Tahoe Basin mostly comes from the burning of solid fuels either through wildfires or woodstoves and campfires, as well as vehicle exhaust. It is a hazard to human health and is a major component to reduced visibility.\n\nParticulate Matter 10 (PM10) - PM10 in the Tahoe Basin mostly comes from dust created by snow removal operations, sanding operations, and cars crushing pavement and gravel, as well as smoke from wildfires and woodstoves. It is a hazard to human health.",
+ "MonitoringApproach": "TRPA and its partners monitor five air quality constituents (ozone, carbon monoxide, particulate matter 2.5, particualte matter 10, oxides of nitrogen) at six air quality stations located around the Lake Tahoe Basin. All air quality monitoring is conducted according to strict EPA-standards or EPA-approved equivelant methods. The six air quality stations are operated and funded by a variety of federal, state, local, and educational partners.",
+ "Partners": [
+  {
+   "OrganizationID": 10,
+   "OrganizationName": "Lake Tahoe Community College",
+   "OrganizationShortName": "LTCC"
+  },
+  {
+   "OrganizationID": 8,
+   "OrganizationName": "University of California, Davis",
+   "OrganizationShortName": "UC Davis"
+  },
+  {
+   "OrganizationID": 2,
+   "OrganizationName": "Desert Research Institute",
+   "OrganizationShortName": "DRI"
+  },
+  {
+   "OrganizationID": 1,
+   "OrganizationName": "Tahoe Regional Planning Agency",
+   "OrganizationShortName": "TRPA"
+  },
+  {
+   "OrganizationID": 9,
+   "OrganizationName": "U.S. Forest Service - Lake Tahoe Basin Management Unit",
+   "OrganizationShortName": "USFS - LTBMU"
+  },
+  {
+   "OrganizationID": 6,
+   "OrganizationName": "Placer County Air Pollution Control District",
+   "OrganizationShortName": "PCAPCD"
+  },
+  {
+   "OrganizationID": 5,
+   "OrganizationName": "Washoe County Air Quality Management Division",
+   "OrganizationShortName": "WCAQ"
+  },
+  {
+   "OrganizationID": 4,
+   "OrganizationName": "California Air Resources Board",
+   "OrganizationShortName": "CARB"
+  }
+ ],
+ "Images": [
+  {
+   "MonitoringProgramImageID": 3010,
+   "Url": "https://internalapi.laketahoeinfo.org/file-resources/a876335c-aed0-4306-ac83-6b6cd770f11c",
+   "Caption": "The air quality monitoring site at DL Bliss State Park",
+   "PhotoCredit": "TRPA",
+   "IsKeyPhoto": true
+  },
+  {
+   "MonitoringProgramImageID": 3011,
+   "Url": "https://internalapi.laketahoeinfo.org/file-resources/230d68f1-ec94-4502-a57d-ec4c0c8e6785",
+   "Caption": "Poor air quality caused by wildfire are among the issues for air quality in the Lake Tahoe Basin.",
+   "PhotoCredit": "Lake Tahoe Visitors Authority",
+   "IsKeyPhoto": false
+  }
+ ],
+ "DashboardConfig": {
+  "measures": [
+   {
+    "title": "Annual average nitrogen dioxide",
+    "sub": "Annual average NO2 at the Stateline station, in parts per billion, against the California annual standard.",
+    "layer": 46,
+    "where": "Indicator = 'NO2 - ANNUAL AVG.'",
+    "x": "Year",
+    "y": "Value",
+    "yName": "NO2",
+    "yLabel": "NO2 (ppb)",
+    "standard": {
+     "value": 30,
+     "label": "California standard"
+    },
+    "span": "span-6",
+    "heading": "Nitrogen dioxide (NO2)"
+   },
+   {
+    "title": "Peak 1-hour nitrogen dioxide",
+    "sub": "Highest and 98th percentile 1-hour NO2 at Stateline, in parts per billion. Choose a statistic.",
+    "layer": 46,
+    "where": "Pollutant = 'NO2' AND Indicator <> 'NO2 - ANNUAL AVG.'",
+    "x": "Year",
+    "y": "Value",
+    "yLabel": "NO2 (ppb)",
+    "pick": "Indicator",
+    "pickLabel": "Statistic",
+    "span": "span-6"
+   },
+   {
+    "title": "Daily maximum nitrogen dioxide",
+    "sub": "Daily 1-hour maximum NO2 at Stateline.",
+    "layer": 17,
+    "where": "variable LIKE 'N_2 - 1 hr max%'",
+    "x": "date",
+    "xType": "date",
+    "xLabel": "Date",
+    "y": "value",
+    "yName": "NO2",
+    "yLabel": "NO2 (ppb)",
+    "span": "span-12"
+   },
+   {
+    "title": "Ozone by station",
+    "sub": "Yearly ozone (O3) statistic at each monitoring station, in parts per million. Some older records are in parts per billion. Choose a statistic.",
+    "layer": 46,
+    "where": "Pollutant = 'O3'",
+    "x": "Year",
+    "y": "Value",
+    "yLabel": "O3 (ppm)",
+    "seriesBy": "Site",
+    "seriesLabel": "Station",
+    "pick": "Indicator",
+    "pickLabel": "Statistic",
+    "pickDefault": "O3 - HIGH 8 HR",
+    "standard": {
+     "field": "Threshold_Value"
+    },
+    "span": "span-12",
+    "heading": "Ozone (O3)"
+   },
+   {
+    "title": "Daily ozone by station",
+    "sub": "Daily maximum ozone (O3) at each monitoring station since 2017, in parts per billion. Choose the 8-hour or the 1-hour maximum.",
+    "layer": 17,
+    "where": "variable LIKE 'O3%'",
+    "x": "date",
+    "xType": "date",
+    "xLabel": "Date",
+    "y": "value",
+    "yName": "O3",
+    "yLabel": "O3 (ppb)",
+    "seriesBy": "id",
+    "seriesLabel": "Station",
+    "seriesNames": {
+     "STL": "Stateline",
+     "TC": "Tahoe City",
+     "IV": "Incline Village",
+     "SLT": "South Lake Tahoe",
+     "BSP": "DL Bliss State Park",
+     "LTC": "Lake Tahoe Community College"
+    },
+    "pick": "variable",
+    "pickLabel": "Statistic",
+    "span": "span-12",
+    "merge": {
+     "variable": {
+      "O3 - 8 hr max (ppm)": "8-hour maximum",
+      "O3 - 1 hr max (ppm)": "1-hour maximum"
+     }
+    }
+   },
+   {
+    "title": "Fine particulate matter by station",
+    "sub": "Yearly fine particulate matter (PM2.5) statistic at each monitoring station, in micrograms per cubic meter. Choose a statistic.",
+    "layer": 46,
+    "where": "Pollutant = 'PM2.5'",
+    "x": "Year",
+    "y": "Value",
+    "yLabel": "PM2.5 (µg/m³)",
+    "seriesBy": "Site",
+    "seriesLabel": "Station",
+    "pick": "Indicator",
+    "pickLabel": "Statistic",
+    "pickDefault": "PM2.5 - ANNUAL AVG.",
+    "standard": {
+     "field": "Threshold_Value"
+    },
+    "span": "span-12",
+    "heading": "Particulate matter 2.5 (PM2.5)"
+   },
+   {
+    "title": "Daily fine particulate matter by station",
+    "sub": "Daily fine particulate matter (PM2.5) at each monitoring station since 2017, in micrograms per cubic meter. The source table files 2024 under the 24-hour maximum.",
+    "layer": 17,
+    "where": "variable LIKE 'PM 2.5%' OR variable LIKE 'PM2.5%'",
+    "x": "date",
+    "xType": "date",
+    "xLabel": "Date",
+    "y": "value",
+    "yName": "PM2.5",
+    "yLabel": "PM2.5 (µg/m³)",
+    "seriesBy": "id",
+    "seriesLabel": "Station",
+    "seriesNames": {
+     "STL": "Stateline",
+     "TC": "Tahoe City",
+     "IV": "Incline Village",
+     "SLT": "South Lake Tahoe",
+     "BSP": "DL Bliss State Park",
+     "LTC": "Lake Tahoe Community College"
+    },
+    "pick": "variable",
+    "pickLabel": "Statistic",
+    "span": "span-12",
+    "merge": {
+     "variable": {
+      "PM 2.5 - 24 hr average (mg/m3)": "24-hour average",
+      "PM2.5 - 24 hr avg (mg/m3)": "24-hour average",
+      "PM 2.5 - 24 hr max (mg/m3)": "24-hour maximum"
+     }
+    }
+   },
+   {
+    "title": "Particulate matter by station",
+    "sub": "Yearly particulate matter (PM10) statistic at each monitoring station, in micrograms per cubic meter. Choose a statistic.",
+    "layer": 46,
+    "where": "Pollutant = 'PM10'",
+    "x": "Year",
+    "y": "Value",
+    "yLabel": "PM10 (µg/m³)",
+    "seriesBy": "Site",
+    "seriesLabel": "Station",
+    "pick": "Indicator",
+    "pickLabel": "Statistic",
+    "pickDefault": "PM10 - ANNUAL AVG.",
+    "standard": {
+     "field": "Threshold_Value"
+    },
+    "span": "span-12",
+    "heading": "Particulate matter 10 (PM10)"
+   },
+   {
+    "title": "Daily particulate matter by station",
+    "sub": "Daily particulate matter (PM10) at each monitoring station since 2017, in micrograms per cubic meter. The source table files 2024 under the 24-hour maximum.",
+    "layer": 17,
+    "where": "variable LIKE 'PM 10%' OR variable LIKE 'PM10%'",
+    "x": "date",
+    "xType": "date",
+    "xLabel": "Date",
+    "y": "value",
+    "yName": "PM10",
+    "yLabel": "PM10 (µg/m³)",
+    "seriesBy": "id",
+    "seriesLabel": "Station",
+    "seriesNames": {
+     "STL": "Stateline",
+     "TC": "Tahoe City",
+     "IV": "Incline Village",
+     "SLT": "South Lake Tahoe",
+     "BSP": "DL Bliss State Park",
+     "LTC": "Lake Tahoe Community College"
+    },
+    "pick": "variable",
+    "pickLabel": "Statistic",
+    "span": "span-12",
+    "merge": {
+     "variable": {
+      "PM 10 - 24 hr average (mg/m3)": "24-hour average",
+      "PM10 - 24 hr avg (mg/m3)": "24-hour average",
+      "PM 10 - 24 hr max (mg/m3)": "24-hour maximum"
+     }
+    }
+   },
+   {
+    "title": "Carbon monoxide by station",
+    "sub": "Yearly carbon monoxide (CO) statistic at each monitoring station, in parts per million. Choose a statistic.",
+    "layer": 46,
+    "where": "Pollutant = 'CO'",
+    "x": "Year",
+    "y": "Value",
+    "yLabel": "CO (ppm)",
+    "seriesBy": "Site",
+    "seriesLabel": "Station",
+    "pick": "Indicator",
+    "pickLabel": "Statistic",
+    "pickDefault": "CO - HIGH 8 HR",
+    "standard": {
+     "field": "Threshold_Value"
+    },
+    "span": "span-12",
+    "heading": "Carbon monoxide (CO)"
+   },
+   {
+    "title": "Daily carbon monoxide by station",
+    "sub": "Daily maximum carbon monoxide (CO) at the Stateline station since 2017, in parts per million. Choose the 8-hour or the 1-hour maximum.",
+    "layer": 17,
+    "where": "variable LIKE 'CO%'",
+    "x": "date",
+    "xType": "date",
+    "xLabel": "Date",
+    "y": "value",
+    "yName": "CO",
+    "yLabel": "CO (ppm)",
+    "seriesBy": "id",
+    "seriesLabel": "Station",
+    "seriesNames": {
+     "STL": "Stateline",
+     "TC": "Tahoe City",
+     "IV": "Incline Village",
+     "SLT": "South Lake Tahoe",
+     "BSP": "DL Bliss State Park",
+     "LTC": "Lake Tahoe Community College"
+    },
+    "pick": "variable",
+    "pickLabel": "Statistic",
+    "span": "span-12",
+    "merge": {
+     "variable": {
+      "CO - 8 hr max (ppm)": "8-hour maximum",
+      "CO - 1 hr max (ppm)": "1-hour maximum"
+     }
+    }
+   },
+   {
+    "title": "Nitrogen oxide emissions",
+    "sub": "Basin-wide oxides of nitrogen (NOx) emissions estimate each year, with the threshold. The service does not state units.",
+    "layer": 72,
+    "x": "Year",
+    "y": "Value",
+    "yName": "NOx emissions",
+    "yLabel": "NOx emissions",
+    "standard": {
+     "field": "Threshold"
+    },
+    "span": "span-12",
+    "heading": "Oxides of nitrogen (NOX)"
+   }
+  ],
+  "sitesLayer": {
+   "layer": 16,
+   "name": "name",
+   "code": "id",
+   "active": "Active_2023",
+   "unit": "station"
+  },
+  "sitesPerYear": {
+   "layer": 46,
+   "year": "Year",
+   "site": "Site",
+   "where": "Pollutant IN ('O3', 'PM2.5', 'PM10', 'CO', 'NO2')",
+   "unit": "station"
+  }
+ },
+ "RelatedLinks": [
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Annual Average PM10 Concentration",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/16"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Annual Average PM2.5 Concentration",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/18"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Highest 1-Hour Average Concentration of Ozone",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/7"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Highest 24-Hour PM10 Concentration",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/15"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Highest 24-Hour PM2.5 Concentration",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/17"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Highest 8-Hour Average Concentration of Carbon Monoxide",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/1"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Oxides Of Nitrogen Emissions",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/9"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Regional Visibility 50th Percentile (\"Average Visibility Days\")",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/13"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Regional Visibility 90th Percentile (\"Worst Visibility Days\")",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/14"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Sub-Regional Visibility 50th Percentile (\"Average Visibility Days\")",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/19"
+  },
+  {
+   "Dashboard": "Threshold Dashboard",
+   "Label": "Sub-Regional Visibility 90th Percentile (\"Worst Visibility Days\")",
+   "Url": "https://thresholds.laketahoeinfo.org/threshold/indicators/20"
+  }
+ ],
+ "MonitoringProgramID": 67,
+ "MonitoringProgramName": "Criteria Pollutants",
+ "CategoryID": 1,
+ "CategoryName": "Air Quality",
+ "ThemeColor": "#9CC3EA",
+ "IsFeatured": true,
+ "PartnerCount": 8,
+ "Template": "charts",
+ "ImageCount": 2,
+ "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/a876335c-aed0-4306-ac83-6b6cd770f11c",
+ "SiteCount": 6,
+ "PartnerNames": [
+  "Lake Tahoe Community College",
+  "University of California, Davis",
+  "Desert Research Institute",
+  "Tahoe Regional Planning Agency",
+  "U.S. Forest Service - Lake Tahoe Basin Management Unit",
+  "Placer County Air Pollution Control District",
+  "Washoe County Air Quality Management Division",
+  "California Air Resources Board"
+ ]
+}

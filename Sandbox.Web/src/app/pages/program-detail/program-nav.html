@@ -1,30 +1,69 @@
-<!-- mon-lego-checked: the switcher is a native <details> disclosure with a list of links;
-     the vendored Ecology set (badge, button, card, empty state, stat) has no menu or popover. -->
+<!-- mon-lego-checked: a list of links, as a rail on a wide screen and inside a native <details>
+     disclosure on a narrow one; the vendored Ecology set (badge, button, card, empty state,
+     stat) has no side navigation, menu, or popover. -->
 <nav class="pnav" aria-label="Programs in this topic">
   @if (current(); as here) {
-    <details #fold class="pnav__fold">
-      <summary class="pnav__summary typography-label-md">
-        {{ siblings().length }} {{ siblings().length === 1 ? 'program' : 'programs' }} in this topic
-      </summary>
-      <div class="pnav__panel">
-        <p class="pnav__topic typography-label-md-strong">{{ here.category.CategoryName }}</p>
-        <ul class="pnav__programs" role="list">
-          @for (program of siblings(); track program.MonitoringProgramID) {
-            <li>
-              <a
-                class="pnav__link typography-body-sm"
-                [routerLink]="['/programs', program.MonitoringProgramID]"
-                [attr.aria-current]="program.MonitoringProgramID === currentId() ? 'page' : null"
-                (click)="fold.open = false"
-                >{{ program.MonitoringProgramName }}</a
-              >
-            </li>
-          }
-        </ul>
-        <a class="pnav__all typography-body-sm" routerLink="/" fragment="categories" (click)="fold.open = false">All topics</a>
+    @if (rail()) {
+      <div class="pnav__rail">
+        <ng-container [ngTemplateOutlet]="list" [ngTemplateOutletContext]="{ $implicit: here }" />
       </div>
-    </details>
+    } @else {
+      <details #fold class="pnav__fold">
+        <!-- The button names the topic, so it says where its list leads before it is opened. -->
+        <summary class="pnav__summary typography-label-md">
+          <span class="pnav__summary-text">
+            <span class="pnav__summary-topic">{{ here.category.CategoryName }}</span
+            ><span class="pnav__summary-count"
+              >: {{ siblings().length }} {{ siblings().length === 1 ? 'program' : 'programs' }}</span
+            >
+          </span>
+        </summary>
+        <div class="pnav__panel">
+          <ng-container [ngTemplateOutlet]="list" [ngTemplateOutletContext]="{ $implicit: here }" />
+        </div>
+      </details>
+    }
   } @else if (failed()) {
     <p class="pnav__note typography-body-sm">The program list could not be loaded.</p>
   }
 </nav>
+
+<!-- The one list, whichever way it is shown: the category, its pages, and the way out. The
+     page on screen carries its own sections under it. -->
+<ng-template #list let-here>
+  <a class="pnav__topic typography-label-md-strong" [routerLink]="['/category', here.category.Folder]" (click)="close()">{{
+    here.category.CategoryName
+  }}</a>
+  <ul class="pnav__programs" role="list">
+    @for (program of here.programs; track program.MonitoringProgramID) {
+      <li>
+        <a
+          class="pnav__link typography-body-sm"
+          [routerLink]="['/programs', program.MonitoringProgramID]"
+          [attr.aria-current]="program.MonitoringProgramID === currentId() ? 'page' : null"
+          (click)="close()"
+          >{{ program.MonitoringProgramName }}</a
+        >
+        @if (program.MonitoringProgramID === currentId() && outline().length > 0) {
+          <div class="pnav__outline">
+            <p class="pnav__outline-title typography-meta" id="pnav-outline-title">On this page</p>
+            <ul class="pnav__sections" role="list" aria-labelledby="pnav-outline-title">
+              @for (item of outline(); track item.element) {
+                <li>
+                  <a
+                    class="pnav__jump typography-body-sm"
+                    [class.pnav__jump--group]="item.level === 2"
+                    [attr.href]="pageHref() + '#' + item.id"
+                    (click)="jump($event, item)"
+                    >{{ item.label }}</a
+                  >
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </li>
+    }
+  </ul>
+  <a class="pnav__all typography-body-sm" routerLink="/" fragment="categories" (click)="close()">All topics</a>
+</ng-template>

@@ -24,6 +24,8 @@ export interface ProposedProgram {
   ended?: boolean;
   /** The sandbox page the program lives on, or null when no one page is it yet. */
   page: number | null;
+  /** True when that page only says what it will show: no data is loaded on it yet. */
+  placeholder?: boolean;
   /** The LT Info program the list reuses, when the sandbox has no page for it. */
   ltinfoId?: number;
   /** Sandbox pages combined into the program. */
@@ -102,6 +104,8 @@ export interface ListTally {
   ended: number;
   /** Programs with a sandbox page of their own. */
   withPage: number;
+  /** Of those, the pages with no data on them yet. */
+  placeholders: number;
 }
 
 export function listTally(programs: readonly ProposedProgram[]): ListTally {
@@ -113,6 +117,7 @@ export function listTally(programs: readonly ProposedProgram[]): ListTally {
     kind: { new: 0, existing: 0 },
     ended: 0,
     withPage: 0,
+    placeholders: 0,
   };
   for (const program of programs) {
     tally.onDashboard[program.onDashboard]++;
@@ -120,18 +125,21 @@ export function listTally(programs: readonly ProposedProgram[]): ListTally {
     tally.kind[program.kind]++;
     if (program.ended) tally.ended++;
     if (program.page !== null) tally.withPage++;
+    if (program.page !== null && program.placeholder) tally.placeholders++;
   }
   return tally;
 }
 
 /** What the sandbox has for a program today. */
-export type SandboxState = 'built' | 'to-fold' | 'to-combine' | 'none';
+export type SandboxState = 'built' | 'placeholder' | 'to-fold' | 'to-combine' | 'none';
 
 /**
- * built: one page, nothing to fold in. to-fold: its page exists and other pages fold into it.
- * to-combine: no page is it yet, and the pages that will make it up exist. none: nothing yet.
+ * built: one page, nothing to fold in. placeholder: its page exists and has no data yet.
+ * to-fold: its page exists and other pages fold into it. to-combine: no page is it yet, and
+ * the pages that will make it up exist. none: nothing yet.
  */
 export function sandboxState(program: ProposedProgram): SandboxState {
+  if (program.page !== null && program.placeholder) return 'placeholder';
   if (program.page !== null) return program.absorbs.length ? 'to-fold' : 'built';
   return program.absorbs.length ? 'to-combine' : 'none';
 }

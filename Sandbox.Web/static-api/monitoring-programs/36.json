@@ -1,6 +1,6 @@
 {
- "MonitoringProgramDescription": "TRPA conducts on-going monitoring to inform transportation policy and programs with the goal of providing a successful multi-modal transportation system that appeals to users, supports mobility needs, and decreases dependency on the private automobile. TRPA has been monitoring transportation performance since the early 1970s including traffic counts, travel mode choice, and demographic and air quality trends so that planners can evaluate the Lake Tahoe Region’s transportation system and use best available science to inform policy-making. The 2016 FAST Act requires states and MPOs to develop targets for specific performance measures related to safety, transit, and roadway/bridge conditions. To comply with FAST Act regulations, TRPA has prioritized identifying performance measures and setting targets for transit to help transit agencies improve the efficiency and effectiveness of the level of service they provide in Tahoe.",
- "MonitoringApproach": "TTD, TRPA, and TART work together in corridor and transit planning. Consistent transit rider surveys and operations data collection help determine the need for additional services and operating hours. Based on reporting requirements, TRPA's Productivity Improvement Program (PIP), and goals outlined in the Regional Transportation Plan, Long Range Transit Master Plan, and each transit agency's Short Range Transit Plans, the Tahoe transit monitoring program is built to track the following: Deadhead Miles and Hours, Ridership, Transit Mode Share, Productivity, On Time Performance, Operating Cost, Farebox Recovery, Rolling Stock, Equipment, Facilities, and Infrastructure. To find out more about these performance measures, take a look at the Tahoe Transit Monitoring Program: Monitoring Protocol.",
+ "MonitoringProgramDescription": "TRPA conducts on-going monitoring to inform transportation policy and programs with the goal of providing a successful multi-modal transportation system that appeals to users, supports mobility needs, and decreases dependency on the private automobile. TRPA has been monitoring transportation performance since the early 1970s including traffic counts, travel mode choice, and demographic and air quality trends so that planners can evaluate the Lake Tahoe Region’s transportation system and use best available science to inform policy-making. The 2016 FAST Act requires states and MPOs to develop targets for specific performance measures related to safety, transit, and roadway/bridge conditions. To comply with FAST Act regulations, TRPA has prioritized identifying performance measures and setting targets for transit to help transit agencies improve the efficiency and effectiveness of the level of service they provide in Tahoe.\n\n## Ridership\n\nMonthly ridership on the Tahoe Region's public transit, from July 2017 through October 2023. The Tahoe Transportation District (TTD) runs fixed routes and paratransit on the South Shore, and Tahoe Truckee Area Regional Transit (TART) runs them on the North and West shores. Two free on-demand services joined them: TART Connect in June 2021 and Lake Link, on the South Shore, in July 2022.\n\nRidership peaks in winter and again in July and August. It fell from 938,000 rides in 2018 to 516,000 in 2020, and was back to 934,000 in 2022. The on-demand services carried a third of all rides in 2022 and close to half in the first 10 months of 2023.",
+ "MonitoringApproach": "TTD, TRPA, and TART work together in corridor and transit planning. Consistent transit rider surveys and operations data collection help determine the need for additional services and operating hours. Based on reporting requirements, TRPA's Productivity Improvement Program (PIP), and goals outlined in the Regional Transportation Plan, Long Range Transit Master Plan, and each transit agency's Short Range Transit Plans, the Tahoe transit monitoring program is built to track the following: Deadhead Miles and Hours, Ridership, Transit Mode Share, Productivity, On Time Performance, Operating Cost, Farebox Recovery, Rolling Stock, Equipment, Facilities, and Infrastructure. To find out more about these performance measures, take a look at the Tahoe Transit Monitoring Program: Monitoring Protocol.\n\n## Ridership\n\nEach operator reports its ridership by month. TRPA compiles the reports into one table, with a row for each month and a column for each service, and publishes it on maps.trpa.org with the tables behind the Climate Resilience Dashboard. These charts read that table.\n\nRead the record with care. Its last complete month is October 2023: November and December 2023 hold zeros for services that were running, so the charts leave those two months out. The count for TART Connect in June 2023 repeats May's. TTD's winter ridership is far lower from late 2018 on, and the table does not say why. A blank before June 2021 for TART Connect, or before July 2022 for Lake Link, means the service had not started.\n\nThe table does not state how a ride is counted, and it has no description, steward, or update date in the service directory.",
  "Partners": [
   {
    "OrganizationID": 31,
@@ -16,6 +16,11 @@
    "OrganizationID": 1,
    "OrganizationName": "Tahoe Regional Planning Agency",
    "OrganizationShortName": "TRPA"
+  },
+  {
+   "OrganizationID": 33,
+   "OrganizationName": "South Shore Transportation Management Association",
+   "OrganizationShortName": "SSTMA"
   }
  ],
  "Images": [
@@ -64,7 +69,104 @@
     "seriesBy": "SEASON",
     "seriesLabel": "Season",
     "type": "stacked",
-    "span": "span-12"
+    "span": "span-12",
+    "heading": "Routes"
+   },
+   {
+    "title": "Rides each month, by service",
+    "sub": "Monthly ridership on each service, July 2017 through October 2023.",
+    "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+    "layer": 131,
+    "where": "TTD_Fixed_Route > 0",
+    "x": "MONTH",
+    "xType": "date",
+    "dateStep": "month",
+    "xLabel": "Month",
+    "y": [
+     {
+      "field": "TTD_Fixed_Route",
+      "name": "TTD fixed routes"
+     },
+     {
+      "field": "TART_Fixed_Route",
+      "name": "TART fixed routes"
+     },
+     {
+      "field": "TART_Connect",
+      "name": "TART Connect"
+     },
+     {
+      "field": "Lake_Link",
+      "name": "Lake Link"
+     },
+     {
+      "field": "TTD_Paratransit",
+      "name": "TTD paratransit"
+     },
+     {
+      "field": "TART_Paratransit",
+      "name": "TART paratransit"
+     }
+    ],
+    "yLabel": "Rides a month",
+    "type": "stacked",
+    "span": "span-12",
+    "heading": "Ridership"
+   },
+   {
+    "title": "Rides each year, by service",
+    "sub": "Full years only: the record starts in July 2017, and its last complete month is October 2023.",
+    "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+    "layer": 131,
+    "where": "MONTH NOT LIKE '%-17' AND MONTH NOT LIKE '%-23'",
+    "dateParts": "MONTH",
+    "x": "MONTH_year",
+    "xLabel": "Year",
+    "y": [
+     {
+      "field": "TTD_Fixed_Route",
+      "name": "TTD fixed routes"
+     },
+     {
+      "field": "TART_Fixed_Route",
+      "name": "TART fixed routes"
+     },
+     {
+      "field": "TART_Connect",
+      "name": "TART Connect"
+     },
+     {
+      "field": "Lake_Link",
+      "name": "Lake Link"
+     },
+     {
+      "field": "TTD_Paratransit",
+      "name": "TTD paratransit"
+     },
+     {
+      "field": "TART_Paratransit",
+      "name": "TART paratransit"
+     }
+    ],
+    "combine": "sum",
+    "yLabel": "Rides a year",
+    "type": "stacked"
+   },
+   {
+    "title": "Rides by month of the year",
+    "sub": "All services together, one line a year. 2017 starts in July, and 2023 ends in October.",
+    "service": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer",
+    "layer": 131,
+    "where": "TTD_Fixed_Route > 0",
+    "dateParts": "MONTH",
+    "x": "MONTH_month",
+    "xType": "month",
+    "xLabel": "Month",
+    "y": "Total",
+    "yLabel": "Rides a month",
+    "seriesBy": "MONTH_year",
+    "seriesLabel": "Year",
+    "type": "line"
    }
   ],
   "mapLayer": {
@@ -131,7 +233,7 @@
  "CategoryName": "Transportation",
  "ThemeColor": "#DB5B00",
  "IsFeatured": true,
- "PartnerCount": 3,
+ "PartnerCount": 4,
  "Template": "charts",
  "ImageCount": 4,
  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/30252531-cb6d-4a55-ac17-b639c70f5759",
@@ -139,6 +241,7 @@
  "PartnerNames": [
   "Tahoe Transportation District",
   "Tahoe Truckee Area Regional Transit",
-  "Tahoe Regional Planning Agency"
+  "Tahoe Regional Planning Agency",
+  "South Shore Transportation Management Association"
  ]
 }

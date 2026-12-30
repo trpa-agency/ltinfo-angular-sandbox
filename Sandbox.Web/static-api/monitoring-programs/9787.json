@@ -54,7 +54,7 @@
  "CategoryID": 17,
  "CategoryName": "Aquatic Invasive Species",
  "ThemeColor": "#0d5b73",
- "IsFeatured": false,
+ "IsFeatured": true,
  "PartnerCount": 1,
  "Template": "charts",
  "ImageCount": 1,
