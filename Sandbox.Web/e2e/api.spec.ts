@@ -42,7 +42,19 @@ const DETAIL_KEYS = [
 const IMAGE_KEYS = ['Caption', 'IsKeyPhoto', 'MonitoringProgramImageID', 'PhotoCredit', 'Url'];
 
 /** The only keys a DashboardConfig may carry. Each is optional. */
-const CONFIG_KEYS = ['filters', 'mapLayer', 'measures', 'overlays', 'siteProfile', 'sitesLayer', 'sitesPerYear'];
+// The keys make-seed.py writes (its CONFIG_KEYS), and siteProfile, which it adds from site-profiles.json.
+const CONFIG_KEYS = [
+  'embeds',
+  'filters',
+  'mapLayer',
+  'measures',
+  'moreMaps',
+  'moreSites',
+  'overlays',
+  'siteProfile',
+  'sitesLayer',
+  'sitesPerYear',
+];
 
 const CATEGORY_KEYS = [
   'Blurb',
@@ -139,6 +151,7 @@ const RELATED_HOSTS: Record<string, string> = {
   'Climate Resilience Dashboard': 'https://climate.laketahoeinfo.org/',
   'Lake Clarity Tracker': 'https://clarity.laketahoeinfo.org/',
   'Transportation Tracker': 'https://transportation.laketahoeinfo.org/',
+  'EIP Project Tracker': 'https://eip.laketahoeinfo.org/',
 };
 
 const programPath = (id: number): string => `monitoring-programs/${id}`;
@@ -397,7 +410,8 @@ test.describe('Sandbox.API contract', () => {
         CategoryName: seed.pollutants.category,
         IsFeatured: seed.pollutants.isFeatured,
         PartnerCount: seed.pollutants.partners,
-        MonitoringProgramDescription: null,
+        // The page built from the six pollutant pages has an intro of its own.
+        MonitoringProgramDescription: expect.any(String),
         Template: seed.pollutants.template,
         ImageCount: seed.pollutants.photos,
       }),

@@ -212,8 +212,15 @@ test.describe('Combined pages', () => {
     const sites = page.locator('app-chart-panel').filter({ hasText: 'Subpopulation sites by population' });
     await expect(sites).toHaveAttribute('data-state', /^(ready|empty|error)$/, { timeout: PANEL_TIMEOUT_MS });
     test.skip((await sites.getAttribute('data-state')) !== 'ready', 'The map service did not answer.');
-    // The service files each plant under a code; the page names the plants.
-    for (const plant of plants) await expect(sites).toContainText(plant);
+    // The service files each plant under a code; the chooser names the plants, one shown at a time.
+    const pick = sites.locator('esa-select.panel__pick');
+    await expect(pick).toHaveCount(1);
+    const choices = await pick.evaluate((select) =>
+      (select as unknown as { options: (string | { label: string })[] }).options.map((option) =>
+        typeof option === 'string' ? option : option.label,
+      ),
+    );
+    expect([...choices].sort()).toEqual([...plants].sort());
     await expect(sites).not.toContainText('DRASA2');
   });
 

@@ -171,8 +171,10 @@ test.describe('Site profile', () => {
   });
 
   test('shows a scenic corridor unit its viewpoint panoramas as a carousel', async ({ page }) => {
-    // Emerald Bay roadway unit 3: 11 viewpoints, six with a photo. The panoramas run 10 MB and
-    // more as stored, so every photo shown is a copy the map service scales down.
+    // Emerald Bay roadway unit 3: 11 viewpoints. TRPA is still attaching their photos in the map
+    // service (six on Dec. 29, 2026, and 15 a day later, some viewpoints with two), so the count
+    // is read from the page, not written here. The panoramas run 10 MB and more as stored, so
+    // every photo shown is a copy the map service scales down.
     await openProgram(page, 59);
     await rows(page).filter({ hasText: 'Emerald Bay' }).filter({ hasText: 'Roadway' }).click();
     await profileSettled(page);
@@ -183,31 +185,46 @@ test.describe('Site profile', () => {
     await expect(carousel.locator('.profile__photo img')).toHaveCount(1);
     await expect(carousel).toHaveAttribute('data-slide-state', 'ready', { timeout: PANEL_TIMEOUT_MS });
     expect(await slide.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-    await expect(carousel.locator('.profile__photo-label')).toHaveText('Viewpoint 3.2-roadway');
-    await expect(carousel.locator('.profile__photo-count')).toHaveText('1 of 6');
+    const label = carousel.locator('.profile__photo-label');
+    const count = carousel.locator('.profile__photo-count');
+    await expect(label).toHaveText(/^Viewpoint 3\.\d+-roadway$/);
+    await expect(count).toHaveText(/^1 of \d+$/);
+    const total = Number(/of (\d+)$/.exec((await count.textContent())!.trim())![1]);
+    expect(total).toBeGreaterThan(1);
+    const firstLabel = (await label.textContent())!.trim();
+    /** The viewpoint's number within the unit: 11 for "Viewpoint 3.11-roadway". */
+    const viewpoint = async (): Promise<number> => Number(/3\.(\d+)-roadway/.exec((await label.textContent())!)![1]);
 
-    // Next steps through the viewpoints in natural order (3.11 after 3.7) and wraps around.
+    // Next steps through the photos in the natural order of their viewpoints (3.11 after 3.7,
+    // not after 3.1) and wraps around.
     const first = await slide.getAttribute('src');
-    await carousel.locator('.profile__carousel-next').click();
-    await expect(carousel.locator('.profile__photo-label')).toHaveText('Viewpoint 3.3-roadway');
-    await expect(carousel.locator('.profile__photo-count')).toHaveText('2 of 6');
+    const order = [await viewpoint()];
+    for (let shown = 2; shown <= total; shown += 1) {
+      await carousel.locator('.profile__carousel-next').click();
+      await expect(count).toHaveText(`${shown} of ${total}`);
+      order.push(await viewpoint());
+    }
+    expect(order).toEqual([...order].sort((a, b) => a - b));
     await expect(slide).not.toHaveAttribute('src', first!);
+    const lastLabel = (await label.textContent())!.trim();
+    await carousel.locator('.profile__carousel-next').click();
+    await expect(count).toHaveText(`1 of ${total}`);
+    await expect(label).toHaveText(firstLabel);
     await expect(carousel).toHaveAttribute('data-slide-state', 'ready', { timeout: PANEL_TIMEOUT_MS });
     await carousel.locator('.profile__carousel-prev').click();
-    await carousel.locator('.profile__carousel-prev').click();
-    await expect(carousel.locator('.profile__photo-label')).toHaveText('Viewpoint 3.11-roadway');
-    await expect(carousel.locator('.profile__photo-count')).toHaveText('6 of 6');
+    await expect(count).toHaveText(`${total} of ${total}`);
+    await expect(label).toHaveText(lastLabel);
 
     // The slide opens the larger view at the same photo; the file as stored is a link there.
     await carousel.locator('.profile__photo--wide').click();
     const dialog = profile(page).locator('dialog.profile__lightbox');
     await expect(dialog).toBeVisible();
-    await expect(dialog.locator('h2')).toHaveText(/Emerald Bay, Viewpoint 3\.11-roadway, 6 of 6\s*$/);
+    await expect(dialog.locator('h2')).toContainText(`Emerald Bay, ${lastLabel}, ${total} of ${total}`);
     await expect(dialog.locator('.profile__lightbox-img')).toHaveAttribute('src', /\/attachments\/\d+\?w=2400$/);
     await expect(dialog.locator('.profile__lightbox-original')).toHaveAttribute('href', /\/attachments\/\d+$/);
     await expect(dialog.locator('.profile__lightbox-original')).toHaveText(/^Full size, \d+(\.\d)? MB$/);
     await page.keyboard.press('ArrowRight');
-    await expect(dialog.locator('h2')).toHaveText(/Viewpoint 3\.2-roadway, 1 of 6\s*$/);
+    await expect(dialog.locator('h2')).toContainText(`${firstLabel}, 1 of ${total}`);
     await expect(dialog).toContainText('TRPA scenic monitoring viewpoint photos');
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
