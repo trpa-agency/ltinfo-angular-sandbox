@@ -475,6 +475,14 @@ interface ConsoleFixtures {
   consoleErrors: string[];
 }
 
+/**
+ * Errors raised inside a framed page from another site, which this app cannot fix and no test
+ * here is about. Lake Tahoe Currents (framed on Lake Conditions) asks maps.trpa.gov for a
+ * stylesheet, and that host had no DNS record on Dec. 30, 2026; the frame draws without it.
+ * Take the line out when the Currents page stops asking, or the host goes live.
+ */
+const FRAMED_PAGE_ERRORS: RegExp[] = [/ERR_NAME_NOT_RESOLVED \[https:\/\/maps\.trpa\.gov\/assets\/trpa-tokens\.css\]/];
+
 export const test = base.extend<ConsoleFixtures>({
   // Navigation waits for the document, not the load event. Load also waits on images from
   // outside hosts (LT Info key photos have taken 18 seconds), which would fail a test for
@@ -506,7 +514,7 @@ export const test = base.extend<ConsoleFixtures>({
       await use(errors);
 
       const unexpected = errors.filter(
-        (line) => !allowedConsoleErrors.some((pattern) => pattern.test(line)),
+        (line) => ![...allowedConsoleErrors, ...FRAMED_PAGE_ERRORS].some((pattern) => pattern.test(line)),
       );
       expect(unexpected, 'console errors the test did not expect').toEqual([]);
     },

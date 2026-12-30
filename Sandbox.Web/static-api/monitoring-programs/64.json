@@ -370,6 +370,7 @@
     "service": "https://maps.trpa.org/server/rest/services/Transportation_SMART/FeatureServer",
     "pick": "LocationName",
     "pickLabel": "Camera",
+    "pickQuery": {},
     "layer": 4,
     "x": "Date",
     "xType": "date",
@@ -382,12 +383,14 @@
     "seriesOrder": [
      "pedestrian",
      "bicycle",
-     "person_mobility_device"
+     "person_mobility_device",
+     "mobility_aid"
     ],
     "seriesNames": {
      "pedestrian": "Walking",
      "bicycle": "Biking",
-     "person_mobility_device": "Mobility device"
+     "person_mobility_device": "Mobility device",
+     "mobility_aid": "Mobility aid"
     },
     "type": "line"
    },

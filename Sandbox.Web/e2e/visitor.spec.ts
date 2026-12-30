@@ -181,7 +181,8 @@ test.describe('A visitor', () => {
     await expect(toggle).toBeFocused();
     await toggle.click();
     await expect(menu).toBeVisible();
-    await page.getByRole('heading', { level: 1 }).click();
+    // The left margin, clear of the open menu, which hangs over the page title.
+    await page.mouse.click(4, 600);
     await expect(menu).toBeHidden();
   });
 
@@ -192,8 +193,14 @@ test.describe('A visitor', () => {
     await expect(nav).toHaveCSS('background-color', navy);
     // At the top of the page the nav row sits under the photo band.
     expect((await nav.boundingBox())!.y).toBeGreaterThan(0);
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect.poll(async () => (await nav.boundingBox())!.y).toBe(0);
+    // Scrolled to the end again at each reading: the page grows as its programs arrive, and one
+    // scroll made before then ends a few pixels short of where the nav row sticks.
+    await expect
+      .poll(async () => {
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        return (await nav.boundingBox())!.y;
+      })
+      .toBe(0);
     await expect(page.locator('.app-bar')).not.toBeInViewport();
 
     // The footer is for everyone; the staff connection line above it is not (first test).

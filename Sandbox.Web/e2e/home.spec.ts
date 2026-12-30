@@ -553,11 +553,14 @@ test.describe('Home page', () => {
     await expect(page.locator('.map-panel__foot')).toHaveText(
       'Sites from Lake Tahoe Info as of Oct. 29, 2026. Programs without fixed sites are not mapped.',
     );
-    // Every site in a topic color: the canvas holds them, and next to no gray.
+    // Every site in a topic color: the canvas holds them, and next to no gray. Not none: where
+    // a green dot and a purple one overlap under their white outlines, the blended edge pixels
+    // of the LT Info palette average out near gray (184, 184, 183 against gray 187), about two
+    // in a hundred. A category opened, below, turns most of the canvas gray.
     await homeMap(page).scrollIntoViewIfNeeded();
     await expect.poll(async () => (await mapPixels(page)).data).toBeGreaterThan(0);
     const all = await mapPixels(page);
-    expect(all.gray, `pixels with every site on: ${JSON.stringify(all)}`).toBeLessThan(all.data / 100);
+    expect(all.gray, `pixels with every site on: ${JSON.stringify(all)}`).toBeLessThan(all.data / 20);
 
     // A category opened: its 30 sites keep their color, the other 1,812 turn gray.
     await cardHead(page, seed.airQuality.folder).click();
@@ -834,10 +837,17 @@ test.describe('Home page at 375 px wide', () => {
     // One card across, and the map under the last card, with the legend under the map.
     const boxes = await Promise.all((await cards(page).all()).map((item) => item.boundingBox()));
     expect(new Set(boxes.map((box) => Math.round(box!.x))).size).toBe(1);
-    const map = (await page.locator('.map-panel__map').boundingBox())!;
+    // The map and its legend are measured in one reading: the headline tiles above them fill in
+    // from live services, and a tile that settles between two readings moves one box and not the
+    // other (14 px, on Dec. 30, 2026).
+    const [map, side] = await page.locator('.map-panel').evaluate((panel) =>
+      ['.map-panel__map', '.map-panel__side'].map((part) => {
+        const box = panel.querySelector(part)!.getBoundingClientRect();
+        return { x: box.x, y: box.y, width: box.width, height: box.height };
+      }),
+    );
     expect(map.y).toBeGreaterThan(boxes[boxes.length - 1]!.y);
     expect(map.x + map.width).toBeLessThanOrEqual(375);
-    const side = (await page.locator('.map-panel__side').boundingBox())!;
     expect(side.y).toBeGreaterThanOrEqual(map.y + map.height - 1);
     expect(side.x + side.width).toBeLessThanOrEqual(375);
     // The nav items fit.

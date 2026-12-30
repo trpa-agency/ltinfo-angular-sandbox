@@ -175,9 +175,19 @@ test.describe('Traffic Volumes with the SMART cameras', () => {
     const walking = chartPanels(page).filter({ hasText: 'People walking and biking each day' });
     await expect(walking).toHaveAttribute('data-state', /^(ready|empty|error)$/, { timeout: PANEL_TIMEOUT_MS });
     test.skip((await walking.getAttribute('data-state')) !== 'ready', 'The camera service did not answer.');
-    // The camera shown first is the one with the longest record, which has a hole of a month
-    // in spring 2025 and another from mid-July.
-    expect(Number(await walking.getAttribute('data-gaps'))).toBeGreaterThan(0);
+    // The camera shown first is the one with the most rows, Hwy 50 at Hwy 89, and its record
+    // runs unbroken (no more than three days missing in a row), so nothing is marked. Until
+    // Dec. 30, 2026 this test found holes there, which were the chart's own: it had read the
+    // first 2,000 groups of every camera's record as the whole of it (e2e/map-service.spec.ts).
+    await expect(walking).toHaveAttribute('data-gaps', '0');
+    await expect(walking.locator('.visually-hidden').first()).not.toContainText('No data between');
+
+    // The Kings Beach camera was dark from Feb. 26 to July 17, 2026, and for six weeks in the
+    // summer of 2025. Choosing it asks the service for that camera alone.
+    const pick = walking.locator('esa-select.panel__pick');
+    await pick.getByRole('combobox').click();
+    await pick.getByRole('option', { name: /Kings Beach/ }).click();
+    await expect(walking).toHaveAttribute('data-gaps', /^[1-9]\d*$/, { timeout: PANEL_TIMEOUT_MS });
     await expect(walking.locator('.visually-hidden').first()).toContainText('No data between');
   });
 
