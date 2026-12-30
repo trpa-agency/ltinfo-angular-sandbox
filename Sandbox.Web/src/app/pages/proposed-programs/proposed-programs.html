@@ -50,12 +50,18 @@
           <esa-stat
             [value]="t.featured.yes"
             label="Featured"
-            [sub]="t.featured.maybe + ' maybe, ' + t.featured.no + ' not featured'"
+            [sub]="t.featured.maybe + ' maybe, ' + t.featured.no + ' not featured. ' + featuredNote()"
           />
           <esa-stat
             [value]="t.withPage + ' of ' + t.programs"
             label="Have a sandbox page"
-            [sub]="(pages()?.absorbed ?? 0) + ' more pages fold into them'"
+            [sub]="
+              pages()?.absorbed
+                ? pages()!.absorbed + ' more pages fold into them'
+                : t.placeholders
+                  ? t.placeholders + ' are placeholders with no data yet'
+                  : 'No pages are left to fold in'
+            "
           />
         </div>
       }
@@ -246,7 +252,7 @@
 
       @if (pages(); as p) {
         <p class="pp__text typography-body-md" data-check="pages">
-          The sandbox has {{ p.total }} pages. {{ p.page }} are a proposed program's page, {{ p.absorbed }} fold into
+          The sandbox has {{ p.total }} pages. {{ p.page }} are a proposed program's page, {{ p.absorbed || 'none' }} fold into
           one, {{ p.leaving }} leave the dashboard, and {{ p.notOnList }} are not on the list.
         </p>
       }

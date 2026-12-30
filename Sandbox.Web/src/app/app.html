@@ -3,18 +3,58 @@
   >Skip to main content</a
 >
 
+<!-- The Lake Tahoe Info header, as every LT Info site has it: the site's photo, the white logo
+     (to the LT Info home page), this site's name, the menu of the other sites, and the links
+     at the top right. It scrolls away; the nav row below it stays. -->
 <header class="app-bar">
+  <img class="app-bar__photo" src="shell/monitoring-header.jpg" alt="" />
   <div class="app-bar__inner">
-    <a class="app-brand" routerLink="/">
-      <span class="typography-label-md">Lake Tahoe Info</span>
-      <span class="app-brand__divider" aria-hidden="true"></span>
-      <span class="typography-label-md-strong">Monitoring Dashboard</span>
+    <a class="app-bar__logo" [href]="ltinfoHome.href">
+      <img src="shell/lt-info-logo-white.png" alt="Lake Tahoe Info" width="300" height="51" />
     </a>
+    <div class="app-bar__site">
+      <a class="app-brand" routerLink="/">{{ siteName }}</a>
+      <!-- mon-lego-checked: a native <details> disclosure with a list of links, as the topic
+           switcher on a program page is; the vendored Ecology set has no menu or popover. -->
+      <details #sites class="app-sites" (keydown.escape)="closeSites(true)">
+        <summary class="app-sites__toggle" aria-label="Lake Tahoe Info sites">
+          <svg class="app-sites__chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <nav class="app-sites__panel" aria-label="Lake Tahoe Info sites">
+          <ul class="app-sites__list" role="list">
+            <li><a class="app-sites__link" [href]="ltinfoHome.href">{{ ltinfoHome.label }}</a></li>
+          </ul>
+          <ul class="app-sites__list" role="list">
+            @for (site of ltinfoSites; track site.label) {
+              <li>
+                @if (site.href) {
+                  <a class="app-sites__link" [href]="site.href">{{ site.label }}</a>
+                } @else {
+                  <a class="app-sites__link" routerLink="/" aria-current="true" (click)="closeSites()">{{ site.label }}</a>
+                }
+              </li>
+            }
+          </ul>
+          <ul class="app-sites__list" role="list">
+            @for (page of ltinfoPages; track page.label) {
+              <li><a class="app-sites__link" [href]="page.href">{{ page.label }}</a></li>
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
+    <ul class="app-bar__links" role="list">
+      @for (link of utilityLinks; track link.label) {
+        <li><a class="app-bar__link" [href]="link.href">{{ link.label }}</a></li>
+      }
+    </ul>
   </div>
 </header>
 
-<!-- The nav row stays at the top while the page scrolls. Each item scrolls to a section of
-     the home page (from any other page it opens the home page there); the active item
+<!-- The navy nav row stays at the top while the page scrolls. Each item scrolls to a section
+     of the home page (from any other page it opens the home page there); the active item
      follows the section in view. -->
 <nav class="app-nav" aria-label="Monitoring Dashboard" #nav>
   <ul class="app-nav__list">
@@ -66,3 +106,31 @@
   </p>
 </footer>
 }
+
+<!-- The Lake Tahoe Info footer: the live site's credits, in the shell's navy, under a line
+     that says this copy is not the live site. -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__practice">
+      A practice copy of the Lake Tahoe Info Monitoring Dashboard, with the live site's header and footer. The live
+      dashboard is at <a [href]="footer.live.href">{{ footer.live.label }}</a
+      >.
+    </p>
+    <p class="site-footer__credit">
+      Implementation and hosting of Lake Tahoe Info by <a [href]="footer.host.href">{{ footer.host.label }}</a>
+    </p>
+    <p class="site-footer__note">
+      Portions of the Lake Tahoe Info platform may be freely modified and redistributed. The open source version of
+      the EIP Project Tracker is available as <a [href]="footer.projectFirma.href">{{ footer.projectFirma.label }}</a>
+      on <a [href]="footer.gitHub.href">{{ footer.gitHub.label }}</a
+      >. The source code for the Stormwater Tools is available upon request. Other components of LT Info are
+      available via commercial licensing through the Tahoe Regional Planning Agency (<a [href]="footer.contact.href">{{
+        footer.contact.label
+      }}</a
+      >).
+    </p>
+    <p class="site-footer__copyright">
+      Copyright (C) {{ year }} <a [href]="footer.owner.href">{{ footer.owner.label }}</a>
+    </p>
+  </div>
+</footer>

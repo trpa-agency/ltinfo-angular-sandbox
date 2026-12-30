@@ -1,6 +1,6 @@
 {
- "MonitoringProgramDescription": "TRPA began monitoring perennial streams in 2009 to determine if TRPA thresholds for stream habitat are being met, and to detect changes in the overall condition of the Tahoe Basin's streams. Bioassessment, which uses benthic macroinvertebrates (BMI) and physical stream habitat to assess overall stream health, is used to monitor the Basin's streams. To obtain a stream health \"score\", the California Stream Condition Index (CSCI) is used. The CSCI is a model that compares the BMI found in sampled streams against the BMI expected to be found in pristine streams in the Sierra Nevada.\n\nCSCI stream score greater than 0.92 = excellent health\n\nCSCI stream score of 0.79 to 0.92 = good health\n\nCSCI stream score of less than 0.79 = degraded health",
- "MonitoringApproach": "TRPA's stream monitoring program uses the Surface Water Ambient Monitoring Program bioassessment protocol, which measures Benthic Macroinvertebrate (BMI) composition and physical stream habitat to assess overall stream health. BMI composition and habitat is compared against pristine streams using the California Stream Condition Index to determine the biotic integrity of streams. Probabilistic and targeted sampling is used to assess the overall health of Tahoe streams, changes in stream health over time, and to assess large scale restoration and BMP implementation projects. 20 probabilistic, one-time \"status\" sites are sampled per year, as well as 73 \"trend\" sites re-visited every four years. Only trend sites are displayed on this page. Status site information can be found at EcoAtlas.org\n\nTo download all of the stream data on this page please see Tahoe Open Data.",
+ "MonitoringProgramDescription": "TRPA began monitoring perennial streams in 2009 to determine if TRPA thresholds for stream habitat are being met, and to detect changes in the overall condition of the Tahoe Basin's streams. Bioassessment, which uses benthic macroinvertebrates (BMI) and physical stream habitat to assess overall stream health, is used to monitor the Basin's streams. To obtain a stream health \"score\", the California Stream Condition Index (CSCI) is used. The CSCI is a model that compares the BMI found in sampled streams against the BMI expected to be found in pristine streams in the Sierra Nevada.\n\nCSCI stream score greater than 0.92 = excellent health\n\nCSCI stream score of 0.79 to 0.92 = good health\n\nCSCI stream score of less than 0.79 = degraded health\n\n## Stream reaches\n\nAs indicated by the Stream Habitat Quality GIS data, amended May 1997, based upon the re-rated stream scores set forth in Appendix C-1 of the 1996 Evaluation Report, Maintain 105 miles of good stream habitat.",
+ "MonitoringApproach": "TRPA's stream monitoring program uses the Surface Water Ambient Monitoring Program bioassessment protocol, which measures Benthic Macroinvertebrate (BMI) composition and physical stream habitat to assess overall stream health. BMI composition and habitat is compared against pristine streams using the California Stream Condition Index to determine the biotic integrity of streams. Probabilistic and targeted sampling is used to assess the overall health of Tahoe streams, changes in stream health over time, and to assess large scale restoration and BMP implementation projects. 20 probabilistic, one-time \"status\" sites are sampled per year, as well as 73 \"trend\" sites re-visited every four years. Only trend sites are displayed on this page. Status site information can be found at EcoAtlas.org\n\nTo download all of the stream data on this page please see Tahoe Open Data.\n\n## Stream reaches\n\nStreams are monitored using widely accepted bioassessment protocols established by the EPA and further refined by the California Department of Fish and Wildlife (CDFW) (Kaufmann et al. 1999; Ode 2007; Barbour et al. 1999). Specifically, stream monitoring is conducted using Standard Operating Procedures for Collecting Benthic Macroinvertebrate Samples and Associated Physical and Chemical Data for Ambient Bioassessments in California (Ode 2007). The TRPA stream monitoring program was developed in partnership with the EPA, CDFW, Nevada Department of Environmental Protection (NDEP), Lahontan Water Quality Control Board (Lahontan), and the U.S. Forest Service (USFS) (Fore 2007). Benthic macroinvertebrates (BMIs), as well as physical and chemical stream characteristics, are sampled at 48 streams annually.",
  "Partners": [
   {
    "OrganizationID": 21,
@@ -21,6 +21,16 @@
    "OrganizationID": 42,
    "OrganizationName": "California Department of Fish & Wildlife",
    "OrganizationShortName": "CDFW"
+  },
+  {
+   "OrganizationID": 51,
+   "OrganizationName": "Nevada Tahoe Resource Team – Nevada Department of Wildlife",
+   "OrganizationShortName": "NDOW"
+  },
+  {
+   "OrganizationID": 9,
+   "OrganizationName": "U.S. Forest Service - Lake Tahoe Basin Management Unit",
+   "OrganizationShortName": "USFS - LTBMU"
   }
  ],
  "Images": [
@@ -51,6 +61,13 @@
    "Caption": "Stoneflies are macroinvertebrates that generally indicate healthy stream biology. Photo: Kerry Wixted",
    "PhotoCredit": null,
    "IsKeyPhoto": false
+  },
+  {
+   "MonitoringProgramImageID": 2998,
+   "Url": "https://internalapi.laketahoeinfo.org/file-resources/885f01af-494a-4553-8dc2-283970e212a1",
+   "Caption": "A stream in the Tahoe Basin",
+   "PhotoCredit": "TRPA",
+   "IsKeyPhoto": false
   }
  ],
  "DashboardConfig": {
@@ -71,7 +88,8 @@
      "Both": "All trend sites",
      "A": "Panel A",
      "B": "Panel B"
-    }
+    },
+    "heading": "Bioassessment sites"
    },
    {
     "title": "Streams by condition class",
@@ -124,6 +142,21 @@
     "pick": "SITE_NAME",
     "pickLabel": "Site",
     "span": "span-12"
+   },
+   {
+    "title": "Stream miles by rating",
+    "sub": "Miles of stream in each habitat condition rating, by rating year.",
+    "layer": 32,
+    "x": "Final_Rating",
+    "xType": "category",
+    "xLabel": "Rating",
+    "y": "Stream_Miles",
+    "stat": "sum",
+    "yLabel": "Stream miles",
+    "type": "bar",
+    "seriesBy": "Rating_Year",
+    "seriesLabel": "Rating year",
+    "heading": "Stream reaches"
    }
   ],
   "sitesLayer": {
@@ -137,6 +170,52 @@
    "year": "YEAR_OF_COUNT",
    "site": "SITE_NAME"
   },
+  "moreMaps": [
+   {
+    "mapLayer": {
+     "layer": 32,
+     "title": "Stream habitat condition",
+     "unit": "stream reach",
+     "unitPlural": "Stream reaches",
+     "name": "Assessment",
+     "colorBy": "Final_Rating",
+     "colorByLabel": "Rating",
+     "colors": {
+      "A": "var(--mon-chlorophyll-6)",
+      "B": "var(--mon-chlorophyll-5)",
+      "C": "var(--mon-chlorophyll-3)",
+      "D": "var(--mon-chlorophyll-2)",
+      "Not Assessed": "var(--color-content-disabled)"
+     },
+     "pick": "Rating_Year",
+     "pickLabel": "Rating year",
+     "meta": [
+      {
+       "field": "Stream_Miles",
+       "suffix": " miles"
+      }
+     ],
+     "fields": [
+      {
+       "field": "Final_Rating",
+       "label": "Rating"
+      },
+      {
+       "field": "Stream_Condition",
+       "label": "Condition"
+      },
+      {
+       "field": "Stream_Miles",
+       "label": "Miles"
+      },
+      {
+       "field": "Ownership",
+       "label": "Owner"
+      }
+     ]
+    }
+   }
+  ],
   "siteProfile": {
    "record": {
     "year": "YEAR_OF_COUNT",
@@ -169,20 +248,22 @@
   }
  ],
  "MonitoringProgramID": 63,
- "MonitoringProgramName": "Stream Bioassessment and Physical Habitat",
+ "MonitoringProgramName": "Stream Habitat Condition",
  "CategoryID": 2,
  "CategoryName": "Fisheries",
  "ThemeColor": "#B94F41",
  "IsFeatured": true,
- "PartnerCount": 4,
+ "PartnerCount": 6,
  "Template": "map",
- "ImageCount": 4,
+ "ImageCount": 5,
  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/5766ebd7-bdde-44ba-84a4-07c540ae366a",
  "SiteCount": 225,
  "PartnerNames": [
   "California Lahontan Regional Water Quality Control Board",
   "Nevada Division of Environmental Protection",
   "Tahoe Regional Planning Agency",
-  "California Department of Fish & Wildlife"
+  "California Department of Fish & Wildlife",
+  "Nevada Tahoe Resource Team – Nevada Department of Wildlife",
+  "U.S. Forest Service - Lake Tahoe Basin Management Unit"
  ]
 }

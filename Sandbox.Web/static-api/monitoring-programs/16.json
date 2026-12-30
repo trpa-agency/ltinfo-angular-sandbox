@@ -122,7 +122,7 @@
  "CategoryID": 7,
  "CategoryName": "Water Quality",
  "ThemeColor": "#0F3F6F",
- "IsFeatured": true,
+ "IsFeatured": false,
  "PartnerCount": 11,
  "Template": "context",
  "ImageCount": 2,

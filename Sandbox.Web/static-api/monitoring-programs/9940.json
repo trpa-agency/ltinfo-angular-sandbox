@@ -1,0 +1,20 @@
+{
+ "MonitoringProgramDescription": "A one-time study of the ecological impact of invasive fish in Lake Tahoe. It has no results to show yet.\n\nCharts and a map will be added here when the study reports data.",
+ "MonitoringApproach": null,
+ "Partners": [],
+ "Images": [],
+ "DashboardConfig": null,
+ "RelatedLinks": [],
+ "MonitoringProgramID": 9940,
+ "MonitoringProgramName": "AIS Fish Ecological Impact Study",
+ "CategoryID": 17,
+ "CategoryName": "Aquatic Invasive Species",
+ "ThemeColor": "#0d5b73",
+ "IsFeatured": false,
+ "PartnerCount": 0,
+ "Template": "context",
+ "ImageCount": 0,
+ "KeyPhotoUrl": null,
+ "SiteCount": 0,
+ "PartnerNames": []
+}

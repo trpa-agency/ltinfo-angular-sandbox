@@ -1,6 +1,8 @@
-<!-- One column, the full width of the page. The top line is the breadcrumb and the topic
-     switcher; both sit outside the loading states, so they stay put between programs. -->
+<!-- The category's side navigation, then the page. On a wide screen the navigation is a rail
+     beside the page; on a narrow one it is a button above it. The navigation and the
+     breadcrumb sit outside the loading states, so they stay put between programs. -->
 <div class="pd">
+  <app-program-nav class="pd__rail" [currentId]="programId()" />
   <div class="pd__main">
     @let page = state();
 
@@ -22,7 +24,6 @@
       } @else {
         <app-breadcrumb class="pd__crumbs" [trail]="trail()" />
       }
-      <app-program-nav [currentId]="programId()" />
     </div>
 
     @if (page.status === 'loading') {

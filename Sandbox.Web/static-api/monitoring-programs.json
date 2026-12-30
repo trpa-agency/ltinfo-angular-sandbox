@@ -1,131 +1,37 @@
 [
  {
-  "MonitoringProgramID": 26,
-  "MonitoringProgramName": "Carbon Monoxide (CO)",
+  "MonitoringProgramID": 67,
+  "MonitoringProgramName": "Criteria Pollutants",
   "CategoryID": 1,
   "CategoryName": "Air Quality",
   "ThemeColor": "#9CC3EA",
-  "IsFeatured": false,
-  "PartnerCount": 2,
+  "IsFeatured": true,
+  "PartnerCount": 8,
   "Template": "charts",
-  "ImageCount": 1,
-  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/39be20a0-1bab-4f73-b4a4-7d0ab71cb779",
+  "ImageCount": 2,
+  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/a876335c-aed0-4306-ac83-6b6cd770f11c",
   "SiteCount": 6,
   "PartnerNames": [
+   "Lake Tahoe Community College",
+   "University of California, Davis",
    "Desert Research Institute",
-   "Tahoe Regional Planning Agency"
-  ]
- },
- {
-  "MonitoringProgramID": 73,
-  "MonitoringProgramName": "Nitrogen Dioxide (NO2)",
-  "CategoryID": 1,
-  "CategoryName": "Air Quality",
-  "ThemeColor": "#9CC3EA",
-  "IsFeatured": false,
-  "PartnerCount": 6,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "California Air Resources Board",
-   "Washoe County Air Quality Management Division",
-   "U.S. Environmental Protection Agency",
-   "Desert Research Institute",
-   "Placer County Air Pollution Control District",
-   "Tahoe Regional Planning Agency"
-  ]
- },
- {
-  "MonitoringProgramID": 42,
-  "MonitoringProgramName": "Oxides of Nitrogen (NOX)",
-  "CategoryID": 1,
-  "CategoryName": "Air Quality",
-  "ThemeColor": "#9CC3EA",
-  "IsFeatured": false,
-  "PartnerCount": 6,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 6,
-  "PartnerNames": [
    "Tahoe Regional Planning Agency",
+   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
    "Placer County Air Pollution Control District",
-   "Desert Research Institute",
-   "U.S. Environmental Protection Agency",
    "Washoe County Air Quality Management Division",
    "California Air Resources Board"
-  ]
- },
- {
-  "MonitoringProgramID": 41,
-  "MonitoringProgramName": "Ozone (O3)",
-  "CategoryID": 1,
-  "CategoryName": "Air Quality",
-  "ThemeColor": "#9CC3EA",
-  "IsFeatured": false,
-  "PartnerCount": 6,
-  "Template": "charts",
-  "ImageCount": 1,
-  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/8994bece-3c0f-4394-a1a8-4b25bfd56899",
-  "SiteCount": 6,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "Desert Research Institute",
-   "U.S. Environmental Protection Agency",
-   "California Air Resources Board",
-   "Washoe County Air Quality Management Division",
-   "Placer County Air Pollution Control District"
-  ]
- },
- {
-  "MonitoringProgramID": 45,
-  "MonitoringProgramName": "Particulate Matter 10",
-  "CategoryID": 1,
-  "CategoryName": "Air Quality",
-  "ThemeColor": "#9CC3EA",
-  "IsFeatured": false,
-  "PartnerCount": 4,
-  "Template": "charts",
-  "ImageCount": 1,
-  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/b2461e04-8dc6-41b6-a1a8-027e9023dd1e",
-  "SiteCount": 6,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "Desert Research Institute",
-   "U.S. Environmental Protection Agency",
-   "California Air Resources Board"
-  ]
- },
- {
-  "MonitoringProgramID": 46,
-  "MonitoringProgramName": "Particulate Matter 2.5",
-  "CategoryID": 1,
-  "CategoryName": "Air Quality",
-  "ThemeColor": "#9CC3EA",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "charts",
-  "ImageCount": 1,
-  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/52896ff6-9961-4db0-b00f-192ef6f57d30",
-  "SiteCount": 6,
-  "PartnerNames": [
-   "Placer County Air Pollution Control District",
-   "Desert Research Institute",
-   "Tahoe Regional Planning Agency"
   ]
  },
  {
   "MonitoringProgramID": 43,
-  "MonitoringProgramName": "Regional Visibility",
+  "MonitoringProgramName": "Visibility",
   "CategoryID": 1,
   "CategoryName": "Air Quality",
   "ThemeColor": "#9CC3EA",
-  "IsFeatured": false,
-  "PartnerCount": 5,
+  "IsFeatured": true,
+  "PartnerCount": 6,
   "Template": "charts",
-  "ImageCount": 1,
+  "ImageCount": 2,
   "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/f90a6bf9-bb04-4e9f-baaf-6f1db4b08353",
   "SiteCount": 0,
   "PartnerNames": [
@@ -133,25 +39,8 @@
    "California Department of Parks and Recreation",
    "Desert Research Institute",
    "University of California, Davis",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
-  "MonitoringProgramID": 44,
-  "MonitoringProgramName": "Sub-Regional Visibility",
-  "CategoryID": 1,
-  "CategoryName": "Air Quality",
-  "ThemeColor": "#9CC3EA",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "charts",
-  "ImageCount": 1,
-  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/63333d32-7421-4bfa-aca3-4d8dd7ff428d",
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "Lake Tahoe Community College",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
+   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
+   "Lake Tahoe Community College"
   ]
  },
  {
@@ -196,7 +85,7 @@
   "CategoryID": 5,
   "CategoryName": "Soils",
   "ThemeColor": "#9A5710",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 7,
   "Template": "map",
   "ImageCount": 0,
@@ -218,7 +107,7 @@
   "CategoryID": 5,
   "CategoryName": "Soils",
   "ThemeColor": "#9A5710",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 0,
   "Template": "map",
   "ImageCount": 1,
@@ -265,7 +154,7 @@
   "CategoryID": 7,
   "CategoryName": "Water Quality",
   "ThemeColor": "#0F3F6F",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 7,
   "Template": "map",
   "ImageCount": 1,
@@ -306,7 +195,7 @@
   "CategoryID": 7,
   "CategoryName": "Water Quality",
   "ThemeColor": "#0F3F6F",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 3,
   "Template": "charts",
   "ImageCount": 0,
@@ -336,7 +225,7 @@
  },
  {
   "MonitoringProgramID": 66,
-  "MonitoringProgramName": "Pelagic Water Quality (Clarity)",
+  "MonitoringProgramName": "Pelagic Water Clarity",
   "CategoryID": 7,
   "CategoryName": "Water Quality",
   "ThemeColor": "#0F3F6F",
@@ -390,7 +279,7 @@
   "CategoryID": 7,
   "CategoryName": "Water Quality",
   "ThemeColor": "#0F3F6F",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 3,
   "Template": "charts",
   "ImageCount": 0,
@@ -408,7 +297,7 @@
   "CategoryID": 7,
   "CategoryName": "Water Quality",
   "ThemeColor": "#0F3F6F",
-  "IsFeatured": true,
+  "IsFeatured": false,
   "PartnerCount": 11,
   "Template": "context",
   "ImageCount": 2,
@@ -426,23 +315,6 @@
    "California Lahontan Regional Water Quality Control Board",
    "Nevada Division of Environmental Protection",
    "California Department of Transportation"
-  ]
- },
- {
-  "MonitoringProgramID": 11,
-  "MonitoringProgramName": "Vertical Extinction Coefficient",
-  "CategoryID": 7,
-  "CategoryName": "Water Quality",
-  "ThemeColor": "#0F3F6F",
-  "IsFeatured": false,
-  "PartnerCount": 2,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "UC Davis Tahoe Environmental Research Center"
   ]
  },
  {
@@ -611,6 +483,20 @@
   "PartnerNames": []
  },
  {
+  "MonitoringProgramID": 28,
+  "MonitoringProgramName": "East Shore Parking Counts",
+  "CategoryID": 10,
+  "CategoryName": "Transportation",
+  "ThemeColor": "#DB5B00",
+  "IsFeatured": false,
+  "PartnerCount": 0,
+  "Template": "context",
+  "ImageCount": 0,
+  "KeyPhotoUrl": null,
+  "SiteCount": 0,
+  "PartnerNames": []
+ },
+ {
   "MonitoringProgramID": 9936,
   "MonitoringProgramName": "Effective Population",
   "CategoryID": 10,
@@ -675,7 +561,7 @@
   "CategoryName": "Transportation",
   "ThemeColor": "#DB5B00",
   "IsFeatured": true,
-  "PartnerCount": 3,
+  "PartnerCount": 4,
   "Template": "charts",
   "ImageCount": 4,
   "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/30252531-cb6d-4a55-ac17-b639c70f5759",
@@ -683,26 +569,8 @@
   "PartnerNames": [
    "Tahoe Transportation District",
    "Tahoe Truckee Area Regional Transit",
-   "Tahoe Regional Planning Agency"
-  ]
- },
- {
-  "MonitoringProgramID": 9934,
-  "MonitoringProgramName": "Transit Ridership",
-  "CategoryID": 10,
-  "CategoryName": "Transportation",
-  "ThemeColor": "#DB5B00",
-  "IsFeatured": false,
-  "PartnerCount": 4,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Transportation District",
-   "Tahoe Truckee Area Regional Transit",
-   "South Shore Transportation Management Association",
-   "Tahoe Regional Planning Agency"
+   "Tahoe Regional Planning Agency",
+   "South Shore Transportation Management Association"
   ]
  },
  {
@@ -712,24 +580,10 @@
   "CategoryName": "Transportation",
   "ThemeColor": "#DB5B00",
   "IsFeatured": true,
-  "PartnerCount": 0,
+  "PartnerCount": 1,
   "Template": "charts",
   "ImageCount": 1,
   "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/1aad1e18-e8f2-4f76-a5b6-f59d529da17d",
-  "SiteCount": 0,
-  "PartnerNames": []
- },
- {
-  "MonitoringProgramID": 9935,
-  "MonitoringProgramName": "Travel Mode Share",
-  "CategoryID": 10,
-  "CategoryName": "Transportation",
-  "ThemeColor": "#DB5B00",
-  "IsFeatured": false,
-  "PartnerCount": 1,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
   "SiteCount": 0,
   "PartnerNames": [
    "Tahoe Regional Planning Agency"
@@ -787,24 +641,6 @@
   ]
  },
  {
-  "MonitoringProgramID": 19,
-  "MonitoringProgramName": "Deciduous Riparian Vegetation",
-  "CategoryID": 11,
-  "CategoryName": "Forest Structure",
-  "ThemeColor": "#415414",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
-   "U.S. Geological Survey"
-  ]
- },
- {
   "MonitoringProgramID": 81,
   "MonitoringProgramName": "EcObject Forest Monitoring",
   "CategoryID": 11,
@@ -835,41 +671,6 @@
   ]
  },
  {
-  "MonitoringProgramID": 9794,
-  "MonitoringProgramName": "Large Trees",
-  "CategoryID": 11,
-  "CategoryName": "Forest Structure",
-  "ThemeColor": "#415414",
-  "IsFeatured": false,
-  "PartnerCount": 2,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "Tahoe Fire and Fuels Team"
-  ]
- },
- {
-  "MonitoringProgramID": 58,
-  "MonitoringProgramName": "Late Seral and Old Growth Forest",
-  "CategoryID": 11,
-  "CategoryName": "Forest Structure",
-  "ThemeColor": "#415414",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "U.S. Geological Survey",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
-   "Tahoe Regional Planning Agency"
-  ]
- },
- {
   "MonitoringProgramID": 9680,
   "MonitoringProgramName": "Limit Size of New Forest Openings",
   "CategoryID": 11,
@@ -883,24 +684,6 @@
   "SiteCount": 0,
   "PartnerNames": [
    "Tahoe Regional Planning Agency"
-  ]
- },
- {
-  "MonitoringProgramID": 18,
-  "MonitoringProgramName": "Meadow and Wetland Vegetation",
-  "CategoryID": 11,
-  "CategoryName": "Forest Structure",
-  "ThemeColor": "#415414",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
-   "U.S. Geological Survey"
   ]
  },
  {
@@ -925,33 +708,18 @@
   "CategoryID": 11,
   "CategoryName": "Forest Structure",
   "ThemeColor": "#415414",
-  "IsFeatured": false,
-  "PartnerCount": 2,
+  "IsFeatured": true,
+  "PartnerCount": 5,
   "Template": "charts",
   "ImageCount": 0,
   "KeyPhotoUrl": null,
   "SiteCount": 0,
   "PartnerNames": [
    "Tahoe Regional Planning Agency",
-   "Tahoe Fire and Fuels Team"
-  ]
- },
- {
-  "MonitoringProgramID": 20,
-  "MonitoringProgramName": "Shrub Abundance",
-  "CategoryID": 11,
-  "CategoryName": "Forest Structure",
-  "ThemeColor": "#415414",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
+   "Tahoe Fire and Fuels Team",
+   "U.S. Geological Survey",
    "U.S. Forest Service - Lake Tahoe Basin Management Unit",
-   "U.S. Geological Survey"
+   "U.S. Forest Service - Pacific Southwest Research Station"
   ]
  },
  {
@@ -976,7 +744,7 @@
   "CategoryID": 11,
   "CategoryName": "Forest Structure",
   "ThemeColor": "#415414",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 2,
   "Template": "charts",
   "ImageCount": 0,
@@ -1035,93 +803,37 @@
   ]
  },
  {
-  "MonitoringProgramID": 17,
-  "MonitoringProgramName": "Vegetation Type",
-  "CategoryID": 11,
-  "CategoryName": "Forest Structure",
-  "ThemeColor": "#415414",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
-   "U.S. Forest Service - Pacific Southwest Research Station"
-  ]
- },
- {
-  "MonitoringProgramID": 21,
-  "MonitoringProgramName": "Yellow Pine and Red Fir Abundance",
-  "CategoryID": 11,
-  "CategoryName": "Forest Structure",
-  "ThemeColor": "#415414",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
-   "U.S. Geological Survey"
-  ]
- },
- {
-  "MonitoringProgramID": 9796,
-  "MonitoringProgramName": "Annual Burn Probability",
-  "CategoryID": 12,
-  "CategoryName": "Fire Dynamics",
-  "ThemeColor": "#9C3E27",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "Tahoe Fire and Fuels Team",
-   "Vibrant Planet"
-  ]
- },
- {
-  "MonitoringProgramID": 9798,
-  "MonitoringProgramName": "Area Burned",
-  "CategoryID": 12,
-  "CategoryName": "Fire Dynamics",
-  "ThemeColor": "#9C3E27",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "CAL FIRE",
-   "Tahoe Fire and Fuels Team",
-   "Tahoe Regional Planning Agency"
-  ]
- },
- {
   "MonitoringProgramID": 9797,
-  "MonitoringProgramName": "Likely Fire Severity",
+  "MonitoringProgramName": "Fire Dynamics",
   "CategoryID": 12,
   "CategoryName": "Fire Dynamics",
   "ThemeColor": "#9C3E27",
-  "IsFeatured": false,
-  "PartnerCount": 2,
+  "IsFeatured": true,
+  "PartnerCount": 4,
   "Template": "charts",
   "ImageCount": 0,
   "KeyPhotoUrl": null,
   "SiteCount": 0,
   "PartnerNames": [
    "Tahoe Regional Planning Agency",
-   "Tahoe Fire and Fuels Team"
+   "Tahoe Fire and Fuels Team",
+   "Vibrant Planet",
+   "CAL FIRE"
   ]
+ },
+ {
+  "MonitoringProgramID": 9942,
+  "MonitoringProgramName": "Forest Treatments",
+  "CategoryID": 12,
+  "CategoryName": "Fire Dynamics",
+  "ThemeColor": "#9C3E27",
+  "IsFeatured": true,
+  "PartnerCount": 0,
+  "Template": "context",
+  "ImageCount": 0,
+  "KeyPhotoUrl": null,
+  "SiteCount": 0,
+  "PartnerNames": []
  },
  {
   "MonitoringProgramID": 27,
@@ -1177,42 +889,23 @@
  },
  {
   "MonitoringProgramID": 63,
-  "MonitoringProgramName": "Stream Bioassessment and Physical Habitat",
+  "MonitoringProgramName": "Stream Habitat Condition",
   "CategoryID": 2,
   "CategoryName": "Fisheries",
   "ThemeColor": "#B94F41",
   "IsFeatured": true,
-  "PartnerCount": 4,
+  "PartnerCount": 6,
   "Template": "map",
-  "ImageCount": 4,
+  "ImageCount": 5,
   "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/5766ebd7-bdde-44ba-84a4-07c540ae366a",
   "SiteCount": 225,
   "PartnerNames": [
    "California Lahontan Regional Water Quality Control Board",
    "Nevada Division of Environmental Protection",
    "Tahoe Regional Planning Agency",
-   "California Department of Fish & Wildlife"
-  ]
- },
- {
-  "MonitoringProgramID": 32,
-  "MonitoringProgramName": "Stream Habitat Condition",
-  "CategoryID": 2,
-  "CategoryName": "Fisheries",
-  "ThemeColor": "#B94F41",
-  "IsFeatured": false,
-  "PartnerCount": 6,
-  "Template": "map",
-  "ImageCount": 1,
-  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/885f01af-494a-4553-8dc2-283970e212a1",
-  "SiteCount": 0,
-  "PartnerNames": [
-   "California Lahontan Regional Water Quality Control Board",
-   "Nevada Division of Environmental Protection",
-   "Nevada Tahoe Resource Team – Nevada Department of Wildlife",
    "California Department of Fish & Wildlife",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
-   "Tahoe Regional Planning Agency"
+   "Nevada Tahoe Resource Team – Nevada Department of Wildlife",
+   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
   ]
  },
  {
@@ -1229,6 +922,27 @@
   "SiteCount": 0,
   "PartnerNames": [
    "Tahoe Regional Planning Agency"
+  ]
+ },
+ {
+  "MonitoringProgramID": 4,
+  "MonitoringProgramName": "Bald Eagle Population",
+  "CategoryID": 8,
+  "CategoryName": "Wildlife",
+  "ThemeColor": "#9E2220",
+  "IsFeatured": true,
+  "PartnerCount": 6,
+  "Template": "charts",
+  "ImageCount": 2,
+  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/a12cd824-a57b-45b8-a81b-cca05b501c99",
+  "SiteCount": 0,
+  "PartnerNames": [
+   "California Department of Parks and Recreation",
+   "Nevada Tahoe Resource Team – Nevada Department of Wildlife",
+   "Tahoe Regional Planning Agency",
+   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
+   "Tahoe Institute for Natural Science",
+   "California Department of Fish & Wildlife"
   ]
  },
  {
@@ -1266,25 +980,6 @@
   ]
  },
  {
-  "MonitoringProgramID": 4,
-  "MonitoringProgramName": "Nesting Bald Eagle",
-  "CategoryID": 8,
-  "CategoryName": "Wildlife",
-  "ThemeColor": "#9E2220",
-  "IsFeatured": false,
-  "PartnerCount": 4,
-  "Template": "charts",
-  "ImageCount": 1,
-  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/a12cd824-a57b-45b8-a81b-cca05b501c99",
-  "SiteCount": 0,
-  "PartnerNames": [
-   "California Department of Parks and Recreation",
-   "Nevada Tahoe Resource Team – Nevada Department of Wildlife",
-   "Tahoe Regional Planning Agency",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
   "MonitoringProgramID": 29,
   "MonitoringProgramName": "Northern Goshawk",
   "CategoryID": 8,
@@ -1309,7 +1004,7 @@
   "CategoryID": 8,
   "CategoryName": "Wildlife",
   "ThemeColor": "#9E2220",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 4,
   "Template": "charts",
   "ImageCount": 1,
@@ -1328,7 +1023,7 @@
   "CategoryID": 8,
   "CategoryName": "Wildlife",
   "ThemeColor": "#9E2220",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 5,
   "Template": "charts",
   "ImageCount": 1,
@@ -1377,192 +1072,6 @@
   ]
  },
  {
-  "MonitoringProgramID": 3,
-  "MonitoringProgramName": "Wintering Bald Eagle",
-  "CategoryID": 8,
-  "CategoryName": "Wildlife",
-  "ThemeColor": "#9E2220",
-  "IsFeatured": false,
-  "PartnerCount": 5,
-  "Template": "charts",
-  "ImageCount": 1,
-  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/4fc15216-360b-4088-8857-f332b5e37171",
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Institute for Natural Science",
-   "Tahoe Regional Planning Agency",
-   "Nevada Tahoe Resource Team – Nevada Department of Wildlife",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
-   "California Department of Fish & Wildlife"
-  ]
- },
- {
-  "MonitoringProgramID": 56,
-  "MonitoringProgramName": "Cup Lake Draba",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 1,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
-  "MonitoringProgramID": 22,
-  "MonitoringProgramName": "Deep Water Plants",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 2,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency",
-   "University of Nevada, Reno"
-  ]
- },
- {
-  "MonitoringProgramID": 53,
-  "MonitoringProgramName": "Freel Peak Cushion Plant Community",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 2,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "U.S. Forest Service - Pacific Southwest Research Station",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
-  "MonitoringProgramID": 57,
-  "MonitoringProgramName": "Galena Creek Rockcress",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 1,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
-  "MonitoringProgramID": 52,
-  "MonitoringProgramName": "Grass Lake Sphagnum Fen",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 2,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit",
-   "California Native Plant Society"
-  ]
- },
- {
-  "MonitoringProgramID": 51,
-  "MonitoringProgramName": "Hell Hole Sphagnum Fen",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 2,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "California Native Plant Society",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
-  "MonitoringProgramID": 55,
-  "MonitoringProgramName": "Long-Petaled Lewisia",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 1,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
-  "MonitoringProgramID": 50,
-  "MonitoringProgramName": "Osgood Swamp",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 2,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "California Native Plant Society",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
-  "MonitoringProgramID": 25,
-  "MonitoringProgramName": "Pope Marsh",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 2,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "California Native Plant Society",
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
-  "MonitoringProgramID": 54,
-  "MonitoringProgramName": "Tahoe Draba",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 1,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
   "MonitoringProgramID": 39,
   "MonitoringProgramName": "Tahoe Yellow Cress Monitoring",
   "CategoryID": 18,
@@ -1595,58 +1104,30 @@
   ]
  },
  {
-  "MonitoringProgramID": 24,
-  "MonitoringProgramName": "Taylor Creek Marsh",
+  "MonitoringProgramID": 54,
+  "MonitoringProgramName": "Uncommon and Sensitive Plants",
   "CategoryID": 18,
   "CategoryName": "Uncommon and Sensitive Plants",
   "ThemeColor": "#4A6118",
   "IsFeatured": false,
-  "PartnerCount": 1,
+  "PartnerCount": 7,
   "Template": "map",
   "ImageCount": 0,
   "KeyPhotoUrl": null,
   "SiteCount": 0,
   "PartnerNames": [
-   "U.S. Forest Service - Lake Tahoe Basin Management Unit"
-  ]
- },
- {
-  "MonitoringProgramID": 23,
-  "MonitoringProgramName": "Upper Truckee Marsh",
-  "CategoryID": 18,
-  "CategoryName": "Uncommon and Sensitive Plants",
-  "ThemeColor": "#4A6118",
-  "IsFeatured": false,
-  "PartnerCount": 3,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "California Tahoe Conservancy",
    "U.S. Forest Service - Lake Tahoe Basin Management Unit",
+   "U.S. Forest Service - Pacific Southwest Research Station",
+   "Tahoe Regional Planning Agency",
+   "University of Nevada, Reno",
+   "California Native Plant Society",
+   "California Tahoe Conservancy",
    "U.S. Geological Survey"
   ]
  },
  {
   "MonitoringProgramID": 9926,
   "MonitoringProgramName": "Affordable and Workforce Housing",
-  "CategoryID": 14,
-  "CategoryName": "Demographics and Socioeconomics",
-  "ThemeColor": "#646820",
-  "IsFeatured": false,
-  "PartnerCount": 1,
-  "Template": "charts",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency"
-  ]
- },
- {
-  "MonitoringProgramID": 9902,
-  "MonitoringProgramName": "Age",
   "CategoryID": 14,
   "CategoryName": "Demographics and Socioeconomics",
   "ThemeColor": "#646820",
@@ -1671,6 +1152,22 @@
   "Template": "map",
   "ImageCount": 0,
   "KeyPhotoUrl": null,
+  "SiteCount": 0,
+  "PartnerNames": [
+   "Tahoe Regional Planning Agency"
+  ]
+ },
+ {
+  "MonitoringProgramID": 68,
+  "MonitoringProgramName": "Demographics",
+  "CategoryID": 14,
+  "CategoryName": "Demographics and Socioeconomics",
+  "ThemeColor": "#646820",
+  "IsFeatured": true,
+  "PartnerCount": 1,
+  "Template": "charts",
+  "ImageCount": 1,
+  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/353e0f47-d7b0-4d7d-9dad-04ef7c84be13",
   "SiteCount": 0,
   "PartnerNames": [
    "Tahoe Regional Planning Agency"
@@ -1739,38 +1236,6 @@
   "PartnerNames": [
    "Tahoe Regional Planning Agency",
    "U.S. Census Bureau"
-  ]
- },
- {
-  "MonitoringProgramID": 9901,
-  "MonitoringProgramName": "Population",
-  "CategoryID": 14,
-  "CategoryName": "Demographics and Socioeconomics",
-  "ThemeColor": "#646820",
-  "IsFeatured": false,
-  "PartnerCount": 1,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency"
-  ]
- },
- {
-  "MonitoringProgramID": 9903,
-  "MonitoringProgramName": "Race and Ethnicity",
-  "CategoryID": 14,
-  "CategoryName": "Demographics and Socioeconomics",
-  "ThemeColor": "#646820",
-  "IsFeatured": false,
-  "PartnerCount": 1,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": [
-   "Tahoe Regional Planning Agency"
   ]
  },
  {
@@ -1895,12 +1360,26 @@
   ]
  },
  {
+  "MonitoringProgramID": 9940,
+  "MonitoringProgramName": "AIS Fish Ecological Impact Study",
+  "CategoryID": 17,
+  "CategoryName": "Aquatic Invasive Species",
+  "ThemeColor": "#0d5b73",
+  "IsFeatured": false,
+  "PartnerCount": 0,
+  "Template": "context",
+  "ImageCount": 0,
+  "KeyPhotoUrl": null,
+  "SiteCount": 0,
+  "PartnerNames": []
+ },
+ {
   "MonitoringProgramID": 14,
   "MonitoringProgramName": "Aquatic Invasive Plants",
   "CategoryID": 17,
   "CategoryName": "Aquatic Invasive Species",
   "ThemeColor": "#0d5b73",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 16,
   "Template": "map",
   "ImageCount": 0,
@@ -1931,7 +1410,7 @@
   "CategoryID": 17,
   "CategoryName": "Aquatic Invasive Species",
   "ThemeColor": "#0d5b73",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 1,
   "Template": "charts",
   "ImageCount": 1,
@@ -1940,20 +1419,6 @@
   "PartnerNames": [
    "Tahoe Regional Planning Agency"
   ]
- },
- {
-  "MonitoringProgramID": 78,
-  "MonitoringProgramName": "Aquatic Plant Survey Zones",
-  "CategoryID": 17,
-  "CategoryName": "Aquatic Invasive Species",
-  "ThemeColor": "#0d5b73",
-  "IsFeatured": false,
-  "PartnerCount": 0,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 200,
-  "PartnerNames": []
  },
  {
   "MonitoringProgramID": 9932,
@@ -1976,6 +1441,34 @@
   ]
  },
  {
+  "MonitoringProgramID": 9941,
+  "MonitoringProgramName": "Eyes on the Lake and Early Detection",
+  "CategoryID": 17,
+  "CategoryName": "Aquatic Invasive Species",
+  "ThemeColor": "#0d5b73",
+  "IsFeatured": false,
+  "PartnerCount": 0,
+  "Template": "context",
+  "ImageCount": 0,
+  "KeyPhotoUrl": null,
+  "SiteCount": 0,
+  "PartnerNames": []
+ },
+ {
+  "MonitoringProgramID": 78,
+  "MonitoringProgramName": "Lake Tahoe Aquatic Plant Monitoring Program",
+  "CategoryID": 17,
+  "CategoryName": "Aquatic Invasive Species",
+  "ThemeColor": "#0d5b73",
+  "IsFeatured": true,
+  "PartnerCount": 0,
+  "Template": "map",
+  "ImageCount": 0,
+  "KeyPhotoUrl": null,
+  "SiteCount": 200,
+  "PartnerNames": []
+ },
+ {
   "MonitoringProgramID": 9786,
   "MonitoringProgramName": "No Active Aquatic Invasive Plant Infestations",
   "CategoryID": 17,
@@ -1992,26 +1485,12 @@
   ]
  },
  {
-  "MonitoringProgramID": 9034,
-  "MonitoringProgramName": "Submerged Aquatic Vegetation",
-  "CategoryID": 17,
-  "CategoryName": "Aquatic Invasive Species",
-  "ThemeColor": "#0d5b73",
-  "IsFeatured": false,
-  "PartnerCount": 0,
-  "Template": "map",
-  "ImageCount": 0,
-  "KeyPhotoUrl": null,
-  "SiteCount": 0,
-  "PartnerNames": []
- },
- {
   "MonitoringProgramID": 9093,
   "MonitoringProgramName": "Watercraft Inspections",
   "CategoryID": 17,
   "CategoryName": "Aquatic Invasive Species",
   "ThemeColor": "#0d5b73",
-  "IsFeatured": false,
+  "IsFeatured": true,
   "PartnerCount": 0,
   "Template": "charts",
   "ImageCount": 0,

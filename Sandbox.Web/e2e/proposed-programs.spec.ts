@@ -41,7 +41,9 @@ const LIST = {
   onDashboard: { yes: 23, maybe: 25 },
   featured: { yes: 17, maybe: 17, no: 14 },
   kind: { new: 10, existing: 38 },
-  pages: { page: 42, absorbed: 36, leaving: 6, notOnList: 30 },
+  /** Every program has a page since Dec. 30, 2026, when the last 30 pages were folded in; four are placeholders. */
+  pages: { page: 48, absorbed: 0, leaving: 6, notOnList: 30 },
+  placeholders: 4,
   ltinfoOnly: 5,
   unlistedGroups: 6,
 };
@@ -64,6 +66,7 @@ test.describe('Draft Master List', () => {
     expect(tally.featured).toEqual(LIST.featured);
     expect(tally.kind).toEqual(LIST.kind);
     expect(tally.withPage).toBe(LIST.pages.page);
+    expect(tally.placeholders).toBe(LIST.placeholders);
     expect(new Set(list.programs.map((program) => program.key)).size).toBe(LIST.programs);
   });
 
@@ -92,9 +95,15 @@ test.describe('Draft Master List', () => {
     const list = await loadList(request);
     const state = (key: string) => sandboxState(list.programs.find((program) => program.key === key)!);
     expect(state('tahoe-yellow-cress')).toBe('built');
-    expect(state('uncommon-and-sensitive-plants')).toBe('to-fold');
-    expect(state('criteria-pollutants')).toBe('to-combine');
-    expect(state('eyes-on-the-lake')).toBe('none');
+    expect(state('uncommon-and-sensitive-plants')).toBe('built');
+    expect(state('criteria-pollutants')).toBe('built');
+    expect(state('demographics')).toBe('built');
+    expect(state('eyes-on-the-lake')).toBe('placeholder');
+    // The rules still tell the other states apart, for a list that changes again.
+    const row = list.programs[0];
+    expect(sandboxState({ ...row, page: 1, absorbs: [2] })).toBe('to-fold');
+    expect(sandboxState({ ...row, page: null, absorbs: [2] })).toBe('to-combine');
+    expect(sandboxState({ ...row, page: null, absorbs: [] })).toBe('none');
 
     expect(leavingLabel(list.leaving['1'])).toBe('Removed');
     expect(leavingLabel(list.leaving['59'])).toBe('Moves to the Threshold Dashboard');
@@ -127,8 +136,10 @@ test.describe('Proposed Programs page', () => {
     await expect(tiles.nth(0)).toContainText(`In ${LIST.categories} categories`);
     await expect(tiles.nth(1)).toContainText(`${LIST.onDashboard.maybe} more are a maybe`);
     await expect(tiles.nth(2)).toContainText(`${LIST.featured.maybe} maybe, ${LIST.featured.no} not featured`);
+    // The sandbox features the maybes too, and the tile says so beside the list's own count.
+    await expect(tiles.nth(2)).toContainText(`The sandbox features all ${seed.featured}, the yes and the maybe`);
     await expect(tiles.nth(3)).toContainText(`${LIST.pages.page} of ${LIST.programs}`);
-    await expect(tiles.nth(3)).toContainText(`${LIST.pages.absorbed} more pages fold into them`);
+    await expect(tiles.nth(3)).toContainText(`${LIST.placeholders} are placeholders with no data yet`);
   });
 
   test('lists every program under its category, each category linked to its page here', async ({ page, request }) => {
@@ -157,18 +168,28 @@ test.describe('Proposed Programs page', () => {
     const plants = row('uncommon-and-sensitive-plants');
     await expect(plants.getByRole('rowheader')).toContainText('Uncommon and Sensitive Plants');
     await expect(plants.locator('esa-badge')).toHaveText(['Maybe', 'No']);
-    await expect(plants.locator('.pp-pages li')).toHaveCount(11);
+    // One page since Dec. 30, 2026: the eleven pages it folded in are gone.
+    await expect(plants).toHaveAttribute('data-state', 'built');
+    await expect(plants.getByRole('link', { name: seed.sensitivePlants.name })).toHaveAttribute('href', `/programs/${seed.sensitivePlants.id}`);
+    await expect(plants.locator('.pp-pages li')).toHaveCount(0);
 
-    // No one page yet: the LT Info page it builds on, and the six pages that make it up.
+    // One page since Dec. 30, 2026, when the six pollutant pages were combined: nothing left to fold.
     const pollutants = row('criteria-pollutants');
-    await expect(pollutants).toHaveAttribute('data-state', 'to-combine');
-    await expect(pollutants).toContainText('Builds on Air Quality (LT Info program 67)');
-    await expect(pollutants.locator('.pp-pages').getByRole('link', { name: seed.ozone.name })).toHaveAttribute(
-      'href',
-      `/programs/${seed.ozone.id}`,
-    );
+    await expect(pollutants).toHaveAttribute('data-state', 'built');
+    await expect(pollutants.getByRole('link', { name: seed.pollutants.name })).toHaveAttribute('href', `/programs/${seed.pollutants.id}`);
+    await expect(pollutants.locator('.pp-pages li')).toHaveCount(0);
 
-    await expect(row('eyes-on-the-lake')).toContainText('No page yet');
+    // LT Info's Socio-Economic page (68), renamed, with the three pages that made it up folded in.
+    const demographics = row('demographics');
+    await expect(demographics).toHaveAttribute('data-state', 'built');
+    await expect(demographics.getByRole('link', { name: seed.demographics.name })).toHaveAttribute('href', `/programs/${seed.demographics.id}`);
+    await expect(demographics.locator('.pp-pages li')).toHaveCount(0);
+
+    // A page that says what it will show and charts nothing is called a placeholder, not built.
+    const eyes = row('eyes-on-the-lake');
+    await expect(eyes).toHaveAttribute('data-state', 'placeholder');
+    await expect(eyes).toContainText('Placeholder page, no data yet');
+    await expect(eyes.getByRole('link', { name: seed.placeholders[1].name })).toHaveAttribute('href', `/programs/${seed.placeholders[1].id}`);
     await expect(row('bicycle-and-pedestrian')).toContainText('To be renamed Active Transportation Volumes');
     await expect(row('fish-habitat-mapping')).toContainText('Ended');
   });
@@ -189,7 +210,7 @@ test.describe('Proposed Programs page', () => {
     );
 
     await expect(page.locator('[data-check="pages"]')).toHaveText(
-      `The sandbox has ${seed.programs} pages. ${LIST.pages.page} are a proposed program's page, ${LIST.pages.absorbed} fold into one, ${LIST.pages.leaving} leave the dashboard, and ${LIST.pages.notOnList} are not on the list.`,
+      `The sandbox has ${seed.programs} pages. ${LIST.pages.page} are a proposed program's page, none fold into one, ${LIST.pages.leaving} leave the dashboard, and ${LIST.pages.notOnList} are not on the list.`,
     );
   });
 

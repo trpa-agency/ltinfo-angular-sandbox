@@ -71,7 +71,7 @@
  "CategoryID": 7,
  "CategoryName": "Water Quality",
  "ThemeColor": "#0F3F6F",
- "IsFeatured": false,
+ "IsFeatured": true,
  "PartnerCount": 3,
  "Template": "charts",
  "ImageCount": 0,

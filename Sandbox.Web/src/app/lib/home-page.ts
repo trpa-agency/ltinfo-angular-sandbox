@@ -85,10 +85,14 @@ export function groupByTopic<T>(items: readonly T[], folderOf: (item: T) => stri
  * The programs whose headline leads the home page, in the order shown. A tile shows the
  * same figure as the program's own header: the latest value of its first chart. A program
  * whose first chart has no single latest value, or whose data does not load, is left out.
+ *
+ * Criteria Pollutants (67) leads with its nitrogen dioxide charts for this reason: its tile is
+ * the annual average that Nitrogen Dioxide (73) showed here until that page became part of it
+ * on Dec. 30, 2026. Its other charts are split by station, so none has a single latest value.
  */
 export const HOME_HEADLINE_PROGRAMS: readonly number[] = [
   66, // Pelagic Water Quality (Clarity): lake clarity
   39, // Tahoe Yellow Cress Monitoring: occupied sites
-  73, // Nitrogen Dioxide (NO2): annual average
+  67, // Criteria Pollutants: annual average nitrogen dioxide
   9936, // Effective Population
 ];

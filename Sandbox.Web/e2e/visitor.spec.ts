@@ -1,15 +1,15 @@
 // What a visitor sees: staff mode off. No control that writes to the database, no layout
 // column or filter, no connection footer; a page title that names the program; and a skip
 // link that moves focus past the header and nav.
-import { expect, seed, test } from './support';
+import { PANEL_TIMEOUT_MS, expect, seed, test } from './support';
 
 test.use({ staff: false });
 
 test.describe('A visitor', () => {
   test('sees no staff controls on a program page, and the title names the program', async ({ page }) => {
-    await page.goto(`/programs/${seed.ozone.id}`);
-    await expect(page.getByRole('heading', { level: 1, name: seed.ozone.name })).toBeVisible();
-    await expect(page).toHaveTitle(new RegExp(`^${seed.ozone.name.replace(/[()]/g, '\$&')} \| Monitoring Dashboard`));
+    await page.goto(`/programs/${seed.pollutants.id}`);
+    await expect(page.getByRole('heading', { level: 1, name: seed.pollutants.name })).toBeVisible();
+    await expect(page).toHaveTitle(new RegExp(`^${seed.pollutants.name.replace(/[()]/g, '\$&')} \| Monitoring Dashboard`));
     await expect(page.locator('app-layout-control')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Save layout|Mark as featured|Remove from featured/ })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Program Settings' })).toHaveCount(0);
@@ -73,6 +73,48 @@ test.describe('A visitor', () => {
     }
   });
 
+  test('sees the six pollutants on the Criteria Pollutants page, grouped under a heading each', async ({ page }) => {
+    // Thirteen charts read from the live map service, the daily ones a few thousand rows each.
+    test.setTimeout(PANEL_TIMEOUT_MS * 2);
+    const { id, name, headings, chartPanels, dailyChoices, leadChart, headlineLabel } = seed.pollutants;
+    await page.goto(`/programs/${id}`);
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    await expect(page.locator('.measures__heading')).toHaveText(headings);
+    const panels = page.locator('app-chart-panel');
+    await expect(panels).toHaveCount(chartPanels);
+    for (const panel of await panels.all()) {
+      await expect(panel).toHaveAttribute('data-state', 'ready', { timeout: PANEL_TIMEOUT_MS });
+    }
+    // The first chart has a single latest value, so the header leads with it as the headline.
+    await expect(panels.first().getByRole('img', { name: `${leadChart}, chart` })).toBeVisible();
+    const headline = page.locator('app-program-header [data-tile="headline"]');
+    await expect(headline.locator('.esa-stat__label')).toHaveText(headlineLabel);
+    await expect(headline.locator('.esa-stat__value')).toHaveText(/^\d+(\.\d+)?$/);
+    // The source table files one daily statistic under several spellings and unit labels. The
+    // page reads them as one (the merge setting), so the reader chooses between plain names.
+    for (const [title, choices] of Object.entries(dailyChoices)) {
+      const pick = panels.filter({ hasText: title }).locator('esa-select.panel__pick');
+      await expect(pick).toHaveCount(1);
+      expect(
+        await pick.evaluate((select) =>
+          (select as unknown as { options: (string | { label: string })[] }).options.map((option) =>
+            typeof option === 'string' ? option : option.label,
+          ),
+        ),
+        title,
+      ).toEqual(choices);
+    }
+  });
+
+  test('is taken from the six old pollutant addresses to Criteria Pollutants', async ({ page }) => {
+    const { id, name, oldIds } = seed.pollutants;
+    for (const old of oldIds) {
+      await page.goto(`/programs/${old}`);
+      await expect(page).toHaveURL(new RegExp(`/programs/${id}$`));
+      await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    }
+  });
+
   test('sees no layout column or filter in the All Programs list', async ({ page }) => {
     await page.goto('/#all-programs');
     // Unfiltered, the list shows its first rows and a button for the rest.
@@ -92,12 +134,74 @@ test.describe('A visitor', () => {
     await expect(page.locator('#main')).toBeFocused();
   });
 
+  test('sees the Lake Tahoe Info header: the logo, the site name, and the menu of LT Info sites', async ({ page }) => {
+    const { home, siteName, sites } = seed.shell;
+    await page.goto(`/programs/${seed.pollutants.id}`);
+    const bar = page.locator('.app-bar');
+    // The photo is decoration; the logo is the way to the LT Info home page.
+    await expect(bar.locator('img.app-bar__photo')).toHaveAttribute('alt', '');
+    await expect(bar.locator('img.app-bar__photo')).toHaveJSProperty('complete', true);
+    await expect(bar.getByRole('link', { name: 'Lake Tahoe Info', exact: true })).toHaveAttribute('href', home);
+    await expect(bar.getByRole('link', { name: siteName, exact: true })).toHaveAttribute('href', /\/$/);
+
+    // The menu is closed until asked, lists the sites in the live header's order, and marks this one.
+    const menu = bar.getByRole('navigation', { name: 'Lake Tahoe Info sites' });
+    await expect(menu).toBeHidden();
+    const toggle = bar.locator('summary[aria-label="Lake Tahoe Info sites"]');
+    await toggle.click();
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('link')).toHaveText(sites);
+    await expect(menu.locator('a[aria-current]')).toHaveText(siteName);
+    await expect(menu.getByRole('link', { name: 'Threshold Dashboard' })).toHaveAttribute('href', 'https://thresholds.laketahoeinfo.org/');
+
+    // Escape closes it and gives focus back to its button; so does a click on the page.
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(toggle).toBeFocused();
+    await toggle.click();
+    await expect(menu).toBeVisible();
+    await page.getByRole('heading', { level: 1 }).click();
+    await expect(menu).toBeHidden();
+  });
+
+  test('keeps the navy nav row at the top while the header scrolls away, and ends on the navy footer', async ({ page }) => {
+    const { navy, live } = seed.shell;
+    await page.goto('/');
+    const nav = page.locator('.app-nav');
+    await expect(nav).toHaveCSS('background-color', navy);
+    // At the top of the page the nav row sits under the photo band.
+    expect((await nav.boundingBox())!.y).toBeGreaterThan(0);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(async () => (await nav.boundingBox())!.y).toBe(0);
+    await expect(page.locator('.app-bar')).not.toBeInViewport();
+
+    // The footer is for everyone; the staff connection line above it is not (first test).
+    const footer = page.locator('.site-footer');
+    await expect(footer).toBeInViewport();
+    await expect(footer).toHaveCSS('background-color', navy);
+    await expect(footer).toContainText('A practice copy of the Lake Tahoe Info Monitoring Dashboard');
+    await expect(footer.getByRole('link', { name: 'monitoring.laketahoeinfo.org' })).toHaveAttribute('href', live);
+    await expect(footer.getByRole('link', { name: 'Tahoe Regional Planning Agency' })).toHaveAttribute('href', 'https://trpa.gov');
+  });
+
+  test('fits the header on a phone: no sideways scroll, and the sites menu inside the screen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const bar = page.locator('.app-bar');
+    await expect(bar.getByRole('link', { name: 'Lake Tahoe Info', exact: true })).toBeVisible();
+    await bar.locator('summary[aria-label="Lake Tahoe Info sites"]').click();
+    const menu = (await bar.getByRole('navigation', { name: 'Lake Tahoe Info sites' }).boundingBox())!;
+    expect(menu.x).toBeGreaterThanOrEqual(0);
+    expect(menu.x + menu.width).toBeLessThanOrEqual(390);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
   test('turns staff mode on with ?staff=1 and keeps it', async ({ page }) => {
-    await page.goto(`/programs/${seed.ozone.id}?staff=1`);
+    await page.goto(`/programs/${seed.pollutants.id}?staff=1`);
     await expect(page.locator('app-layout-control')).toHaveCount(1);
-    await page.goto(`/programs/${seed.ozone.id}`);
+    await page.goto(`/programs/${seed.pollutants.id}`);
     await expect(page.locator('app-layout-control')).toHaveCount(1);
-    await page.goto(`/programs/${seed.ozone.id}?staff=0`);
+    await page.goto(`/programs/${seed.pollutants.id}?staff=0`);
     await expect(page.locator('app-layout-control')).toHaveCount(0);
   });
 });

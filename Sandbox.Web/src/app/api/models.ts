@@ -6,7 +6,7 @@ import type { EmbedConfig } from '../lib/embeds';
 import type { PageFilter } from '../lib/page-filters';
 import type { Measure, SitesPerYearConfig } from '../lib/measures';
 import type { SiteProfileConfig } from '../lib/site-profile';
-import type { MapLayerConfig, MoreSitesConfig, OverlayConfig, SitesLayerConfig } from '../lib/sites';
+import type { MapLayerConfig, MoreMapConfig, MoreSitesConfig, OverlayConfig, SitesLayerConfig } from '../lib/sites';
 
 /** The three page layouts a program can use. */
 export type Template = 'map' | 'charts' | 'context';
@@ -34,6 +34,8 @@ export interface DashboardConfig {
   sitesPerYear?: SitesPerYearConfig;
   mapLayer?: MapLayerConfig;
   overlays?: OverlayConfig[];
+  /** More maps on the page, shown one at a time behind a chooser; see lib/sites.ts. */
+  moreMaps?: MoreMapConfig[];
   /** What the profile of a picked site or area reads; documented in lib/site-profile.ts. */
   siteProfile?: SiteProfileConfig;
   /** Filters shown once above the map and charts; documented in lib/page-filters.ts. */

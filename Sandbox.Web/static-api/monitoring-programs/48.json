@@ -251,7 +251,7 @@
  "CategoryID": 5,
  "CategoryName": "Soils",
  "ThemeColor": "#9A5710",
- "IsFeatured": false,
+ "IsFeatured": true,
  "PartnerCount": 7,
  "Template": "map",
  "ImageCount": 0,

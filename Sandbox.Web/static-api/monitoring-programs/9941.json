@@ -1,0 +1,20 @@
+{
+ "MonitoringProgramDescription": "Reports of aquatic invasive species from Eyes on the Lake and from early detection and rapid response (EDRR) work. No data is loaded here yet.\n\nCharts and a map will be added here when the reports are published as a data service.",
+ "MonitoringApproach": null,
+ "Partners": [],
+ "Images": [],
+ "DashboardConfig": null,
+ "RelatedLinks": [],
+ "MonitoringProgramID": 9941,
+ "MonitoringProgramName": "Eyes on the Lake and Early Detection",
+ "CategoryID": 17,
+ "CategoryName": "Aquatic Invasive Species",
+ "ThemeColor": "#0d5b73",
+ "IsFeatured": false,
+ "PartnerCount": 0,
+ "Template": "context",
+ "ImageCount": 0,
+ "KeyPhotoUrl": null,
+ "SiteCount": 0,
+ "PartnerNames": []
+}

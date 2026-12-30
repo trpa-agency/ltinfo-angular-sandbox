@@ -1120,54 +1120,6 @@
   "Longitude": -119.9898
  },
  {
-  "MonitoringSiteID": 79615,
-  "MonitoringProgramID": 26,
-  "SiteName": "Stateline",
-  "SiteKind": "site",
-  "Latitude": 38.9663,
-  "Longitude": -119.93104
- },
- {
-  "MonitoringSiteID": 79616,
-  "MonitoringProgramID": 26,
-  "SiteName": "DL Bliss State Park",
-  "SiteKind": "site",
-  "Latitude": 38.97607,
-  "Longitude": -120.10253
- },
- {
-  "MonitoringSiteID": 79617,
-  "MonitoringProgramID": 26,
-  "SiteName": "Lake Tahoe Community College",
-  "SiteKind": "site",
-  "Latitude": 38.9248,
-  "Longitude": -119.97001
- },
- {
-  "MonitoringSiteID": 79618,
-  "MonitoringProgramID": 26,
-  "SiteName": "Incline Village",
-  "SiteKind": "site",
-  "Latitude": 39.25042,
-  "Longitude": -119.95692
- },
- {
-  "MonitoringSiteID": 79619,
-  "MonitoringProgramID": 26,
-  "SiteName": "Tahoe City",
-  "SiteKind": "site",
-  "Latitude": 39.16656,
-  "Longitude": -120.1483
- },
- {
-  "MonitoringSiteID": 79620,
-  "MonitoringProgramID": 26,
-  "SiteName": "South Lake Tahoe",
-  "SiteKind": "site",
-  "Latitude": 38.94501,
-  "Longitude": -119.97063
- },
- {
   "MonitoringSiteID": 80656,
   "MonitoringProgramID": 33,
   "SiteName": "Shared-use path - Baldwin Beach",
@@ -2305,7 +2257,7 @@
  },
  {
   "MonitoringSiteID": 79609,
-  "MonitoringProgramID": 41,
+  "MonitoringProgramID": 67,
   "SiteName": "Stateline",
   "SiteKind": "site",
   "Latitude": 38.9663,
@@ -2313,7 +2265,7 @@
  },
  {
   "MonitoringSiteID": 79610,
-  "MonitoringProgramID": 41,
+  "MonitoringProgramID": 67,
   "SiteName": "DL Bliss State Park",
   "SiteKind": "site",
   "Latitude": 38.97607,
@@ -2321,7 +2273,7 @@
  },
  {
   "MonitoringSiteID": 79611,
-  "MonitoringProgramID": 41,
+  "MonitoringProgramID": 67,
   "SiteName": "Lake Tahoe Community College",
   "SiteKind": "site",
   "Latitude": 38.9248,
@@ -2329,7 +2281,7 @@
  },
  {
   "MonitoringSiteID": 79612,
-  "MonitoringProgramID": 41,
+  "MonitoringProgramID": 67,
   "SiteName": "Incline Village",
   "SiteKind": "site",
   "Latitude": 39.25042,
@@ -2337,7 +2289,7 @@
  },
  {
   "MonitoringSiteID": 79613,
-  "MonitoringProgramID": 41,
+  "MonitoringProgramID": 67,
   "SiteName": "Tahoe City",
   "SiteKind": "site",
   "Latitude": 39.16656,
@@ -2345,151 +2297,7 @@
  },
  {
   "MonitoringSiteID": 79614,
-  "MonitoringProgramID": 41,
-  "SiteName": "South Lake Tahoe",
-  "SiteKind": "site",
-  "Latitude": 38.94501,
-  "Longitude": -119.97063
- },
- {
-  "MonitoringSiteID": 79621,
-  "MonitoringProgramID": 42,
-  "SiteName": "Stateline",
-  "SiteKind": "site",
-  "Latitude": 38.9663,
-  "Longitude": -119.93104
- },
- {
-  "MonitoringSiteID": 79622,
-  "MonitoringProgramID": 42,
-  "SiteName": "DL Bliss State Park",
-  "SiteKind": "site",
-  "Latitude": 38.97607,
-  "Longitude": -120.10253
- },
- {
-  "MonitoringSiteID": 79623,
-  "MonitoringProgramID": 42,
-  "SiteName": "Lake Tahoe Community College",
-  "SiteKind": "site",
-  "Latitude": 38.9248,
-  "Longitude": -119.97001
- },
- {
-  "MonitoringSiteID": 79624,
-  "MonitoringProgramID": 42,
-  "SiteName": "Incline Village",
-  "SiteKind": "site",
-  "Latitude": 39.25042,
-  "Longitude": -119.95692
- },
- {
-  "MonitoringSiteID": 79625,
-  "MonitoringProgramID": 42,
-  "SiteName": "Tahoe City",
-  "SiteKind": "site",
-  "Latitude": 39.16656,
-  "Longitude": -120.1483
- },
- {
-  "MonitoringSiteID": 79626,
-  "MonitoringProgramID": 42,
-  "SiteName": "South Lake Tahoe",
-  "SiteKind": "site",
-  "Latitude": 38.94501,
-  "Longitude": -119.97063
- },
- {
-  "MonitoringSiteID": 79633,
-  "MonitoringProgramID": 45,
-  "SiteName": "Stateline",
-  "SiteKind": "site",
-  "Latitude": 38.9663,
-  "Longitude": -119.93104
- },
- {
-  "MonitoringSiteID": 79634,
-  "MonitoringProgramID": 45,
-  "SiteName": "DL Bliss State Park",
-  "SiteKind": "site",
-  "Latitude": 38.97607,
-  "Longitude": -120.10253
- },
- {
-  "MonitoringSiteID": 79635,
-  "MonitoringProgramID": 45,
-  "SiteName": "Lake Tahoe Community College",
-  "SiteKind": "site",
-  "Latitude": 38.9248,
-  "Longitude": -119.97001
- },
- {
-  "MonitoringSiteID": 79636,
-  "MonitoringProgramID": 45,
-  "SiteName": "Incline Village",
-  "SiteKind": "site",
-  "Latitude": 39.25042,
-  "Longitude": -119.95692
- },
- {
-  "MonitoringSiteID": 79637,
-  "MonitoringProgramID": 45,
-  "SiteName": "Tahoe City",
-  "SiteKind": "site",
-  "Latitude": 39.16656,
-  "Longitude": -120.1483
- },
- {
-  "MonitoringSiteID": 79638,
-  "MonitoringProgramID": 45,
-  "SiteName": "South Lake Tahoe",
-  "SiteKind": "site",
-  "Latitude": 38.94501,
-  "Longitude": -119.97063
- },
- {
-  "MonitoringSiteID": 79627,
-  "MonitoringProgramID": 46,
-  "SiteName": "Stateline",
-  "SiteKind": "site",
-  "Latitude": 38.9663,
-  "Longitude": -119.93104
- },
- {
-  "MonitoringSiteID": 79628,
-  "MonitoringProgramID": 46,
-  "SiteName": "DL Bliss State Park",
-  "SiteKind": "site",
-  "Latitude": 38.97607,
-  "Longitude": -120.10253
- },
- {
-  "MonitoringSiteID": 79629,
-  "MonitoringProgramID": 46,
-  "SiteName": "Lake Tahoe Community College",
-  "SiteKind": "site",
-  "Latitude": 38.9248,
-  "Longitude": -119.97001
- },
- {
-  "MonitoringSiteID": 79630,
-  "MonitoringProgramID": 46,
-  "SiteName": "Incline Village",
-  "SiteKind": "site",
-  "Latitude": 39.25042,
-  "Longitude": -119.95692
- },
- {
-  "MonitoringSiteID": 79631,
-  "MonitoringProgramID": 46,
-  "SiteName": "Tahoe City",
-  "SiteKind": "site",
-  "Latitude": 39.16656,
-  "Longitude": -120.1483
- },
- {
-  "MonitoringSiteID": 79632,
-  "MonitoringProgramID": 46,
+  "MonitoringProgramID": 67,
   "SiteName": "South Lake Tahoe",
   "SiteKind": "site",
   "Latitude": 38.94501,

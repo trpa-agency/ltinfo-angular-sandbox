@@ -1,6 +1,6 @@
 {
- "MonitoringProgramDescription": null,
- "MonitoringApproach": "Air samples needed to calculate bext were collected at least every six days at D.L. Bliss State Park. This is an appropriate site for monitoring regional conditions because it is not influenced by urban sources ((L.-W. Antony Chen, Watson, John G., and Wang, Xiaoliang 2011)). Data are collected, analyzed, and reported by the IMPROVE (national Interagency Monitoring of Protected Environments) network using nationally accepted protocols.",
+ "MonitoringProgramDescription": "Visibility is how far and how clearly a person can see across the Region. It is reported from air samples at two stations: D.L. Bliss State Park for regional visibility, away from urban sources, and Lake Tahoe Community College in South Lake Tahoe for sub-regional visibility.",
+ "MonitoringApproach": "## Regional visibility\n\nAir samples needed to calculate bext were collected at least every six days at D.L. Bliss State Park. This is an appropriate site for monitoring regional conditions because it is not influenced by urban sources ((L.-W. Antony Chen, Watson, John G., and Wang, Xiaoliang 2011)). Data are collected, analyzed, and reported by the IMPROVE (national Interagency Monitoring of Protected Environments) network using nationally accepted protocols.\n\n## Sub-regional visibility\n\nAir samples needed to calculate bext were collected at least every six days at a South Lake Tahoe site. Data were collected, analyzed and reported by the IMPROVE network using nationally accepted protocols. A monitoring site was set up at Lake Tahoe Community College in 2014.",
  "Partners": [
   {
    "OrganizationID": 1,
@@ -26,6 +26,11 @@
    "OrganizationID": 9,
    "OrganizationName": "U.S. Forest Service - Lake Tahoe Basin Management Unit",
    "OrganizationShortName": "USFS - LTBMU"
+  },
+  {
+   "OrganizationID": 10,
+   "OrganizationName": "Lake Tahoe Community College",
+   "OrganizationShortName": "LTCC"
   }
  ],
  "Images": [
@@ -35,6 +40,13 @@
    "Caption": "TRPA air quality monitoring station.",
    "PhotoCredit": "TRPA",
    "IsKeyPhoto": true
+  },
+  {
+   "MonitoringProgramImageID": 2948,
+   "Url": "https://internalapi.laketahoeinfo.org/file-resources/63333d32-7421-4bfa-aca3-4d8dd7ff428d",
+   "Caption": "TRPA air quality monitoring station.",
+   "PhotoCredit": "TRPA",
+   "IsKeyPhoto": false
   }
  ],
  "DashboardConfig": {
@@ -55,6 +67,28 @@
      "field": "Threshold_Value"
     },
     "span": "span-12"
+   },
+   {
+    "title": "Sub-regional visibility",
+    "sub": "Three-year mean light extinction at South Lake Tahoe, in inverse megameters. Lower is clearer. Choose average (50th percentile) or worst (90th percentile) days.",
+    "layer": 46,
+    "where": "Pollutant = 'Sub-Regional Visibility'",
+    "x": "Year",
+    "y": "Value",
+    "yName": "Light extinction",
+    "yLabel": "Light extinction (Mm-1)",
+    "seriesBy": "Site",
+    "seriesLabel": "Station",
+    "seriesNames": {
+     "LTCC": "Lake Tahoe Community College",
+     "SOLA": "South Lake Tahoe (1993 to 1996)"
+    },
+    "pick": "Indicator",
+    "pickLabel": "Statistic",
+    "standard": {
+     "field": "Threshold_Value"
+    },
+    "span": "span-12"
    }
   ],
   "sitesLayer": {
@@ -62,27 +96,27 @@
    "name": "name",
    "code": "id",
    "active": "Active_2023",
-   "where": "id = 'BSP'",
+   "where": "id IN ('BSP', 'LTC')",
    "unit": "station"
   },
   "sitesPerYear": {
    "layer": 46,
    "year": "Year",
    "site": "Site",
-   "where": "Pollutant = 'Regional Visibility' AND Value IS NOT NULL",
+   "where": "Pollutant IN ('Regional Visibility', 'Sub-Regional Visibility') AND Value IS NOT NULL",
    "unit": "station"
   }
  },
  "RelatedLinks": [],
  "MonitoringProgramID": 43,
- "MonitoringProgramName": "Regional Visibility",
+ "MonitoringProgramName": "Visibility",
  "CategoryID": 1,
  "CategoryName": "Air Quality",
  "ThemeColor": "#9CC3EA",
- "IsFeatured": false,
- "PartnerCount": 5,
+ "IsFeatured": true,
+ "PartnerCount": 6,
  "Template": "charts",
- "ImageCount": 1,
+ "ImageCount": 2,
  "KeyPhotoUrl": "https://internalapi.laketahoeinfo.org/file-resources/f90a6bf9-bb04-4e9f-baaf-6f1db4b08353",
  "SiteCount": 0,
  "PartnerNames": [
@@ -90,6 +124,7 @@
   "California Department of Parks and Recreation",
   "Desert Research Institute",
   "University of California, Davis",
-  "U.S. Forest Service - Lake Tahoe Basin Management Unit"
+  "U.S. Forest Service - Lake Tahoe Basin Management Unit",
+  "Lake Tahoe Community College"
  ]
 }

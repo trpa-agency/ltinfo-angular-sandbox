@@ -118,4 +118,15 @@
 
   // Maps: one orange ring on the selected site or area.
   --mon-selection: #e49937;
+
+  // The shell every LT Info site shares (section 18 of the design system, and the live header
+  // as measured on Dec. 30, 2026): the navy of the dashboard nav bar and the footer, the blue
+  // of the header's menu, and the text set on them. White on the navy is 18 to 1, on the menu
+  // blue 5.2 to 1, and the quiet footer text on the navy 11 to 1.
+  --mon-shell-navy: #0b1f41;
+  --mon-shell-menu: #4d7096;
+  --mon-shell-menu-hover: #3f5f82;
+  --mon-shell-on: #ffffff;
+  --mon-shell-on-quiet: #c9d0dc;
+  --mon-shell-rule: rgb(255 255 255 / 0.28);
 }

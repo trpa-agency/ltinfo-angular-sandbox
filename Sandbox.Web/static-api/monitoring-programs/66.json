@@ -1,6 +1,6 @@
 {
- "MonitoringProgramDescription": "Lake clarity measurements have been taken continuously by UC Davis Tahoe Environmental Research Center (TERC) since 1968, when a white disk, called the Secchi disk, could be seen down to 102 feet. It is one of the longest, unbroken clarity records in the world. Secchi depth is the most widely used method of clarity measurement, and the values are consistent with laser-based measurements also taken by TERC researchers. Water transparency in Lake Tahoe is controlled by fine particles blocking light penetration either by scattering or by absorption. The decline in transparency is the result of accumplation of fine sediment particles and growth of small phytoplankton (algae). Fine sediments and nutirents are transporated to the lake by stormwater runoff, stream erosion, and through atmospheric deposition.",
- "MonitoringApproach": "Measurements are taken in Lake Tahoe using a 25 centimeter, all white Secchi disk. The disk is lowered into the water column from a boat to a depth at which it is no longer visible by the observer, and then raised slowly until visible again. The midpoint of these two depths is called the Secchi depth. Between 18 and 37 individual Secchi depth measurements have been collected each year at an established index station.\n\nTo download all of the water clarity data on this page please see Tahoe Open Data.",
+ "MonitoringProgramDescription": "Lake clarity measurements have been taken continuously by UC Davis Tahoe Environmental Research Center (TERC) since 1968, when a white disk, called the Secchi disk, could be seen down to 102 feet. It is one of the longest, unbroken clarity records in the world. Secchi depth is the most widely used method of clarity measurement, and the values are consistent with laser-based measurements also taken by TERC researchers. Water transparency in Lake Tahoe is controlled by fine particles blocking light penetration either by scattering or by absorption. The decline in transparency is the result of accumplation of fine sediment particles and growth of small phytoplankton (algae). Fine sediments and nutirents are transporated to the lake by stormwater runoff, stream erosion, and through atmospheric deposition.\n\n## Vertical extinction coefficient\n\nThe vertical extinction coefficient must be less than 0.08 per meter when measured at any depth below the first meter (California and Nevada state standard).",
+ "MonitoringApproach": "Measurements are taken in Lake Tahoe using a 25 centimeter, all white Secchi disk. The disk is lowered into the water column from a boat to a depth at which it is no longer visible by the observer, and then raised slowly until visible again. The midpoint of these two depths is called the Secchi depth. Between 18 and 37 individual Secchi depth measurements have been collected each year at an established index station.\n\nTo download all of the water clarity data on this page please see Tahoe Open Data.\n\n## Vertical extinction coefficient\n\nVEC is measured at the Lake Tahoe Index Station at least 24 times annually and at least 12 times annually at the mid-lake station. VEC is measured by lowering a submersible photometer down through the water column.",
  "Partners": [
   {
    "OrganizationID": 1,
@@ -97,6 +97,33 @@
     "yLabel": "Secchi depth (m)",
     "zero": false,
     "span": "span-12"
+   },
+   {
+    "title": "Vertical extinction coefficient",
+    "sub": "Annual average light extinction at the Lake Tahoe Index Station, per meter, with one standard deviation above and below. Higher values mean less clear water.",
+    "layer": 89,
+    "x": "Year",
+    "y": [
+     {
+      "field": "Annual_Average",
+      "name": "Annual average"
+     },
+     {
+      "field": "sd_plus1",
+      "name": "Plus one standard deviation"
+     },
+     {
+      "field": "sd_minus1",
+      "name": "Minus one standard deviation"
+     }
+    ],
+    "yLabel": "VEC (1/m)",
+    "standard": {
+     "field": "State_Standard",
+     "label": "State standard"
+    },
+    "zero": false,
+    "span": "span-12"
    }
   ],
   "sitesLayer": {
@@ -128,7 +155,7 @@
   }
  ],
  "MonitoringProgramID": 66,
- "MonitoringProgramName": "Pelagic Water Quality (Clarity)",
+ "MonitoringProgramName": "Pelagic Water Clarity",
  "CategoryID": 7,
  "CategoryName": "Water Quality",
  "ThemeColor": "#0F3F6F",

@@ -9,7 +9,13 @@ import {
 } from '../../lib/measures';
 import type { FilterState, PageFilter } from '../../lib/page-filters';
 import { applyFilters } from '../../lib/page-filters';
-import type { SitesPanelConfig } from '../../lib/sites';
+import { sitesPanelTitle, type SitesPanelConfig } from '../../lib/sites';
+
+/** One map of a page: what the chooser calls it, and what its panel draws. */
+export interface ProgramMap {
+  title: string;
+  config: SitesPanelConfig;
+}
 
 /** The key the tile tracker knows the sites-per-year chart by. */
 export const SITES_PER_YEAR_KEY = 'sites-per-year';
@@ -49,8 +55,10 @@ export interface ProgramData {
   measures: Measure[];
   /** span-6 or span-12 for each measure, from panelSpans. */
   spans: MeasureSpan[];
-  /** Null when the program has neither a sitesLayer nor a mapLayer. */
+  /** The first map. Null when the program has neither a sitesLayer nor a mapLayer. */
   sites: SitesPanelConfig | null;
+  /** Every map on the page, the program's own first; more than one shows a chooser. */
+  maps: ProgramMap[];
   /** The "sites monitored each year" chart, or null when the program has no sitesPerYear. */
   perYear: { measure: Measure; source: PanelSource } | null;
   /** One key per chart panel that will be on the page, for the tile tracker. */
@@ -79,7 +87,7 @@ export function programData(
         source: { kind: 'sites-per-year', config: perYearConfig } satisfies PanelSource,
       }
     : null;
-  const sites: SitesPanelConfig | null =
+  const own: SitesPanelConfig | null =
     config?.sitesLayer || config?.mapLayer
       ? {
           program: name,
@@ -91,11 +99,28 @@ export function programData(
           siteProfile: config.siteProfile ?? null,
         }
       : null;
+  // The page's other maps (moreMaps), each a panel of its own. A filter reaches their map layers too.
+  const more: SitesPanelConfig[] = (config?.moreMaps ?? [])
+    .filter((map) => map.sitesLayer || map.mapLayer)
+    .map((map) => ({
+      program: name,
+      color,
+      sitesLayer: map.sitesLayer,
+      mapLayer: map.mapLayer ? applyFilters(map.mapLayer, filters, chosen) : undefined,
+      overlays: map.overlays,
+      siteProfile: null,
+    }));
+  const titles = (config?.moreMaps ?? []).filter((map) => map.sitesLayer || map.mapLayer).map((map) => map.title);
+  const maps: ProgramMap[] = [
+    ...(own ? [{ title: sitesPanelTitle(own), config: own }] : []),
+    ...more.map((panel, index) => ({ title: titles[index] || sitesPanelTitle(panel), config: panel })),
+  ];
 
   return {
     measures,
     spans: panelSpans(measures),
-    sites,
+    sites: maps[0]?.config ?? null,
+    maps,
     perYear,
     chartKeys: [...measures.map((_, index) => measureKey(index)), ...(perYear ? [SITES_PER_YEAR_KEY] : [])],
     filters,
