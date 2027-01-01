@@ -52,7 +52,7 @@ export class PageOutline {
     entry.element.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
     if (!entry.element.hasAttribute('tabindex')) entry.element.setAttribute('tabindex', '-1');
     entry.element.focus({ preventScroll: true });
-    this.release = holdAtTop(entry.element);
+    this.release = holdAtTop(entry.element, !still);
   }
 }
 
@@ -66,17 +66,36 @@ const READER_INPUTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
  * chart or map that fills in changes the page's height, which stops the browser's smooth scroll
  * part way (110 px into a 5,000 px jump, on Dec. 30, 2026) or leaves the section pushed off
  * screen. Each change of height, and each scroll that ends short, puts the section back, until
- * the reader touches the page or HOLD_MS passes. Returns the function that ends the watch.
+ * the reader touches the page or HOLD_MS passes. `smooth` is whether the jump itself was a
+ * smooth scroll. Returns the function that ends the watch.
  */
-function holdAtTop(element: HTMLElement): () => void {
+function holdAtTop(element: HTMLElement, smooth: boolean): () => void {
   if (typeof ResizeObserver !== 'function') return () => {};
   let pending: ReturnType<typeof setTimeout> | undefined;
+  // Whether the page is on the move: from a scroll's first step until the browser says it ended.
+  let moving = false;
+  /** How far down the page the section stands, wherever the window is. */
+  const place = (): number => element.getBoundingClientRect().top + scrollY;
+  // Where the section stood when the page was last sent to it.
+  let aim = place();
+  const send = (behavior: ScrollBehavior): void => {
+    aim = place();
+    element.scrollIntoView({ block: 'start', behavior });
+  };
   const realign = (): void => {
+    // A smooth scroll still under way is steered to where the section now stands, and left alone
+    // when the section has not moved. It is never cut short by a move made at once: the browser
+    // adds one more step of the scroll on top of such a move, which put the section 39 to 367 px
+    // above its place for a sixth of a second (Chrome, traces of Jan. 1, 2027).
+    if (moving && smooth) {
+      if (Math.abs(place() - aim) > 2) send('smooth');
+      return;
+    }
     // Where the section rests: its scroll margin below the top of the window.
     const rest = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
-    if (Math.abs(element.getBoundingClientRect().top - rest) > 2) element.scrollIntoView({ block: 'start', behavior: 'auto' });
+    if (Math.abs(element.getBoundingClientRect().top - rest) > 2) send('auto');
   };
-  // A short wait, so a run of changes is answered once, and a smooth scroll under way can finish.
+  // A short wait, so a run of changes is answered once.
   const soon = (): void => {
     clearTimeout(pending);
     pending = setTimeout(realign, 150);
@@ -88,15 +107,24 @@ function holdAtTop(element: HTMLElement): () => void {
     started = true;
   });
   heights.observe(document.body);
+  const moved = (): void => {
+    moving = true;
+  };
+  const ended = (): void => {
+    moving = false;
+    soon();
+  };
   const stop = (): void => {
     clearTimeout(pending);
     clearTimeout(end);
     heights.disconnect();
-    removeEventListener('scrollend', soon);
+    removeEventListener('scroll', moved);
+    removeEventListener('scrollend', ended);
     for (const type of READER_INPUTS) removeEventListener(type, stop, true);
   };
   const end = setTimeout(stop, HOLD_MS);
-  addEventListener('scrollend', soon);
+  addEventListener('scroll', moved, { passive: true });
+  addEventListener('scrollend', ended);
   for (const type of READER_INPUTS) addEventListener(type, stop, { capture: true, passive: true });
   return stop;
 }
