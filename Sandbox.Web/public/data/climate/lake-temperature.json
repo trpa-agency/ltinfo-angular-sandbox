@@ -1,286 +1,1831 @@
 {
  "title": "Lake Tahoe mid-lake surface temperature, seven-day average of the daily mean, degrees Fahrenheit",
  "source": "https://tahoe.ucdavis.edu/lake-conditions",
- "note": "Rows with a Daily mean are read from the UC Davis TERC mid-lake buoys (tb1 to tb4, 0.5 m depth) by tools/pull-lake-temperature.py: Daily mean is the mean of the buoys over the UTC day, Buoys is how many reported, and Temperature is the mean of the daily means in the seven days ending on that date. Rows without one are the seven-day averages of the Climate Resilience Dashboard chart (https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.b_Lake_Temp.html), made the same way.",
+ "note": "Every row is the UC Davis TERC mid-lake buoys (tb1 to tb4, 0.5 m depth); tools/pull-lake-temperature.py keeps the file and its header has the method. Daily mean is the mean of the buoys over the UTC day, and Temperature is the mean of the daily means in the seven days ending on that date. Rows with Buoys (how many reported) are read from the TERC data service. Rows with a Daily mean and no Buoys are rebuilt from the readings in the Mar. 29, 2024 version of the Climate Resilience Dashboard chart (https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.b_Lake_Temp.html). Rows with no Daily mean are that chart's own seven-day averages.",
  "rows": [
   {
+   "Date": "2023-03-30",
+   "Daily mean": 41.14,
+   "Temperature": null
+  },
+  {
+   "Date": "2023-03-31",
+   "Daily mean": 41.11,
+   "Temperature": null
+  },
+  {
+   "Date": "2023-04-01",
+   "Daily mean": 41.09,
+   "Temperature": null
+  },
+  {
+   "Date": "2023-04-02",
+   "Daily mean": 41.05,
+   "Temperature": 41.1
+  },
+  {
+   "Date": "2023-04-03",
+   "Daily mean": 40.96,
+   "Temperature": 41.1
+  },
+  {
+   "Date": "2023-04-04",
+   "Daily mean": 41.03,
+   "Temperature": 41.1
+  },
+  {
+   "Date": "2023-04-05",
+   "Daily mean": 41.4,
+   "Temperature": 41.1
+  },
+  {
+   "Date": "2023-04-06",
+   "Daily mean": 41.77,
+   "Temperature": 41.2
+  },
+  {
+   "Date": "2023-04-07",
+   "Daily mean": 41.35,
+   "Temperature": 41.2
+  },
+  {
+   "Date": "2023-04-08",
+   "Daily mean": 41.39,
+   "Temperature": 41.3
+  },
+  {
+   "Date": "2023-04-09",
+   "Daily mean": 41.82,
+   "Temperature": 41.4
+  },
+  {
+   "Date": "2023-04-10",
+   "Daily mean": 43.39,
+   "Temperature": 41.7
+  },
+  {
+   "Date": "2023-04-11",
+   "Daily mean": 42.16,
+   "Temperature": 41.9
+  },
+  {
+   "Date": "2023-04-12",
+   "Daily mean": 41.89,
+   "Temperature": 42.0
+  },
+  {
+   "Date": "2023-04-13",
+   "Daily mean": 41.96,
+   "Temperature": 42.0
+  },
+  {
+   "Date": "2023-04-14",
+   "Daily mean": 42.23,
+   "Temperature": 42.1
+  },
+  {
+   "Date": "2023-04-15",
+   "Daily mean": 42.86,
+   "Temperature": 42.3
+  },
+  {
+   "Date": "2023-04-16",
+   "Daily mean": 42.69,
+   "Temperature": 42.5
+  },
+  {
+   "Date": "2023-04-17",
+   "Daily mean": 42.38,
+   "Temperature": 42.3
+  },
+  {
+   "Date": "2023-04-18",
+   "Daily mean": 41.76,
+   "Temperature": 42.3
+  },
+  {
+   "Date": "2023-04-19",
+   "Daily mean": 41.65,
+   "Temperature": 42.2
+  },
+  {
+   "Date": "2023-04-20",
+   "Daily mean": 42.11,
+   "Temperature": 42.2
+  },
+  {
+   "Date": "2023-04-21",
+   "Daily mean": 43.08,
+   "Temperature": 42.4
+  },
+  {
+   "Date": "2023-04-22",
+   "Daily mean": 44.51,
+   "Temperature": 42.6
+  },
+  {
+   "Date": "2023-04-23",
+   "Daily mean": 45.55,
+   "Temperature": 43.0
+  },
+  {
+   "Date": "2023-04-24",
+   "Daily mean": 44.18,
+   "Temperature": 43.3
+  },
+  {
+   "Date": "2023-04-25",
+   "Daily mean": 44.6,
+   "Temperature": 43.7
+  },
+  {
+   "Date": "2023-04-26",
+   "Daily mean": 45.89,
+   "Temperature": 44.3
+  },
+  {
+   "Date": "2023-04-27",
+   "Daily mean": 47.74,
+   "Temperature": 45.1
+  },
+  {
+   "Date": "2023-04-28",
+   "Daily mean": 49.83,
+   "Temperature": 46.0
+  },
+  {
+   "Date": "2023-04-29",
+   "Daily mean": 51.06,
+   "Temperature": 47.0
+  },
+  {
+   "Date": "2023-04-30",
+   "Daily mean": 49.56,
+   "Temperature": 47.6
+  },
+  {
+   "Date": "2023-05-01",
+   "Daily mean": 47.3,
+   "Temperature": 48.0
+  },
+  {
+   "Date": "2023-05-02",
+   "Daily mean": 45.06,
+   "Temperature": 48.1
+  },
+  {
+   "Date": "2023-05-03",
+   "Daily mean": 45.08,
+   "Temperature": 47.9
+  },
+  {
+   "Date": "2023-05-04",
+   "Daily mean": 45.11,
+   "Temperature": 47.6
+  },
+  {
+   "Date": "2023-05-05",
+   "Daily mean": 45.13,
+   "Temperature": 46.9
+  },
+  {
+   "Date": "2023-05-06",
+   "Daily mean": 44.84,
+   "Temperature": 46.0
+  },
+  {
+   "Date": "2023-05-07",
+   "Daily mean": 44.26,
+   "Temperature": 45.3
+  },
+  {
+   "Date": "2023-05-08",
+   "Daily mean": 43.85,
+   "Temperature": 44.8
+  },
+  {
+   "Date": "2023-05-09",
+   "Daily mean": 44.04,
+   "Temperature": 44.6
+  },
+  {
+   "Date": "2023-05-10",
+   "Daily mean": 44.77,
+   "Temperature": 44.6
+  },
+  {
+   "Date": "2023-05-11",
+   "Daily mean": 45.99,
+   "Temperature": 44.7
+  },
+  {
+   "Date": "2023-05-12",
+   "Daily mean": 48.63,
+   "Temperature": 45.2
+  },
+  {
+   "Date": "2023-05-13",
+   "Daily mean": 49.4,
+   "Temperature": 45.8
+  },
+  {
+   "Date": "2023-05-14",
+   "Daily mean": 48.85,
+   "Temperature": 46.5
+  },
+  {
+   "Date": "2023-05-15",
+   "Daily mean": 48.16,
+   "Temperature": 47.1
+  },
+  {
+   "Date": "2023-05-16",
+   "Daily mean": 49.74,
+   "Temperature": 47.9
+  },
+  {
+   "Date": "2023-05-17",
+   "Daily mean": 50.9,
+   "Temperature": 48.8
+  },
+  {
+   "Date": "2023-05-18",
+   "Daily mean": 51.52,
+   "Temperature": 49.6
+  },
+  {
+   "Date": "2023-05-19",
+   "Daily mean": 53.87,
+   "Temperature": 50.3
+  },
+  {
+   "Date": "2023-05-20",
+   "Daily mean": 55.03,
+   "Temperature": 51.2
+  },
+  {
+   "Date": "2023-05-21",
+   "Daily mean": 56.14,
+   "Temperature": 52.2
+  },
+  {
+   "Date": "2023-05-22",
+   "Daily mean": 55.82,
+   "Temperature": 53.3
+  },
+  {
+   "Date": "2023-05-23",
+   "Daily mean": 54.09,
+   "Temperature": 53.9
+  },
+  {
+   "Date": "2023-05-24",
+   "Daily mean": 53.93,
+   "Temperature": 54.3
+  },
+  {
+   "Date": "2023-05-25",
+   "Daily mean": 54.08,
+   "Temperature": 54.7
+  },
+  {
+   "Date": "2023-05-26",
+   "Daily mean": 53.79,
+   "Temperature": 54.7
+  },
+  {
+   "Date": "2023-05-27",
+   "Daily mean": 54.7,
+   "Temperature": 54.6
+  },
+  {
+   "Date": "2023-05-28",
+   "Daily mean": 54.53,
+   "Temperature": 54.4
+  },
+  {
+   "Date": "2023-05-29",
+   "Daily mean": 55.57,
+   "Temperature": 54.4
+  },
+  {
+   "Date": "2023-05-30",
+   "Daily mean": 56.24,
+   "Temperature": 54.7
+  },
+  {
+   "Date": "2023-05-31",
+   "Daily mean": 55.96,
+   "Temperature": 55.0
+  },
+  {
+   "Date": "2023-06-01",
+   "Daily mean": 56.32,
+   "Temperature": 55.3
+  },
+  {
+   "Date": "2023-06-02",
+   "Daily mean": 56.51,
+   "Temperature": 55.7
+  },
+  {
+   "Date": "2023-06-03",
+   "Daily mean": 57.42,
+   "Temperature": 56.1
+  },
+  {
+   "Date": "2023-06-04",
+   "Daily mean": 58.89,
+   "Temperature": 56.7
+  },
+  {
+   "Date": "2023-06-05",
+   "Daily mean": 57.4,
+   "Temperature": 57.0
+  },
+  {
+   "Date": "2023-06-06",
+   "Daily mean": 57.35,
+   "Temperature": 57.1
+  },
+  {
+   "Date": "2023-06-07",
+   "Daily mean": 57.07,
+   "Temperature": 57.3
+  },
+  {
+   "Date": "2023-06-08",
+   "Daily mean": 57.43,
+   "Temperature": 57.4
+  },
+  {
+   "Date": "2023-06-09",
+   "Daily mean": 56.61,
+   "Temperature": 57.5
+  },
+  {
+   "Date": "2023-06-10",
+   "Daily mean": 57.31,
+   "Temperature": 57.4
+  },
+  {
+   "Date": "2023-06-11",
+   "Daily mean": 57.26,
+   "Temperature": 57.2
+  },
+  {
+   "Date": "2023-06-12",
+   "Daily mean": 57.19,
+   "Temperature": 57.2
+  },
+  {
+   "Date": "2023-06-13",
+   "Daily mean": 58.09,
+   "Temperature": 57.3
+  },
+  {
+   "Date": "2023-06-14",
+   "Daily mean": 58.32,
+   "Temperature": 57.5
+  },
+  {
+   "Date": "2023-06-15",
+   "Daily mean": 58.77,
+   "Temperature": 57.6
+  },
+  {
+   "Date": "2023-06-16",
+   "Daily mean": 59.44,
+   "Temperature": 58.1
+  },
+  {
+   "Date": "2023-06-17",
+   "Daily mean": 59.81,
+   "Temperature": 58.4
+  },
+  {
+   "Date": "2023-06-18",
+   "Daily mean": 57.98,
+   "Temperature": 58.5
+  },
+  {
+   "Date": "2023-06-19",
+   "Daily mean": 55.5,
+   "Temperature": 58.3
+  },
+  {
+   "Date": "2023-06-20",
+   "Daily mean": 56.21,
+   "Temperature": 58.0
+  },
+  {
+   "Date": "2023-06-21",
+   "Daily mean": 56.96,
+   "Temperature": 57.8
+  },
+  {
+   "Date": "2023-06-22",
+   "Daily mean": 57.8,
+   "Temperature": 57.7
+  },
+  {
+   "Date": "2023-06-23",
+   "Daily mean": 57.21,
+   "Temperature": 57.4
+  },
+  {
+   "Date": "2023-06-24",
+   "Daily mean": 58.18,
+   "Temperature": 57.1
+  },
+  {
+   "Date": "2023-06-25",
+   "Daily mean": 58.39,
+   "Temperature": 57.2
+  },
+  {
+   "Date": "2023-06-26",
+   "Daily mean": 58.5,
+   "Temperature": 57.6
+  },
+  {
+   "Date": "2023-06-27",
+   "Daily mean": 58.78,
+   "Temperature": 58.0
+  },
+  {
+   "Date": "2023-06-28",
+   "Daily mean": 59.38,
+   "Temperature": 58.3
+  },
+  {
+   "Date": "2023-06-29",
+   "Daily mean": 59.93,
+   "Temperature": 58.6
+  },
+  {
+   "Date": "2023-06-30",
+   "Daily mean": 61.67,
+   "Temperature": 59.3
+  },
+  {
+   "Date": "2023-07-01",
+   "Daily mean": 63.12,
+   "Temperature": 60.0
+  },
+  {
+   "Date": "2023-07-02",
+   "Daily mean": 63.76,
+   "Temperature": 60.7
+  },
+  {
+   "Date": "2023-07-03",
+   "Daily mean": 64.2,
+   "Temperature": 61.5
+  },
+  {
+   "Date": "2023-07-04",
+   "Daily mean": 64.32,
+   "Temperature": 62.3
+  },
+  {
+   "Date": "2023-07-05",
+   "Daily mean": 65.22,
+   "Temperature": 63.2
+  },
+  {
+   "Date": "2023-07-06",
+   "Daily mean": 64.66,
+   "Temperature": 63.9
+  },
+  {
+   "Date": "2023-07-07",
+   "Daily mean": 64.72,
+   "Temperature": 64.3
+  },
+  {
+   "Date": "2023-07-08",
+   "Daily mean": 64.77,
+   "Temperature": 64.5
+  },
+  {
+   "Date": "2023-07-09",
+   "Daily mean": 65.59,
+   "Temperature": 64.8
+  },
+  {
+   "Date": "2023-07-10",
+   "Daily mean": 65.34,
+   "Temperature": 64.9
+  },
+  {
+   "Date": "2023-07-11",
+   "Daily mean": 65.72,
+   "Temperature": 65.1
+  },
+  {
+   "Date": "2023-07-12",
+   "Daily mean": 65.82,
+   "Temperature": 65.2
+  },
+  {
+   "Date": "2023-07-13",
+   "Daily mean": 66.0,
+   "Temperature": 65.4
+  },
+  {
+   "Date": "2023-07-14",
+   "Daily mean": 66.58,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2023-07-15",
+   "Daily mean": 68.77,
+   "Temperature": 66.3
+  },
+  {
+   "Date": "2023-07-16",
+   "Daily mean": 68.2,
+   "Temperature": 66.6
+  },
+  {
+   "Date": "2023-07-17",
+   "Daily mean": 69.09,
+   "Temperature": 67.2
+  },
+  {
+   "Date": "2023-07-18",
+   "Daily mean": 68.73,
+   "Temperature": 67.6
+  },
+  {
+   "Date": "2023-07-19",
+   "Daily mean": 68.83,
+   "Temperature": 68.0
+  },
+  {
+   "Date": "2023-07-20",
+   "Daily mean": 69.3,
+   "Temperature": 68.5
+  },
+  {
+   "Date": "2023-07-21",
+   "Daily mean": 69.73,
+   "Temperature": 69.0
+  },
+  {
+   "Date": "2023-07-22",
+   "Daily mean": 70.39,
+   "Temperature": 69.2
+  },
+  {
+   "Date": "2023-07-23",
+   "Daily mean": 70.37,
+   "Temperature": 69.5
+  },
+  {
+   "Date": "2023-07-24",
+   "Daily mean": 69.43,
+   "Temperature": 69.5
+  },
+  {
+   "Date": "2023-07-25",
+   "Daily mean": 68.52,
+   "Temperature": 69.5
+  },
+  {
+   "Date": "2023-07-26",
+   "Daily mean": 68.37,
+   "Temperature": 69.4
+  },
+  {
+   "Date": "2023-07-27",
+   "Daily mean": 68.09,
+   "Temperature": 69.3
+  },
+  {
+   "Date": "2023-07-28",
+   "Daily mean": 67.79,
+   "Temperature": 69.0
+  },
+  {
+   "Date": "2023-07-29",
+   "Daily mean": 67.87,
+   "Temperature": 68.6
+  },
+  {
+   "Date": "2023-07-30",
+   "Daily mean": 68.15,
+   "Temperature": 68.3
+  },
+  {
+   "Date": "2023-07-31",
+   "Daily mean": 67.78,
+   "Temperature": 68.1
+  },
+  {
+   "Date": "2023-08-01",
+   "Daily mean": 67.88,
+   "Temperature": 68.0
+  },
+  {
+   "Date": "2023-08-02",
+   "Daily mean": 68.37,
+   "Temperature": 68.0
+  },
+  {
+   "Date": "2023-08-03",
+   "Daily mean": 68.16,
+   "Temperature": 68.0
+  },
+  {
+   "Date": "2023-08-04",
+   "Daily mean": 68.16,
+   "Temperature": 68.1
+  },
+  {
+   "Date": "2023-08-05",
+   "Daily mean": 68.29,
+   "Temperature": 68.1
+  },
+  {
+   "Date": "2023-08-06",
+   "Daily mean": 68.39,
+   "Temperature": 68.1
+  },
+  {
+   "Date": "2023-08-07",
+   "Daily mean": 68.5,
+   "Temperature": 68.2
+  },
+  {
+   "Date": "2023-08-08",
+   "Daily mean": 68.02,
+   "Temperature": 68.3
+  },
+  {
+   "Date": "2023-08-09",
+   "Daily mean": 68.03,
+   "Temperature": 68.2
+  },
+  {
+   "Date": "2023-08-10",
+   "Daily mean": 67.98,
+   "Temperature": 68.2
+  },
+  {
+   "Date": "2023-08-11",
+   "Daily mean": 68.08,
+   "Temperature": 68.2
+  },
+  {
+   "Date": "2023-08-12",
+   "Daily mean": 68.44,
+   "Temperature": 68.2
+  },
+  {
+   "Date": "2023-08-13",
+   "Daily mean": 69.1,
+   "Temperature": 68.3
+  },
+  {
+   "Date": "2023-08-14",
+   "Daily mean": 69.05,
+   "Temperature": 68.4
+  },
+  {
+   "Date": "2023-08-15",
+   "Daily mean": 68.65,
+   "Temperature": 68.5
+  },
+  {
+   "Date": "2023-08-16",
+   "Daily mean": 68.55,
+   "Temperature": 68.5
+  },
+  {
+   "Date": "2023-08-17",
+   "Daily mean": 68.99,
+   "Temperature": 68.7
+  },
+  {
+   "Date": "2023-08-18",
+   "Daily mean": 68.99,
+   "Temperature": 68.8
+  },
+  {
+   "Date": "2023-08-19",
+   "Daily mean": 68.5,
+   "Temperature": 68.8
+  },
+  {
+   "Date": "2023-08-20",
+   "Daily mean": 68.03,
+   "Temperature": 68.7
+  },
+  {
+   "Date": "2023-08-21",
+   "Daily mean": 67.29,
+   "Temperature": 68.4
+  },
+  {
+   "Date": "2023-08-22",
+   "Daily mean": 66.82,
+   "Temperature": 68.2
+  },
+  {
+   "Date": "2023-08-23",
+   "Daily mean": 67.17,
+   "Temperature": 68.0
+  },
+  {
+   "Date": "2023-08-24",
+   "Daily mean": 67.68,
+   "Temperature": 67.8
+  },
+  {
+   "Date": "2023-08-25",
+   "Daily mean": 67.47,
+   "Temperature": 67.6
+  },
+  {
+   "Date": "2023-08-26",
+   "Daily mean": 67.77,
+   "Temperature": 67.5
+  },
+  {
+   "Date": "2023-08-27",
+   "Daily mean": 67.85,
+   "Temperature": 67.4
+  },
+  {
+   "Date": "2023-08-28",
+   "Daily mean": 68.31,
+   "Temperature": 67.6
+  },
+  {
+   "Date": "2023-08-29",
+   "Daily mean": 67.88,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2023-08-30",
+   "Daily mean": 67.63,
+   "Temperature": 67.8
+  },
+  {
+   "Date": "2023-08-31",
+   "Daily mean": 68.11,
+   "Temperature": 67.9
+  },
+  {
+   "Date": "2023-09-01",
+   "Daily mean": 66.62,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2023-09-02",
+   "Daily mean": 65.15,
+   "Temperature": 67.4
+  },
+  {
+   "Date": "2023-09-03",
+   "Daily mean": 64.66,
+   "Temperature": 66.9
+  },
+  {
+   "Date": "2023-09-04",
+   "Daily mean": 64.6,
+   "Temperature": 66.4
+  },
+  {
+   "Date": "2023-09-05",
+   "Daily mean": 65.27,
+   "Temperature": 66.0
+  },
+  {
+   "Date": "2023-09-06",
+   "Daily mean": 65.21,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2023-09-07",
+   "Daily mean": 64.98,
+   "Temperature": 65.2
+  },
+  {
+   "Date": "2023-09-08",
+   "Daily mean": 64.69,
+   "Temperature": 64.9
+  },
+  {
+   "Date": "2023-09-09",
+   "Daily mean": 64.88,
+   "Temperature": 64.9
+  },
+  {
+   "Date": "2023-09-10",
+   "Daily mean": 64.94,
+   "Temperature": 64.9
+  },
+  {
+   "Date": "2023-09-11",
+   "Daily mean": 65.05,
+   "Temperature": 65.0
+  },
+  {
+   "Date": "2023-09-12",
+   "Daily mean": 64.86,
+   "Temperature": 64.9
+  },
+  {
+   "Date": "2023-09-13",
+   "Daily mean": 64.83,
+   "Temperature": 64.9
+  },
+  {
+   "Date": "2023-09-14",
+   "Daily mean": 64.9,
+   "Temperature": 64.9
+  },
+  {
+   "Date": "2023-09-15",
+   "Daily mean": 64.96,
+   "Temperature": 64.9
+  },
+  {
+   "Date": "2023-09-16",
+   "Daily mean": 65.32,
+   "Temperature": 65.0
+  },
+  {
+   "Date": "2023-09-17",
+   "Daily mean": 65.14,
+   "Temperature": 65.0
+  },
+  {
+   "Date": "2023-09-18",
+   "Daily mean": 65.33,
+   "Temperature": 65.0
+  },
+  {
+   "Date": "2023-09-19",
+   "Daily mean": 64.95,
+   "Temperature": 65.1
+  },
+  {
+   "Date": "2023-09-20",
+   "Daily mean": 64.65,
+   "Temperature": 65.0
+  },
+  {
+   "Date": "2023-09-21",
+   "Daily mean": 63.98,
+   "Temperature": 64.9
+  },
+  {
+   "Date": "2023-09-22",
+   "Daily mean": 63.26,
+   "Temperature": 64.7
+  },
+  {
+   "Date": "2023-09-23",
+   "Daily mean": 63.39,
+   "Temperature": 64.4
+  },
+  {
+   "Date": "2023-09-24",
+   "Daily mean": 63.07,
+   "Temperature": 64.1
+  },
+  {
+   "Date": "2023-09-25",
+   "Daily mean": 62.65,
+   "Temperature": 63.7
+  },
+  {
+   "Date": "2023-09-26",
+   "Daily mean": 62.16,
+   "Temperature": 63.3
+  },
+  {
+   "Date": "2023-09-27",
+   "Daily mean": 61.83,
+   "Temperature": 62.9
+  },
+  {
+   "Date": "2023-09-28",
+   "Daily mean": 62.0,
+   "Temperature": 62.6
+  },
+  {
+   "Date": "2023-09-29",
+   "Daily mean": 61.56,
+   "Temperature": 62.4
+  },
+  {
+   "Date": "2023-09-30",
+   "Daily mean": 61.12,
+   "Temperature": 62.1
+  },
+  {
+   "Date": "2023-10-01",
+   "Daily mean": 60.61,
+   "Temperature": 61.7
+  },
+  {
+   "Date": "2023-10-02",
+   "Daily mean": 60.45,
+   "Temperature": 61.4
+  },
+  {
+   "Date": "2023-10-03",
+   "Daily mean": 60.43,
+   "Temperature": 61.1
+  },
+  {
+   "Date": "2023-10-04",
+   "Daily mean": 60.06,
+   "Temperature": 60.9
+  },
+  {
+   "Date": "2023-10-05",
+   "Daily mean": 59.95,
+   "Temperature": 60.6
+  },
+  {
+   "Date": "2023-10-06",
+   "Daily mean": 60.21,
+   "Temperature": 60.4
+  },
+  {
+   "Date": "2023-10-07",
+   "Daily mean": 60.49,
+   "Temperature": 60.3
+  },
+  {
+   "Date": "2023-10-08",
+   "Daily mean": 60.81,
+   "Temperature": 60.3
+  },
+  {
+   "Date": "2023-10-09",
+   "Daily mean": 60.17,
+   "Temperature": 60.3
+  },
+  {
+   "Date": "2023-10-10",
+   "Daily mean": 59.5,
+   "Temperature": 60.2
+  },
+  {
+   "Date": "2023-10-11",
+   "Daily mean": 59.03,
+   "Temperature": 60.0
+  },
+  {
+   "Date": "2023-10-12",
+   "Daily mean": 58.6,
+   "Temperature": 59.8
+  },
+  {
+   "Date": "2023-10-13",
+   "Daily mean": 58.51,
+   "Temperature": 59.6
+  },
+  {
+   "Date": "2023-10-14",
+   "Daily mean": 58.2,
+   "Temperature": 59.3
+  },
+  {
+   "Date": "2023-10-15",
+   "Daily mean": 58.26,
+   "Temperature": 58.9
+  },
+  {
+   "Date": "2023-10-16",
+   "Daily mean": 58.54,
+   "Temperature": 58.7
+  },
+  {
+   "Date": "2023-10-17",
+   "Daily mean": 58.26,
+   "Temperature": 58.5
+  },
+  {
+   "Date": "2023-10-18",
+   "Daily mean": 58.49,
+   "Temperature": 58.4
+  },
+  {
+   "Date": "2023-10-19",
+   "Daily mean": 58.66,
+   "Temperature": 58.4
+  },
+  {
+   "Date": "2023-10-20",
+   "Daily mean": 58.63,
+   "Temperature": 58.4
+  },
+  {
+   "Date": "2023-10-21",
+   "Daily mean": 58.67,
+   "Temperature": 58.5
+  },
+  {
+   "Date": "2023-10-22",
+   "Daily mean": 58.22,
+   "Temperature": 58.5
+  },
+  {
+   "Date": "2023-10-23",
+   "Daily mean": 58.01,
+   "Temperature": 58.4
+  },
+  {
+   "Date": "2023-10-24",
+   "Daily mean": 58.04,
+   "Temperature": 58.4
+  },
+  {
+   "Date": "2023-10-25",
+   "Daily mean": 57.41,
+   "Temperature": 58.2
+  },
+  {
+   "Date": "2023-10-26",
+   "Daily mean": 56.7,
+   "Temperature": 58.0
+  },
+  {
+   "Date": "2023-10-27",
+   "Daily mean": 56.43,
+   "Temperature": 57.6
+  },
+  {
+   "Date": "2023-10-28",
+   "Daily mean": 55.84,
+   "Temperature": 57.2
+  },
+  {
+   "Date": "2023-10-29",
+   "Daily mean": 55.22,
+   "Temperature": 56.8
+  },
+  {
+   "Date": "2023-10-30",
+   "Daily mean": 54.93,
+   "Temperature": 56.4
+  },
+  {
+   "Date": "2023-10-31",
+   "Daily mean": 54.9,
+   "Temperature": 55.9
+  },
+  {
+   "Date": "2023-11-01",
+   "Daily mean": 54.91,
+   "Temperature": 55.6
+  },
+  {
+   "Date": "2023-11-02",
+   "Daily mean": 54.8,
+   "Temperature": 55.3
+  },
+  {
+   "Date": "2023-11-03",
+   "Daily mean": 54.9,
+   "Temperature": 55.1
+  },
+  {
+   "Date": "2023-11-04",
+   "Daily mean": 54.83,
+   "Temperature": 54.9
+  },
+  {
+   "Date": "2023-11-05",
+   "Daily mean": 54.24,
+   "Temperature": 54.8
+  },
+  {
+   "Date": "2023-11-06",
+   "Daily mean": 53.62,
+   "Temperature": 54.6
+  },
+  {
+   "Date": "2023-11-07",
+   "Daily mean": 53.05,
+   "Temperature": 54.3
+  },
+  {
+   "Date": "2023-11-08",
+   "Daily mean": 52.98,
+   "Temperature": 54.1
+  },
+  {
+   "Date": "2023-11-09",
+   "Daily mean": 52.52,
+   "Temperature": 53.7
+  },
+  {
+   "Date": "2023-11-10",
+   "Daily mean": 52.47,
+   "Temperature": 53.4
+  },
+  {
+   "Date": "2023-11-11",
+   "Daily mean": 52.65,
+   "Temperature": 53.1
+  },
+  {
+   "Date": "2023-11-12",
+   "Daily mean": 52.29,
+   "Temperature": 52.8
+  },
+  {
+   "Date": "2023-11-13",
+   "Daily mean": 51.91,
+   "Temperature": 52.6
+  },
+  {
+   "Date": "2023-11-14",
+   "Daily mean": 51.74,
+   "Temperature": 52.4
+  },
+  {
+   "Date": "2023-11-15",
+   "Daily mean": 51.66,
+   "Temperature": 52.2
+  },
+  {
+   "Date": "2023-11-16",
+   "Daily mean": 51.58,
+   "Temperature": 52.0
+  },
+  {
+   "Date": "2023-11-17",
+   "Daily mean": 51.45,
+   "Temperature": 51.9
+  },
+  {
+   "Date": "2023-11-18",
+   "Daily mean": 51.27,
+   "Temperature": 51.7
+  },
+  {
+   "Date": "2023-11-19",
+   "Daily mean": 50.69,
+   "Temperature": 51.5
+  },
+  {
+   "Date": "2023-11-20",
+   "Daily mean": 50.38,
+   "Temperature": 51.3
+  },
+  {
+   "Date": "2023-11-21",
+   "Daily mean": 50.23,
+   "Temperature": 51.0
+  },
+  {
+   "Date": "2023-11-22",
+   "Daily mean": 50.32,
+   "Temperature": 50.8
+  },
+  {
+   "Date": "2023-11-23",
+   "Daily mean": 50.01,
+   "Temperature": 50.6
+  },
+  {
+   "Date": "2023-11-24",
+   "Daily mean": 49.55,
+   "Temperature": 50.4
+  },
+  {
+   "Date": "2023-11-25",
+   "Daily mean": 49.25,
+   "Temperature": 50.1
+  },
+  {
+   "Date": "2023-11-26",
+   "Daily mean": 49.1,
+   "Temperature": 49.8
+  },
+  {
+   "Date": "2023-11-27",
+   "Daily mean": 48.65,
+   "Temperature": 49.6
+  },
+  {
+   "Date": "2023-11-28",
+   "Daily mean": 48.51,
+   "Temperature": 49.3
+  },
+  {
+   "Date": "2023-11-29",
+   "Daily mean": 48.39,
+   "Temperature": 49.1
+  },
+  {
+   "Date": "2023-11-30",
+   "Daily mean": 48.2,
+   "Temperature": 48.8
+  },
+  {
+   "Date": "2023-12-01",
+   "Daily mean": 47.98,
+   "Temperature": 48.6
+  },
+  {
+   "Date": "2023-12-02",
+   "Daily mean": 47.76,
+   "Temperature": 48.4
+  },
+  {
+   "Date": "2023-12-03",
+   "Daily mean": 47.57,
+   "Temperature": 48.2
+  },
+  {
+   "Date": "2023-12-04",
+   "Daily mean": 47.51,
+   "Temperature": 48.0
+  },
+  {
+   "Date": "2023-12-05",
+   "Daily mean": 47.5,
+   "Temperature": 47.8
+  },
+  {
+   "Date": "2023-12-06",
+   "Daily mean": 47.27,
+   "Temperature": 47.7
+  },
+  {
+   "Date": "2023-12-07",
+   "Daily mean": 46.76,
+   "Temperature": 47.5
+  },
+  {
+   "Date": "2023-12-08",
+   "Daily mean": 46.54,
+   "Temperature": 47.3
+  },
+  {
+   "Date": "2023-12-09",
+   "Daily mean": 46.54,
+   "Temperature": 47.1
+  },
+  {
+   "Date": "2023-12-10",
+   "Daily mean": 46.66,
+   "Temperature": 47.0
+  },
+  {
+   "Date": "2023-12-11",
+   "Daily mean": 46.62,
+   "Temperature": 46.8
+  },
+  {
+   "Date": "2023-12-12",
+   "Daily mean": 46.42,
+   "Temperature": 46.7
+  },
+  {
+   "Date": "2023-12-13",
+   "Daily mean": 46.2,
+   "Temperature": 46.5
+  },
+  {
+   "Date": "2023-12-14",
+   "Daily mean": 46.11,
+   "Temperature": 46.4
+  },
+  {
+   "Date": "2023-12-15",
+   "Daily mean": 46.14,
+   "Temperature": 46.4
+  },
+  {
+   "Date": "2023-12-16",
+   "Daily mean": 46.14,
+   "Temperature": 46.3
+  },
+  {
+   "Date": "2023-12-17",
+   "Daily mean": 45.86,
+   "Temperature": 46.2
+  },
+  {
+   "Date": "2023-12-18",
+   "Daily mean": 45.76,
+   "Temperature": 46.1
+  },
+  {
+   "Date": "2023-12-19",
+   "Daily mean": 45.63,
+   "Temperature": 46.0
+  },
+  {
+   "Date": "2023-12-20",
+   "Daily mean": 45.54,
+   "Temperature": 45.9
+  },
+  {
+   "Date": "2023-12-21",
+   "Daily mean": 45.46,
+   "Temperature": 45.8
+  },
+  {
+   "Date": "2023-12-22",
+   "Daily mean": 45.48,
+   "Temperature": 45.7
+  },
+  {
+   "Date": "2023-12-23",
+   "Daily mean": 45.45,
+   "Temperature": 45.6
+  },
+  {
+   "Date": "2023-12-24",
+   "Daily mean": 45.47,
+   "Temperature": 45.5
+  },
+  {
+   "Date": "2023-12-25",
+   "Daily mean": 45.42,
+   "Temperature": 45.5
+  },
+  {
+   "Date": "2023-12-26",
+   "Daily mean": 45.46,
+   "Temperature": 45.5
+  },
+  {
+   "Date": "2023-12-27",
+   "Daily mean": 45.32,
+   "Temperature": 45.4
+  },
+  {
+   "Date": "2023-12-28",
+   "Daily mean": 45.22,
+   "Temperature": 45.4
+  },
+  {
+   "Date": "2023-12-29",
+   "Daily mean": 45.18,
+   "Temperature": 45.4
+  },
+  {
+   "Date": "2023-12-30",
+   "Daily mean": 45.09,
+   "Temperature": 45.3
+  },
+  {
+   "Date": "2023-12-31",
+   "Daily mean": 45.04,
+   "Temperature": 45.2
+  },
+  {
+   "Date": "2024-01-01",
+   "Daily mean": 45.01,
+   "Temperature": 45.2
+  },
+  {
+   "Date": "2024-01-02",
+   "Daily mean": 44.92,
+   "Temperature": 45.1
+  },
+  {
+   "Date": "2024-01-03",
+   "Daily mean": 44.71,
+   "Temperature": 45.0
+  },
+  {
+   "Date": "2024-01-04",
+   "Daily mean": 44.67,
+   "Temperature": 44.9
+  },
+  {
+   "Date": "2024-01-05",
+   "Daily mean": 44.56,
+   "Temperature": 44.9
+  },
+  {
+   "Date": "2024-01-06",
+   "Daily mean": 44.31,
+   "Temperature": 44.7
+  },
+  {
+   "Date": "2024-01-07",
+   "Daily mean": 43.9,
+   "Temperature": 44.6
+  },
+  {
+   "Date": "2024-01-08",
+   "Daily mean": 43.69,
+   "Temperature": 44.4
+  },
+  {
+   "Date": "2024-01-09",
+   "Daily mean": 43.57,
+   "Temperature": 44.2
+  },
+  {
+   "Date": "2024-01-10",
+   "Daily mean": 43.31,
+   "Temperature": 44.0
+  },
+  {
+   "Date": "2024-01-11",
+   "Daily mean": 42.77,
+   "Temperature": 43.7
+  },
+  {
+   "Date": "2024-01-12",
+   "Daily mean": 42.72,
+   "Temperature": 43.5
+  },
+  {
+   "Date": "2024-01-13",
+   "Daily mean": 42.59,
+   "Temperature": 43.2
+  },
+  {
+   "Date": "2024-01-14",
+   "Daily mean": 42.46,
+   "Temperature": 43.0
+  },
+  {
+   "Date": "2024-01-15",
+   "Daily mean": 42.63,
+   "Temperature": 42.9
+  },
+  {
+   "Date": "2024-01-16",
+   "Daily mean": 42.58,
+   "Temperature": 42.7
+  },
+  {
+   "Date": "2024-01-17",
+   "Daily mean": 42.45,
+   "Temperature": 42.6
+  },
+  {
+   "Date": "2024-01-18",
+   "Daily mean": 42.51,
+   "Temperature": 42.6
+  },
+  {
    "Date": "2024-01-19",
+   "Daily mean": 42.63,
    "Temperature": 42.6
   },
   {
    "Date": "2024-01-20",
+   "Daily mean": 42.56,
    "Temperature": 42.5
   },
   {
    "Date": "2024-01-21",
+   "Daily mean": 42.46,
    "Temperature": 42.5
   },
   {
    "Date": "2024-01-22",
+   "Daily mean": 42.4,
    "Temperature": 42.5
   },
   {
    "Date": "2024-01-23",
+   "Daily mean": 42.57,
    "Temperature": 42.5
   },
   {
    "Date": "2024-01-24",
+   "Daily mean": 42.58,
    "Temperature": 42.5
   },
   {
    "Date": "2024-01-25",
+   "Daily mean": 42.48,
    "Temperature": 42.5
   },
   {
    "Date": "2024-01-26",
+   "Daily mean": 42.43,
    "Temperature": 42.5
   },
   {
    "Date": "2024-01-27",
+   "Daily mean": 42.55,
    "Temperature": 42.5
   },
   {
    "Date": "2024-01-28",
+   "Daily mean": 42.81,
    "Temperature": 42.5
   },
   {
    "Date": "2024-01-29",
+   "Daily mean": 43.01,
    "Temperature": 42.6
   },
   {
    "Date": "2024-01-30",
+   "Daily mean": 43.08,
    "Temperature": 42.7
   },
   {
    "Date": "2024-01-31",
+   "Daily mean": 42.77,
    "Temperature": 42.7
   },
   {
    "Date": "2024-02-01",
+   "Daily mean": 42.38,
    "Temperature": 42.7
   },
   {
    "Date": "2024-02-02",
+   "Daily mean": 42.34,
    "Temperature": 42.7
   },
   {
    "Date": "2024-02-03",
+   "Daily mean": 42.23,
    "Temperature": 42.7
   },
   {
    "Date": "2024-02-04",
+   "Daily mean": 42.06,
    "Temperature": 42.6
   },
   {
    "Date": "2024-02-05",
+   "Daily mean": 41.91,
    "Temperature": 42.4
   },
   {
    "Date": "2024-02-06",
+   "Daily mean": 41.9,
    "Temperature": 42.2
   },
   {
    "Date": "2024-02-07",
+   "Daily mean": 41.84,
    "Temperature": 42.1
   },
   {
    "Date": "2024-02-08",
+   "Daily mean": 41.85,
    "Temperature": 42.0
   },
   {
    "Date": "2024-02-09",
+   "Daily mean": 41.81,
    "Temperature": 41.9
   },
   {
    "Date": "2024-02-10",
+   "Daily mean": 41.74,
    "Temperature": 41.9
   },
   {
    "Date": "2024-02-11",
+   "Daily mean": 41.87,
    "Temperature": 41.8
   },
   {
    "Date": "2024-02-12",
+   "Daily mean": 42.05,
    "Temperature": 41.9
   },
   {
    "Date": "2024-02-13",
+   "Daily mean": 42.01,
    "Temperature": 41.9
   },
   {
    "Date": "2024-02-14",
+   "Daily mean": 41.73,
    "Temperature": 41.9
   },
   {
    "Date": "2024-02-15",
+   "Daily mean": 41.6,
    "Temperature": 41.8
   },
   {
    "Date": "2024-02-16",
+   "Daily mean": 41.76,
    "Temperature": 41.8
   },
   {
    "Date": "2024-02-17",
+   "Daily mean": 41.75,
    "Temperature": 41.8
   },
   {
    "Date": "2024-02-18",
+   "Daily mean": 41.75,
    "Temperature": 41.8
   },
   {
    "Date": "2024-02-19",
+   "Daily mean": 41.67,
    "Temperature": 41.8
   },
   {
    "Date": "2024-02-20",
+   "Daily mean": 41.58,
    "Temperature": 41.7
   },
   {
    "Date": "2024-02-21",
+   "Daily mean": 41.58,
    "Temperature": 41.7
   },
   {
    "Date": "2024-02-22",
+   "Daily mean": 41.81,
    "Temperature": 41.7
   },
   {
    "Date": "2024-02-23",
+   "Daily mean": 41.95,
    "Temperature": 41.7
   },
   {
    "Date": "2024-02-24",
+   "Daily mean": 42.03,
    "Temperature": 41.8
   },
   {
    "Date": "2024-02-25",
-   "Temperature": 41.9
+   "Daily mean": 42.32,
+   "Temperature": 41.8
   },
   {
    "Date": "2024-02-26",
+   "Daily mean": 41.74,
    "Temperature": 41.9
   },
   {
    "Date": "2024-02-27",
+   "Daily mean": 41.7,
    "Temperature": 41.9
   },
   {
    "Date": "2024-02-28",
+   "Daily mean": 42.02,
    "Temperature": 41.9
   },
   {
    "Date": "2024-02-29",
+   "Daily mean": 41.68,
    "Temperature": 41.9
   },
   {
    "Date": "2024-03-01",
+   "Daily mean": 41.41,
    "Temperature": 41.8
   },
   {
    "Date": "2024-03-02",
+   "Daily mean": 41.21,
    "Temperature": 41.7
   },
   {
    "Date": "2024-03-03",
+   "Daily mean": 41.08,
    "Temperature": 41.5
   },
   {
    "Date": "2024-03-04",
+   "Daily mean": 41.05,
    "Temperature": 41.4
   },
   {
    "Date": "2024-03-05",
+   "Daily mean": 41.06,
    "Temperature": 41.4
   },
   {
    "Date": "2024-03-06",
+   "Daily mean": 41.18,
    "Temperature": 41.2
   },
   {
    "Date": "2024-03-07",
+   "Daily mean": 41.35,
    "Temperature": 41.2
   },
   {
    "Date": "2024-03-08",
+   "Daily mean": 41.31,
    "Temperature": 41.2
   },
   {
    "Date": "2024-03-09",
+   "Daily mean": 41.27,
    "Temperature": 41.2
   },
   {
    "Date": "2024-03-10",
+   "Daily mean": 41.2,
    "Temperature": 41.2
   },
   {
    "Date": "2024-03-11",
+   "Daily mean": 41.21,
    "Temperature": 41.2
   },
   {
    "Date": "2024-03-12",
+   "Daily mean": 41.2,
    "Temperature": 41.2
   },
   {
    "Date": "2024-03-13",
+   "Daily mean": 41.33,
    "Temperature": 41.3
   },
   {
    "Date": "2024-03-14",
+   "Daily mean": 41.22,
    "Temperature": 41.2
   },
   {
    "Date": "2024-03-15",
+   "Daily mean": 41.16,
    "Temperature": 41.2
   },
   {
    "Date": "2024-03-16",
+   "Daily mean": 41.45,
    "Temperature": 41.3
   },
   {
    "Date": "2024-03-17",
+   "Daily mean": 41.99,
    "Temperature": 41.4
   },
   {
    "Date": "2024-03-18",
+   "Daily mean": 42.03,
    "Temperature": 41.5
   },
   {
    "Date": "2024-03-19",
+   "Daily mean": 43.04,
    "Temperature": 41.7
   },
   {
    "Date": "2024-03-20",
+   "Daily mean": 43.37,
    "Temperature": 42.0
   },
   {
    "Date": "2024-03-21",
+   "Daily mean": 42.31,
    "Temperature": 42.2
   },
   {
    "Date": "2024-03-22",
+   "Daily mean": 42.51,
    "Temperature": 42.4
   },
   {
    "Date": "2024-03-23",
+   "Daily mean": 41.93,
    "Temperature": 42.5
   },
   {
    "Date": "2024-03-24",
+   "Daily mean": 41.65,
    "Temperature": 42.4
   },
   {
    "Date": "2024-03-25",
+   "Daily mean": 41.67,
    "Temperature": 42.4
   },
   {
    "Date": "2024-03-26",
+   "Daily mean": 41.76,
    "Temperature": 42.2
   },
   {
    "Date": "2024-03-27",
+   "Daily mean": 41.66,
    "Temperature": 41.9
   },
   {
    "Date": "2024-03-28",
+   "Daily mean": 41.48,
    "Temperature": 41.8
   },
   {

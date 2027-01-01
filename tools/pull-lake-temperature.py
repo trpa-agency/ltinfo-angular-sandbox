@@ -4,10 +4,10 @@ The readings are the four mid-lake research buoys (tb1 to tb4) that the UC Davis
 Environmental Research Center (TERC) serves from the data service behind its lake conditions
 page: water temperature half a meter below the surface, every 20 minutes, in degrees Celsius,
 with times in UTC. The service has no documentation and no published terms, it holds only the
-recent record (it starts in early 2025, and the 2024 readings it once served are gone), and it
-is small: on Dec. 31, 2026 sixteen requests at once made it time out for about ten minutes. So
-this asks for one buoy at a time with a pause between requests, and the file, not the service,
-is the record. A day already in the file stays when the service no longer returns it.
+recent record (the buoys start on Mar. 1, 2025, and the readings it served before then are
+gone), and it is small: on Dec. 31, 2026 sixteen requests at once made it time out for about ten
+minutes. So this asks for one buoy at a time with a pause between requests, and the file, not
+the service, is the record. A day already in the file stays when the service no longer returns it.
 
 The method follows the Climate Resilience Dashboard chart the file started from
 (get_all_temp_midlake in that repo's climate_conditions.py), so the series reads as one:
@@ -19,14 +19,25 @@ The method follows the Climate Resilience Dashboard chart the file started from
   3. "Temperature", the value charted, is the mean of the daily means in the seven days ending
      on that date, when at least MIN_DAYS of them have one.
 
-Rows without a "Daily mean" are the chart's own values (Jan. 19, 2024 to Jan. 12, 2025), already
-seven-day averages. They are kept as they are and never asked for again.
+The file holds three kinds of rows:
+
+  - Mar. 1, 2025 on: read from the service, with a Daily mean and Buoys.
+  - Mar. 30, 2023 to Mar. 28, 2024: recovered by --recover from the version of the chart
+    committed on Mar. 29, 2024 (RECOVER below), the one version that drew every reading, not an
+    average. Those readings are step 1 above, already in degrees Fahrenheit, so the Daily mean is
+    step 2. They have no Buoys, because the chart did not keep the count. The seven-day averages
+    made from them match the chart's later versions exactly (Apr. 27 and Aug. 8, 2024).
+  - Mar. 29, 2024 to Jan. 12, 2025: the chart's own seven-day averages, with no Daily mean.
+    They are kept as they are.
+
+Jan. 13 to Feb. 28, 2025 is in none of these and is a gap.
 
     python -I tools/pull-lake-temperature.py                    since the last day on file, less REPULL_DAYS
-    python -I tools/pull-lake-temperature.py --from 2025-01-13  backfill from a date
+    python -I tools/pull-lake-temperature.py --from 2025-03-01  ask the service again from a date
+    python -I tools/pull-lake-temperature.py --recover          add the days of the March 2024 chart (no request to TERC)
     python -I tools/pull-lake-temperature.py --dry-run          print what would change, write nothing
 
-Exits 1 without writing when the service does not answer, so a scheduled run fails in view.
+Exits 1 without writing when a source does not answer, so a scheduled run fails in view.
 """
 import argparse, io, json, os, sys, time, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -35,7 +46,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, "..", "Sandbox.Web", "public", "data", "climate", "lake-temperature.json")
 SERVICE = "https://tepfsail50.execute-api.us-west-2.amazonaws.com/v1/report/nasa-tb"
 SOURCE = "https://tahoe.ucdavis.edu/lake-conditions"
+CHART = "https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.b_Lake_Temp.html"
+RECOVER = ("https://raw.githubusercontent.com/trpa-agency/ClimateResilienceDashboard/"
+           "6698b4b76935f500966eaf4981fae18548bad521/html/1.3.b_Lake_Temp.html")
 TITLE = "Lake Tahoe mid-lake surface temperature, seven-day average of the daily mean, degrees Fahrenheit"
+NOTE = ("Every row is the UC Davis TERC mid-lake buoys (tb1 to tb4, 0.5 m depth); tools/pull-lake-temperature.py keeps the file "
+        "and its header has the method. Daily mean is the mean of the buoys over the UTC day, and Temperature is the mean of the "
+        "daily means in the seven days ending on that date. Rows with Buoys (how many reported) are read from the TERC data "
+        "service. Rows with a Daily mean and no Buoys are rebuilt from the readings in the Mar. 29, 2024 version of the Climate "
+        f"Resilience Dashboard chart ({CHART}). Rows with no Daily mean are that chart's own seven-day averages.")
+AGENT = {"user-agent": "ltinfo-angular-sandbox"}
 BUOYS = (1, 2, 3, 4)
 FIELD = "RBR_0p5_m"          # water temperature at 0.5 m, degrees Celsius
 PLAUSIBLE = (0.0, 30.0)      # degrees Celsius; a reading outside this is a sensor fault
@@ -53,7 +73,7 @@ def fetch(buoy, start, end):
     url = f"{SERVICE}?rptdate={start:%Y%m%d}&rptend={end:%Y%m%d}&id={buoy}"
     for attempt in (1, 2):
         try:
-            req = urllib.request.Request(url, headers={"user-agent": "ltinfo-angular-sandbox"})
+            req = urllib.request.Request(url, headers=AGENT)
             with urllib.request.urlopen(req, timeout=60) as r:
                 body = json.load(r)
             if not isinstance(body, list):  # the service reports its own errors as an object, with a 200
@@ -107,6 +127,25 @@ def daily_means(start, end):
     return out
 
 
+def recovered():
+    """Date to daily mean in degrees Fahrenheit, from the March 2024 version of the chart. Its one
+    trace is the mean of the buoys at each reading time, in degrees Fahrenheit, a year of them."""
+    try:
+        req = urllib.request.Request(RECOVER, headers=AGENT)
+        html = urllib.request.urlopen(req, timeout=90).read().decode("utf-8", "replace")
+        # The page inlines the Plotly bundle, which has its own Plotly.newPlot text; the chart's call is the last.
+        i = html.rfind("Plotly.newPlot(")
+        trace = json.JSONDecoder().raw_decode(html[html.index(",", i) + 1:].lstrip())[0][0]
+    except Exception as e:
+        raise RuntimeError(f"the March 2024 chart: {type(e).__name__}: {e}") from e
+    days = {}
+    for x, y in zip(trace["x"], trace["y"]):
+        if isinstance(y, (int, float)) and PLAUSIBLE[0] <= (y - 32) * 5 / 9 <= PLAUSIBLE[1]:
+            days.setdefault(str(x)[:10], []).append(y)
+    print(f"  the March 2024 chart: {sum(len(v) for v in days.values())} readings on {len(days)} days")
+    return {day: round(sum(v) / len(v), 2) for day, v in days.items() if len(v) >= MIN_READINGS}
+
+
 def charted(rows):
     """Sets Temperature on every row that has a Daily mean: the seven-day average ending that day."""
     daily = {r["Date"]: r["Daily mean"] for r in rows if r.get("Daily mean") is not None}
@@ -122,47 +161,48 @@ def main():
     ap = argparse.ArgumentParser(description="Append daily mid-lake buoy temperatures to lake-temperature.json.")
     ap.add_argument("--from", dest="start", type=date.fromisoformat, help="first day to ask for, YYYY-MM-DD")
     ap.add_argument("--to", dest="end", type=date.fromisoformat, help="last day to ask for (default: yesterday, UTC)")
+    ap.add_argument("--recover", action="store_true", help="add the days of the March 2024 chart version; asks TERC for nothing")
     ap.add_argument("--dry-run", action="store_true", help="print what would change and write nothing")
     args = ap.parse_args()
 
     body = json.load(io.open(FILE, encoding="utf-8"))
     rows = {r["Date"]: r for r in body["rows"]}
+    before = {d: dict(r) for d, r in rows.items()}
     kept = [d for d, r in rows.items() if r.get("Daily mean") is None]       # the chart's own values
-    pulled = [d for d, r in rows.items() if r.get("Daily mean") is not None]
-    floor = max(FIRST_DAY, date.fromisoformat(max(kept)) + timedelta(days=1)) if kept else FIRST_DAY
+    pulled = [d for d, r in rows.items() if r.get("Buoys") is not None]      # read from the service
 
-    yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
-    end = min(args.end or yesterday, yesterday)
-    start = args.start or (date.fromisoformat(max(pulled)) - timedelta(days=REPULL_DAYS) if pulled else floor)
-    start = max(start, floor)
-    if start > end:
-        print(f"Nothing to ask for: the file runs through {max(rows)}.")
-        return 0
-
-    print(f"Asking for {start} to {end}, one buoy at a time")
     try:
-        means = daily_means(start, end)
+        if args.recover:
+            print("Reading the March 2024 version of the chart")
+            for day, mean in recovered().items():
+                if rows.get(day, {}).get("Buoys") is None:  # a day read from the service is never replaced
+                    rows[day] = {"Date": day, "Daily mean": mean, "Temperature": None}
+        else:
+            floor = max(FIRST_DAY, date.fromisoformat(max(kept)) + timedelta(days=1)) if kept else FIRST_DAY
+            yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
+            end = min(args.end or yesterday, yesterday)
+            start = args.start or (date.fromisoformat(max(pulled)) - timedelta(days=REPULL_DAYS) if pulled else floor)
+            start = max(start, floor)
+            if start > end:
+                print(f"Nothing to ask for: the file runs through {max(rows)}.")
+                return 0
+            print(f"Asking for {start} to {end}, one buoy at a time")
+            for day, (mean, buoys) in daily_means(start, end).items():
+                if date.fromisoformat(day) >= floor:
+                    rows[day] = {"Date": day, "Daily mean": mean, "Buoys": buoys, "Temperature": None}
     except RuntimeError as e:
         print(f"Stopped, nothing written. {e}")
         return 1
 
-    added = changed = 0
-    for day, (mean, buoys) in means.items():
-        if date.fromisoformat(day) < floor:
-            continue
-        was = rows.get(day)
-        if was is None:
-            added += 1
-        elif (was.get("Daily mean"), was.get("Buoys")) != (mean, buoys):
-            changed += 1
-        rows[day] = {"Date": day, "Daily mean": mean, "Buoys": buoys, "Temperature": None}
     out = [rows[d] for d in sorted(rows)]
     charted(out)
-
-    last = max((d for d, r in rows.items() if r.get("Daily mean") is not None), default=None)
-    print(f"{added} days added, {changed} changed. Daily means on file through {last}; {len(out)} rows in all.")
+    added = sum(1 for r in out if r["Date"] not in before)
+    changed = sum(1 for r in out if r["Date"] in before and r != before[r["Date"]])
+    means = [r["Date"] for r in out if r.get("Daily mean") is not None]
+    print(f"{added} days added, {changed} changed. {len(out)} rows, {out[0]['Date']} to {out[-1]['Date']}; "
+          f"daily means on file through {max(means) if means else 'none'}.")
     if args.dry_run:
-        for r in out[-5:]:
+        for r in out[:3] + out[-3:]:
             print("  ", r)
         print("Dry run, nothing written.")
         return 0
@@ -170,16 +210,7 @@ def main():
         print("No change, file left as it is.")
         return 0
 
-    body = {
-        "title": TITLE,
-        "source": SOURCE,
-        "note": ("Rows with a Daily mean are read from the UC Davis TERC mid-lake buoys (tb1 to tb4, 0.5 m depth) by "
-                 "tools/pull-lake-temperature.py: Daily mean is the mean of the buoys over the UTC day, Buoys is how many "
-                 "reported, and Temperature is the mean of the daily means in the seven days ending on that date. Rows "
-                 "without one are the seven-day averages of the Climate Resilience Dashboard chart "
-                 "(https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.b_Lake_Temp.html), made the same way."),
-        "rows": out,
-    }
+    body = {"title": TITLE, "source": SOURCE, "note": NOTE, "rows": out}
     io.open(FILE, "w", encoding="utf-8", newline="\n").write(json.dumps(body, indent=1, ensure_ascii=False) + "\n")
     print(f"Wrote {os.path.relpath(FILE, os.path.join(HERE, '..'))}")
     return 0

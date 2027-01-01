@@ -6089,7 +6089,7 @@
           ],
           "approach": [
             "The U.S. Geological Survey gauges the lake level at Tahoe City. The lake level chart shows the weekly mean against the natural rim and the legal limit, and its most recent weeks are read live from the gauge, whose height above a datum of 6,220 feet is the elevation of the lake surface.",
-            "Four research buoys at mid-lake record the water temperature half a meter below the surface every 20 minutes, and the UC Davis Tahoe Environmental Research Center publishes the readings. TRPA reads them once a day and keeps the mean of the four buoys for each day. The temperature chart shows the seven-day average of those daily means in degrees Fahrenheit. Its values through Jan. 12, 2025 come from the Climate Resilience Dashboard chart, which was made the same way."
+            "Four research buoys at mid-lake record the water temperature half a meter below the surface every 20 minutes, and the UC Davis Tahoe Environmental Research Center publishes the readings. TRPA reads them once a day and keeps the mean of the four buoys for each day. The temperature chart shows the seven-day average of those daily means in degrees Fahrenheit. Its values before Mar. 1, 2025 come from the Climate Resilience Dashboard chart and its earlier versions, which read the same buoys the same way."
           ],
           "measures": [
             {
@@ -6135,7 +6135,7 @@
             },
             {
               "title": "Mid-lake surface temperature",
-              "sub": "Seven-day average of the daily mean surface temperature at four mid-lake buoys, degrees Fahrenheit, since January 2024. A new day is added each morning. No readings are on file for Jan. 13 to Feb. 28, 2025.",
+              "sub": "Seven-day average of the daily mean surface temperature at four mid-lake buoys, degrees Fahrenheit, since March 2023. A new day is added each morning. No readings are on file for Jan. 13 to Feb. 28, 2025.",
               "json": "data/climate/lake-temperature.json",
               "sourceHref": "https://tahoe.ucdavis.edu/lake-conditions",
               "sourceLabel": "UC Davis Tahoe Environmental Research Center, mid-lake buoys",
