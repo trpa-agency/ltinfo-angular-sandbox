@@ -72,6 +72,32 @@ test.describe('On this page, on a wide screen', () => {
       })
       .toBe(true);
   });
+
+  test('a page that grows while the jump is under way does not carry the section past its place', async ({ page }) => {
+    await open(page, PAGES[0]);
+    // Watched from inside the page, frame by frame: the highest the section ever gets. And the
+    // page is made 400 px taller above the section at the first move of the scroll, as a chart
+    // or map filling in would.
+    await page.evaluate(() => {
+      const section = document.querySelector('section[aria-labelledby="plan-timeline"]')!;
+      const watch = window as unknown as { highest: number };
+      watch.highest = Infinity;
+      const look = (): void => {
+        watch.highest = Math.min(watch.highest, section.getBoundingClientRect().top);
+        requestAnimationFrame(look);
+      };
+      look();
+      addEventListener('scroll', () => (document.querySelector<HTMLElement>('h1')!.style.paddingBottom = '400px'), { once: true });
+    });
+    await contents(page).getByRole('link', { name: 'Timeline', exact: true }).click();
+    const section = page.locator('section[aria-labelledby="plan-timeline"]');
+    // Where it rests: its scroll margin below the top of the window.
+    const rest = await section.evaluate((element) => parseFloat(getComputedStyle(element).scrollMarginTop));
+    await expect.poll(async () => Math.abs((await section.boundingBox())!.y - rest)).toBeLessThanOrEqual(2);
+    await expect(page.locator('h1').first()).toHaveCSS('padding-bottom', '400px');
+    // It came down to its place and never went above it on the way.
+    expect(await page.evaluate(() => (window as unknown as { highest: number }).highest)).toBeGreaterThanOrEqual(rest - 2);
+  });
 });
 
 test.describe('On this page, at 375 px wide', () => {
