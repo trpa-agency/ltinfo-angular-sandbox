@@ -95,7 +95,7 @@ test.describe('A visitor', () => {
   });
 
   test('sees the six pollutants on the Criteria Pollutants page, grouped under a heading each', async ({ page }) => {
-    // Thirteen charts read from the live map service, the daily ones a few thousand rows each.
+    // Seven chart cards read from the live map service, the daily views a few thousand rows each.
     test.setTimeout(PANEL_TIMEOUT_MS * 2);
     const { id, name, headings, chartPanels, dailyChoices, leadChart, headlineLabel } = seed.pollutants;
     await page.goto(`/programs/${id}`);
@@ -114,7 +114,13 @@ test.describe('A visitor', () => {
     // The source table files one daily statistic under several spellings and unit labels. The
     // page reads them as one (the merge setting), so the reader chooses between plain names.
     for (const [title, choices] of Object.entries(dailyChoices)) {
-      const pick = panels.filter({ hasText: title }).locator('esa-select.panel__pick');
+      // By the card's whole title: one pollutant's title is the end of another's.
+      const panel = panels.filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+      // The daily record is the second view of the pollutant's card.
+      await panel.locator('.panel__views').getByRole('radio', { name: 'Daily' }).click();
+      await expect(panel).toHaveAttribute('data-state', 'ready', { timeout: PANEL_TIMEOUT_MS });
+      await expect(panel.locator('.panel__sub')).toContainText(/daily/i);
+      const pick = panel.locator('esa-select.panel__pick');
       await expect(pick).toHaveCount(1);
       expect(
         await pick.evaluate((select) =>

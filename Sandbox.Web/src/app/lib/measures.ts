@@ -15,6 +15,8 @@ import { normalizeDate, queryFeatures, queryStatistics, unpivot } from './map-se
 import { parseCsv } from './csv';
 import type { AxisKind, ChartSpec, ChartType } from './chart/types';
 import { MONTHS, formatMonthYear, formatValue, isoParts } from './chart/format';
+import type { PageLegendConfig } from './page-legend';
+import { legendEntryFor } from './page-legend';
 import { plural, yearOf } from './sites';
 
 export { MONTHS };
@@ -46,6 +48,13 @@ export interface Measure {
    * until the next heading.
    */
   heading?: string;
+  /**
+   * What this measure is called as one view of a card it shares: "Yearly", "Daily". A measure
+   * with a view joins the card of the measure before it when that one has a view too, and the
+   * card shows one of them at a time behind a toggle of these names. A heading starts a new card.
+   * The card takes its title and its width from its first measure.
+   */
+  view?: string;
   /** Layer or table ID in the service. Omitted when csv is set. */
   layer?: number | string;
   /** The map service the layer is in; the LTInfo_Monitoring service when omitted. */
@@ -489,9 +498,15 @@ export function measureAxisKind(m: Measure): AxisKind {
   return bars || m.orientation === 'h' ? 'band' : 'linear';
 }
 
-/** The chart spec for a measure and its (viewed) rows. */
-export function measureChartSpec(m: Measure, rows: Attributes[]): ChartSpec {
+/**
+ * The chart spec for a measure and its (viewed) rows. Under a page legend, a series the legend
+ * lists takes the legend's name for it and its place there, and a chart whose series are all
+ * listed draws no legend of its own.
+ */
+export function measureChartSpec(m: Measure, rows: Attributes[], legend?: PageLegendConfig | null): ChartSpec {
   const series = measureSeries(m, rows);
+  const entries = series.map((s) => (m.seriesBy ? legendEntryFor(legend, m.seriesLabel, s.key, s.name) : null));
+  const allListed = entries.length > 0 && entries.every((e) => e != null);
   const horizontal = m.orientation === 'h';
   const type: ChartType = m.type === 'bar' || m.type === 'stacked' ? m.type : 'line';
   const xKind = measureAxisKind(m);
@@ -522,9 +537,11 @@ export function measureChartSpec(m: Measure, rows: Attributes[]): ChartSpec {
     threshold: std == null ? null : { value: std, label: `${(m.standard && m.standard.label) || 'Threshold'}: ${fmtValue(std, m.format)}` },
     ...(m.mirror ? { mirrored: true } : {}),
     ...(m.gaps != null ? { gaps: m.gaps } : {}),
-    series: series.map((s) => ({
-      name: s.name,
+    ...(allListed ? { legend: false } : {}),
+    series: series.map((s, i) => ({
+      name: entries[i]?.name ?? s.name,
       ...(m.seriesColors?.[s.key] ? { color: m.seriesColors[s.key] } : {}),
+      ...(entries[i] ? { slot: entries[i]!.slot } : {}),
       points: s.rows.map((r) => {
         const y = toNumber(r[s.field]);
         return {
@@ -544,6 +561,26 @@ export function emptyStateText(m: Measure): { title: string; description: string
     title: `No ${m.title.toLowerCase()} loaded yet`,
     description: `This section will show ${what} by ${by}.`,
   };
+}
+
+/** One card of the measurements section: the measure that titles it, and every measure it shows (one at a time). */
+export interface MeasureCard {
+  /** The index of the card's first measure, which gives the card its title, heading, and width. */
+  first: number;
+  /** The indexes of the measures the card shows, the first included. More than one: a toggle. */
+  views: number[];
+}
+
+/** The measures as cards: a measure with a view joins the measure with a view before it, unless it starts a heading. */
+export function measureCards(measures: readonly Measure[]): MeasureCard[] {
+  const cards: MeasureCard[] = [];
+  measures.forEach((m, index) => {
+    const last = cards[cards.length - 1];
+    const joins = !!last && !!m.view && !m.heading && !!measures[last.views[last.views.length - 1]].view;
+    if (joins) last.views.push(index);
+    else cards.push({ first: index, views: [index] });
+  });
+  return cards;
 }
 
 /** Grid spans: explicit span, else pairs of span-6 with an unpaired last measure taking span-12. */

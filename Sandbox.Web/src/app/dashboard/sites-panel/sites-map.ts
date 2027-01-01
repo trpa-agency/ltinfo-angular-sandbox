@@ -216,6 +216,7 @@ export function popupElement(card: PopupCard, onResize?: () => void): HTMLElemen
  * key, and the owner hands back an element to float over the map in one shared popup:
  *   map.openCard(key, el)         float el over the feature (moves the popup when one is open)
  *   map.focusFeature(key, el)     fly there first, then float el
+ *   map.focusFeature(key, null, undefined, false)   fly there without scrolling the page to the map
  *   map.closeCard()               close it without firing (cardClosed)
  *   map.zoomTo(key)               zoom in close on a feature
  *   map.clearSelection()          drop the selected style
@@ -329,13 +330,14 @@ export class SitesMap {
    * Fly to a site or area by its key, mark it selected, and open its popup. With profiles on,
    * the card element given floats there instead; with no element the map only moves.
    */
-  focusFeature(key: string, card: HTMLElement | null = null, onOpen?: () => void): void {
+  focusFeature(key: string, card: HTMLElement | null = null, onOpen?: () => void, bringIntoView = true): void {
     const L = this.leaflet();
     const map = this.map;
     const layer = this.byKey.get(key);
     if (!L || !map || !layer) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.host.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    // A pick made elsewhere on the page (its legend) leaves the page where the reader is.
+    if (bringIntoView) this.host.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
     this.highlight(L, layer);
     this.lastClick = null;
     if (this.profiles()) this.closeCard();

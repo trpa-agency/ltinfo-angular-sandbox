@@ -51,6 +51,7 @@ const CONFIG_KEYS = [
   'moreMaps',
   'moreSites',
   'overlays',
+  'pageLegend',
   'siteProfile',
   'sitesLayer',
   'sitesPerYear',
@@ -232,6 +233,15 @@ function expectDashboardConfig(program: ProgramDetail): void {
     expect(config.sitesPerYear.site, label).toEqual(expect.any(String));
   }
   if (config.overlays !== undefined) expect(Array.isArray(config.overlays), label).toBe(true);
+  if (config.pageLegend !== undefined) {
+    // One legend for the page's charts: what its items are (the seriesLabel it answers to), and a name each.
+    expect(config.pageLegend.label, `${label}: pageLegend label`).toEqual(expect.any(String));
+    expect(config.pageLegend.items.length, `${label}: pageLegend items`).toBeGreaterThan(0);
+    for (const item of config.pageLegend.items) {
+      expect(item.name, `${label}: pageLegend item name`).toEqual(expect.any(String));
+      expect(item.name, `${label}: pageLegend item name`).not.toBe('');
+    }
+  }
   if (config.siteProfile !== undefined) {
     // What the site profile reads: an object, its record naming the year and value fields.
     expect(typeof config.siteProfile, `${label}: siteProfile`).toBe('object');
@@ -454,11 +464,12 @@ test.describe('Sandbox.API contract', () => {
       }),
     );
 
-    // Twelve measures, a sites layer, and a sites-per-year count: 13 charts and one map.
+    // Twelve measures, a sites layer, and a sites-per-year count. The page draws them as seven
+    // chart cards (yearly and daily share one) and one map.
     expectDashboardConfig(program);
     const config = program.DashboardConfig;
     expect(config).not.toBeNull();
-    expect(config!.measures).toHaveLength(seed.pollutants.chartPanels - 1);
+    expect(config!.measures).toHaveLength(seed.pollutants.measures);
     expect(config!.sitesLayer).toEqual(expect.any(Object));
     expect(config!.sitesPerYear).toEqual(expect.any(Object));
   });

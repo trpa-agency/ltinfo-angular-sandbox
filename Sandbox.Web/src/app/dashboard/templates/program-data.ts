@@ -2,11 +2,15 @@ import type { DashboardConfig } from '../../api/models';
 import type { EmbedConfig } from '../../lib/embeds';
 import {
   Measure,
+  MeasureCard,
   MeasureSpan,
   PanelSource,
+  measureCards,
   panelSpans,
   sitesPerYearMeasure,
 } from '../../lib/measures';
+import type { PageLegendConfig } from '../../lib/page-legend';
+import { legendSiteColors } from '../../lib/page-legend';
 import type { FilterState, PageFilter } from '../../lib/page-filters';
 import { applyFilters } from '../../lib/page-filters';
 import { sitesPanelTitle, type SitesPanelConfig } from '../../lib/sites';
@@ -20,7 +24,7 @@ export interface ProgramMap {
 /** The key the tile tracker knows the sites-per-year chart by. */
 export const SITES_PER_YEAR_KEY = 'sites-per-year';
 
-/** The key the tile tracker knows the chart of measure number `index` by. */
+/** The key the tile tracker knows the chart card whose first measure is number `index` by. */
 export const measureKey = (index: number): string => `measure-${index}`;
 
 /** House wording for a section with nothing to show: what is absent, then what the section will show. */
@@ -51,10 +55,14 @@ export const EMPTY_TEXT = {
  * object here is built one time per config and then handed to the panels as is.
  */
 export interface ProgramData {
-  /** One chart per measure. */
+  /** Every measure, in the order the settings list them. */
   measures: Measure[];
-  /** span-6 or span-12 for each measure, from panelSpans. */
+  /** One chart card per entry: a measure, or the measures that share a card as its views (Measure.view). */
+  cards: MeasureCard[];
+  /** The width of each card, from panelSpans over the cards' first measures. */
   spans: MeasureSpan[];
+  /** The page's own legend for its charts, tied to its map; null when the program has none. */
+  legend: PageLegendConfig | null;
   /** The first map. Null when the program has neither a sitesLayer nor a mapLayer. */
   sites: SitesPanelConfig | null;
   /** Every map on the page, the program's own first; more than one shows a chooser. */
@@ -97,6 +105,8 @@ export function programData(
           mapLayer,
           overlays: config.overlays,
           siteProfile: config.siteProfile ?? null,
+          // A page legend of stations colors each one the same on the map as in the charts.
+          ...(config.pageLegend?.items?.some((item) => item.site) ? { siteColors: legendSiteColors(config.pageLegend) } : {}),
         }
       : null;
   // The page's other maps (moreMaps), each a panel of its own. A filter reaches their map layers too.
@@ -116,13 +126,18 @@ export function programData(
     ...more.map((panel, index) => ({ title: titles[index] || sitesPanelTitle(panel), config: panel })),
   ];
 
+  const cards = measureCards(measures);
+
   return {
     measures,
-    spans: panelSpans(measures),
+    cards,
+    spans: panelSpans(cards.map((card) => measures[card.first])),
+    legend: config?.pageLegend?.items?.length ? config.pageLegend : null,
     sites: maps[0]?.config ?? null,
     maps,
     perYear,
-    chartKeys: [...measures.map((_, index) => measureKey(index)), ...(perYear ? [SITES_PER_YEAR_KEY] : [])],
+    // One key per card: the views of a card load one at a time, so only the one shown reports.
+    chartKeys: [...cards.map((card) => measureKey(card.first)), ...(perYear ? [SITES_PER_YEAR_KEY] : [])],
     filters,
     embeds: config?.embeds ?? [],
   };

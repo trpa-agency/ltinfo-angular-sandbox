@@ -269,11 +269,13 @@ test.describe('Home page', () => {
 
   test('Headline Measures shows the saved figures at once, and swaps in the live ones', async ({ page }) => {
     test.setTimeout(PANEL_TIMEOUT_MS * 2);
-    // The services are held back, as on a slow day.
+    // The services are held back, as on a slow day: the requests the figures are read with.
+    // The page's own outside files load as usual. Its font stylesheet comes before its script,
+    // so holding that too would keep the document from ever finishing, and no figure would show.
     let release = (): void => undefined;
     const held = new Promise<void>((resolve) => (release = resolve));
     await page.route(outsideTheSite, async (route) => {
-      await held;
+      if (['fetch', 'xhr'].includes(route.request().resourceType())) await held;
       await route.continue();
     });
     await page.goto('/');
@@ -295,7 +297,9 @@ test.describe('Home page', () => {
   });
 
   test.describe('Headline Measures when the services cannot be reached', () => {
-    test.use({ allowedConsoleErrors: [/net::ERR_FAILED/, /Failed to fetch/] });
+    // One pattern, not two: Playwright reads a two-item array with an object second as a value
+    // and its options, which would leave this fixture holding one pattern and no list.
+    test.use({ allowedConsoleErrors: [/net::ERR_FAILED|Failed to fetch/] });
 
     test('keeps the saved figures and says when they were saved', async ({ page }) => {
       await page.route(outsideTheSite, (route) => route.abort());
@@ -307,7 +311,8 @@ test.describe('Home page', () => {
         await expect(tiles.nth(i)).toHaveAttribute('data-source', 'stale');
         await expect(tiles.nth(i).locator('.esa-stat__value')).not.toBeEmpty();
         await expect(tiles.nth(i).locator('.headline__note')).toHaveText(
-          /^Saved [A-Z][a-z]+\.? \d{1,2}, \d{4}\. The latest value could not be loaded\.$/,
+          // A pattern is matched against the text as the template holds it, spaces around it and all.
+          /^\s*Saved [A-Z][a-z]+\.? \d{1,2}, \d{4}\. The latest value could not be loaded\.\s*$/,
         );
       }
     });

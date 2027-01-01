@@ -17,7 +17,7 @@
      map has no Sites section at all, and the charts lead in its place. -->
 @if (data().sites) {
   <app-band lead data-section="sites" title="Sites">
-    <app-sites-block [data]="data()" [tracker]="tracker" tall />
+    <app-sites-block [data]="data()" [tracker]="tracker" tall [select]="focusSite()" (subjectChange)="onMapSubject($event)" />
   </app-band>
 }
 
@@ -26,6 +26,8 @@
     [data]="data()"
     [programName]="program().MonitoringProgramName"
     [tracker]="tracker"
+    [focus]="focus()"
+    (focusChange)="onFocus($event)"
   />
   <app-per-year-block
     [data]="data()"

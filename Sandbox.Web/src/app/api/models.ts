@@ -7,6 +7,7 @@ import type { PageFilter } from '../lib/page-filters';
 import type { Measure, SitesPerYearConfig } from '../lib/measures';
 import type { SiteProfileConfig } from '../lib/site-profile';
 import type { MapLayerConfig, MoreMapConfig, MoreSitesConfig, OverlayConfig, SitesLayerConfig } from '../lib/sites';
+import type { PageLegendConfig } from '../lib/page-legend';
 
 /** The three page layouts a program can use. */
 export type Template = 'map' | 'charts' | 'context';
@@ -42,6 +43,8 @@ export interface DashboardConfig {
   filters?: PageFilter[];
   /** Pages hosted elsewhere, each shown in a frame; documented in lib/embeds.ts. */
   embeds?: EmbedConfig[];
+  /** One legend for every chart of the page, tied to the map; documented in lib/page-legend.ts. */
+  pageLegend?: PageLegendConfig;
 }
 
 export interface HealthStatus {

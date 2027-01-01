@@ -20,6 +20,7 @@ import {
   chartRows,
   indicatorRows,
   latestSample,
+  loadReadings,
   loadComparison,
   loadPhotos,
   loadRecord,
@@ -40,8 +41,10 @@ import {
   type RecordResult,
   type ResolvedRecord,
   type SiteProfileConfig,
+  type Reading,
 } from '../../lib/site-profile';
 import { fileSize, INACTIVE_COLOR, plural, SERIES_COLORS, sizedPhotoUrl, type FetchLike, type SitesPanelConfig } from '../../lib/sites';
+import { PageOutline } from '../../shared/page-outline';
 import { ProfileChart } from './profile-chart';
 
 /** idle until a site is picked; ready also covers a profile with nothing more to load. */
@@ -238,6 +241,19 @@ export class SiteProfileCard {
       .map(latestSample)
       .filter((s): s is [string, string, string] => s != null);
   });
+  /** The station's latest readings (a Readings section), once loaded; empty before, without one, or on a failed request. */
+  protected readonly readings = signal<Reading[]>([]);
+  protected readonly readingsLoading = signal(false);
+  protected readonly readingsTitle = computed(() => {
+    const section = this.profile()?.section;
+    return section?.type === 'readings' ? section.title : '';
+  });
+  private readonly outline = inject(PageOutline);
+  /** The readings, each with whether the page has the chart group it names to jump to. */
+  protected readonly readingRows = computed(() => {
+    const places = new Set(this.outline.items().map((entry) => entry.label));
+    return this.readings().map((reading) => ({ ...reading, canJump: reading.jump != null && places.has(reading.jump) }));
+  });
   protected readonly latestTitle = computed(() => {
     const section = this.profile()?.section;
     return section?.type === 'latest' ? section.title : '';
@@ -280,6 +296,29 @@ export class SiteProfileCard {
   /** Move focus to the card's heading (opened from the list or the keyboard). */
   focus(scroll: boolean): void {
     this.heading()?.nativeElement.focus({ preventScroll: !scroll });
+  }
+
+  /** Brings the chart group a reading names to the top of the window. */
+  protected jumpTo(label: string | null): void {
+    const entry = this.outline.items().find((item) => item.label === label);
+    if (entry) this.outline.jumpTo(entry);
+  }
+
+  /** The station's latest readings, independent of the record: a failure only hides the section. */
+  private loadSiteReadings(run: number, http: FetchLike, subject: ProfileSubject, profile: SiteProfileConfig | null): void {
+    const section = profile?.section;
+    if (section?.type !== 'readings') return;
+    this.readingsLoading.set(true);
+    loadReadings(http, section, subject)
+      .then((rows) => {
+        if (run === this.run) this.readings.set(rows ?? []);
+      })
+      .catch((error: unknown) => {
+        if (run === this.run) console.warn(`The readings of ${subject.name} did not load: ${String(error)}`);
+      })
+      .finally(() => {
+        if (run === this.run) this.readingsLoading.set(false);
+      });
   }
 
   protected onEscape(event: Event): void {
@@ -408,6 +447,8 @@ export class SiteProfileCard {
     this.slide.set(0);
     this.slideState.set('loading');
     this.yearPicked.set(null);
+    this.readings.set([]);
+    this.readingsLoading.set(false);
     this.photoDialog()?.nativeElement.close();
     if (!subject) {
       this.state.set('idle');
@@ -415,6 +456,7 @@ export class SiteProfileCard {
     }
     const photoAbort = (this.abort = new AbortController());
     this.loadSitePhotos(run, (url) => fetch(url, { signal: photoAbort.signal }), subject, profile, panel);
+    this.loadSiteReadings(run, (url) => fetch(url, { signal: photoAbort.signal }), subject, profile);
     const mainRecord: ResolvedRecord | null = profile?.record
       ? resolveRecord(profile.record, panel)
       : profile && subject.kind === 'site'

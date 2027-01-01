@@ -478,8 +478,22 @@ export function siteGroups(sites: Site[], first: readonly string[] = []): ListGr
   return orderStatuses(sites.map(siteStatus), first).map((v) => ({ value: v, label: v }));
 }
 
+/**
+ * A site's own color, when the page gives it one (SitesPanelConfig.siteColors, keyed by the
+ * site's code or name); undefined for a site drawn in the color of its status.
+ */
+export function siteOwnColor(site: Site, own?: Record<string, string>): string | undefined {
+  if (!own) return undefined;
+  return (site.code && own[site.code]) || (site.name && own[site.name]) || undefined;
+}
+
 /** List rows for sites, in status order then by name. */
-export function siteListItems(sites: Site[], colors: Record<string, string>, fallback: string = INACTIVE_COLOR): ListItem[] {
+export function siteListItems(
+  sites: Site[],
+  colors: Record<string, string>,
+  fallback: string = INACTIVE_COLOR,
+  own?: Record<string, string>,
+): ListItem[] {
   // The colors are keyed in display order (statusColors), so the rows follow the legend.
   const order = orderStatuses(sites.map(siteStatus), Object.keys(colors));
   return sites
@@ -490,7 +504,7 @@ export function siteListItems(sites: Site[], colors: Record<string, string>, fal
       name: site.name || 'Unnamed site',
       meta: [site.span, site.code ? `Station ${site.code}` : ''].filter(Boolean).join(META_SEPARATOR),
       group: status,
-      color: colors[status] || fallback,
+      color: siteOwnColor(site, own) || colors[status] || fallback,
       mapped: site.lat != null && site.lon != null,
       search: [site.name, site.code, status].join(' ').toLowerCase(),
     }));
@@ -1054,9 +1068,13 @@ export function sitesLayerSpec(
   colors: Record<string, string>,
   foot?: string,
   title?: string,
+  /** Sites with a color of their own (siteOwnColor); the rest are drawn in the color of their status. */
+  own?: Record<string, string>,
 ): ProgramLayerSpec {
   const byKey = new Map(sites.map((s) => [s.key, s]));
-  const colorOf = (site: Site) => colors[siteStatus(site)] || INACTIVE_COLOR;
+  const colorOf = (site: Site) => siteOwnColor(site, own) || colors[siteStatus(site)] || INACTIVE_COLOR;
+  // The map legend explains the status colors, so it names only the statuses still drawn in one.
+  const byStatus = new Set(sites.filter((s) => !siteOwnColor(s, own)).map(siteStatus));
   const siteOf = (feature: Feature) => byKey.get(text(feature.properties?.key ?? feature.id));
   const unitTitle = cfg.unit ? `Monitoring ${plural(2, cfg.unit)}` : 'Monitoring sites';
   return {
@@ -1072,7 +1090,7 @@ export function sitesLayerSpec(
       const site = siteOf(feature);
       return site ? sitePopup(site, colorOf(site), foot) : { title: text(feature.properties?.name) || 'Site', foot };
     },
-    legend: sitesLegend(colors),
+    legend: own ? sitesLegend(colors).filter((entry) => byStatus.has(entry.label)) : sitesLegend(colors),
   };
 }
 
@@ -1204,6 +1222,12 @@ export interface SitesPanelConfig {
   mapLayer?: MapLayerConfig;
   overlays?: OverlayConfig[];
   geojson?: GeoJsonSitesConfig;
+  /**
+   * A color of its own for a site, by its code or name: the page's legend of stations
+   * (DashboardConfig.pageLegend) colors each station the same on the map, in the list, and in
+   * every chart. A site not named here keeps the color of its status.
+   */
+  siteColors?: Record<string, string>;
   /**
    * DashboardConfig.siteProfile: what the profile of a picked site reads (lib/site-profile).
    * null when the program has none; undefined when the caller did not say, in which case the

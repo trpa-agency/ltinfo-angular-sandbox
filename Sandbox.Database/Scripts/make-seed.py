@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_PROGRAMS = os.path.join(HERE, "..", "..", "..", "ltinfo-monitoring-dashboard", "programs.json")
 API = "https://internalapi.laketahoeinfo.org"
 MAP_SERVICE = "https://maps.trpa.org/server/rest/services/LTInfo_Monitoring/MapServer"
-CONFIG_KEYS = ("measures", "sitesLayer", "moreSites", "sitesPerYear", "mapLayer", "overlays", "moreMaps", "filters", "embeds")
+CONFIG_KEYS = ("measures", "sitesLayer", "moreSites", "sitesPerYear", "mapLayer", "overlays", "moreMaps", "filters", "embeds", "pageLegend")
 SITE_PROFILES = os.path.join(HERE, "site-profiles.json")
 # A line that names one part of a combined page in its description or approach. The program page
 # draws it as a small heading over that part's text (partLabel in templates/program-text.ts).

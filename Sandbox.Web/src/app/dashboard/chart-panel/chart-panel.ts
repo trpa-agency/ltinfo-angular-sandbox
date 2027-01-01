@@ -8,6 +8,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   output,
   signal,
   untracked,
@@ -27,6 +28,7 @@ import { csvFileName, toCsv } from '../../lib/csv';
 import type { Attributes } from '../../lib/map-service';
 import { layerUrl } from '../../lib/map-service';
 import type { Measure, PanelSource } from '../../lib/measures';
+import { PHONE_QUERY, mediaSignal } from '../../lib/media';
 import {
   ERROR_STATE,
   defaultPick,
@@ -41,11 +43,14 @@ import {
   queryPanelRows,
   queryPickCounts,
 } from '../../lib/measures';
+import type { PageLegendConfig } from '../../lib/page-legend';
+import { SHAPE_PATHS } from '../../lib/series-marks';
 import type { PanelState } from '../../lib/sites';
 import { serviceLabel } from '../../lib/sites';
 import type { VegaTheme } from '../../lib/vega-spec';
 import {
   DEFAULT_VEGA_THEME,
+  FOCUS_PARAM,
   TOOLTIP_LABEL_FIELD,
   chartDescription,
   chartGaps,
@@ -101,15 +106,6 @@ interface Tooltip {
   /** Drawn above the pointer, near the bottom edge of the window. */
   above: boolean;
 }
-
-/** The point shapes of vega-spec.ts as paths, so a tooltip row shows the same shape as its line. */
-const SHAPE_PATHS: Record<string, string> = {
-  circle: 'M-5,0a5,5 0 1,0 10,0a5,5 0 1,0 -10,0',
-  square: 'M-4.5,-4.5h9v9h-9z',
-  'triangle-up': 'M0,-5.2L5.4,4.2H-5.4z',
-  diamond: 'M0,-5.8L5.8,0L0,5.8L-5.8,0z',
-  'triangle-down': 'M0,5.2L5.4,-4.2H-5.4z',
-};
 
 /** CSS custom properties the chart theme is read from, with the LT Info values as fallbacks. */
 const SERIES_TOKENS = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `--color-background-dataviz-categorical-${n}`);
@@ -175,6 +171,15 @@ export class ChartPanel {
   readonly source = input<PanelSource | null>(null);
   /** Overrides the empty-state wording. */
   readonly emptyText = input<{ title: string; description: string } | null>(null);
+  /**
+   * Every measure this card shows, `measure` first, when it shows more than one (Measure.view):
+   * a toggle in the card header picks which, and the card keeps the first one's title.
+   */
+  readonly views = input<readonly Measure[]>([]);
+  /** The page's own legend: a chart whose series it lists takes its names and colors, and draws no legend. */
+  readonly legend = input<PageLegendConfig | null>(null);
+  /** The legend item in focus on the page, or null: its series stays and the others fade. */
+  readonly focus = input<string | null>(null);
 
   /** Fires each time rows are loaded (first load and after a pick change). */
   readonly loaded = output<ChartPanelData>();
@@ -196,15 +201,36 @@ export class ChartPanel {
   ];
   protected readonly descriptionId = `chart-panel-desc-${(nextId += 1)}`;
 
+  /** The views as the header toggle lists them; empty for a card of one measure. */
+  private readonly viewsKey = computed(() => JSON.stringify(this.views()));
+  /** A phone: the views toggle goes under the card's title, where the header has no room for both. */
+  protected readonly phone = mediaSignal(PHONE_QUERY);
+  protected readonly viewChoices = computed<Option[]>(() => {
+    this.viewsKey();
+    const views = untracked(this.views);
+    return views.length > 1 ? views.map((m, i) => ({ label: m.view || m.title, value: String(i) })) : [];
+  });
+  /** Which view is shown, as its place in the list; the first again when the card's measures change. */
+  protected readonly shownView = linkedSignal<string, string>({ source: this.viewsKey, computation: () => '0' });
+  /** The measure on screen: the view shown, or the card's one measure. */
+  private readonly active = computed<Measure>(() => this.views()[Number(this.shownView())] ?? this.measure());
+  /** The card's title: its first measure's, whichever view is shown. */
+  protected readonly cardTitle = computed(() => {
+    this.request();
+    return untracked(this.measure).title;
+  });
+
   // A parent that rebuilds the measure object on every render (sitesPerYearMeasure(cfg)
   // in a template, say) must not start a new request each time, so the inputs are
   // compared by content.
-  private readonly request = computed(() => JSON.stringify([this.measure(), this.source()]));
+  private readonly request = computed(() => JSON.stringify([this.active(), this.source()]));
   /** The measure the current rows were asked for. */
   protected readonly current = computed<Measure>(() => {
     this.request();
-    return untracked(this.measure);
+    return untracked(this.active);
   });
+  /** Rows already loaded for a view of this card, by request, so going back to a view does not ask again. */
+  private readonly viewRows = new Map<string, Attributes[]>();
 
   /** Every row loaded, before the pick. For a measure asked one pick value at a time, the picked value's rows. */
   private readonly all = signal<Attributes[]>([]);
@@ -234,7 +260,19 @@ export class ChartPanel {
       columns.map((c) => (c.num ? formatValue(r[c.field], c.format ?? format) : r[c.field] == null ? '' : String(r[c.field]))),
     );
   });
-  private readonly chart = computed(() => measureChartSpec(this.current(), this.rows()));
+  private readonly chart = computed(() => measureChartSpec(this.current(), this.rows(), this.legend()));
+  /** The series in focus when this chart draws it; '' when nothing is in focus or the chart has no such series. */
+  private readonly focusName = computed(() => {
+    const focus = this.focus();
+    return focus && this.chart().series.some((s) => s.name === focus) ? focus : '';
+  });
+  /** Said under the sub line when the page's focus is on something this chart does not draw. */
+  protected readonly focusNote = computed(() => {
+    const focus = this.focus();
+    const chart = this.chart();
+    if (!focus || !this.hasData() || this.focusName() || !chart.series.some((s) => s.slot != null)) return '';
+    return `${focus} has no record in this chart.`;
+  });
   protected readonly description = computed(() => chartDescription(this.chart()));
   protected readonly gaps = computed(() => chartGaps(this.chart()).length);
   protected readonly empty = computed(() => this.emptyText() ?? emptyStateText(this.current()));
@@ -261,8 +299,8 @@ export class ChartPanel {
   constructor() {
     // Load the rows whenever the measure or its source changes.
     effect((onCleanup) => {
-      this.request();
-      const measure = untracked(this.measure);
+      const request = this.request();
+      const measure = untracked(this.active);
       const source = untracked(this.source);
       let stale = false;
       onCleanup(() => {
@@ -278,14 +316,22 @@ export class ChartPanel {
       });
       this.pickCache.clear();
       this.pickRun += 1;
+      // A view of this card seen before: its rows are still here.
+      const kept = this.viewRows.get(request);
+      if (kept) {
+        untracked(() => this.receive(measure, kept));
+        return;
+      }
       // A measure asked one pick value at a time: the choices first, then the rows of the one shown.
       const rows: Promise<Attributes[] | FirstPick> =
         source || !picksOneAtATime(measure) ? queryPanelRows(measure, source) : this.queryFirstPick(measure);
       rows.then(
         (result) => {
           if (stale || this.destroyed) return;
-          if (Array.isArray(result)) this.receive(measure, result);
-          else this.receive(measure, result.rows, result);
+          if (Array.isArray(result)) {
+            if (untracked(this.views).length > 1) this.viewRows.set(request, result);
+            this.receive(measure, result);
+          } else this.receive(measure, result.rows, result);
         },
         (err: unknown) => {
           if (stale || this.destroyed) return;
@@ -334,10 +380,28 @@ export class ChartPanel {
       untracked(() => this.draw(el, chart, width));
     });
 
+    // A change of focus fades the other series on the chart already drawn; nothing is drawn again.
+    effect(() => {
+      const name = this.focusName();
+      untracked(() => this.applyFocus(name));
+    });
+
     inject(DestroyRef).onDestroy(() => {
       this.destroyed = true;
       this.dispose();
     });
+  }
+
+  /** Sets the series in focus on the drawn chart. A chart of one series has no such parameter. */
+  private applyFocus(name: string): void {
+    const view = this.embedded?.view;
+    if (!view) return;
+    try {
+      view.signal(FOCUS_PARAM, name);
+      void view.runAsync();
+    } catch {
+      // No focus parameter on this chart: one series, nothing to fade.
+    }
   }
 
   /** Cancels any queued draw and releases the Vega view with its listeners and timers. */
@@ -393,10 +457,15 @@ export class ChartPanel {
       try {
         // vega-embed brings Vega and Vega-Lite with it; the import keeps all three out of the initial bundle.
         const { default: embed } = await import('vega-embed');
-        const theme = this.theme(chart.series.length);
+        const theme = this.theme(this.paletteSize(chart));
         await fontReady(theme);
         if (id !== this.drawId) return;
         const spec = vegaLiteSpec(this.resolvedColors(chart), theme, { width });
+        // The chart is drawn with the focus the page has now, so it does not flash unfaded first.
+        const focus = untracked(this.focusName);
+        for (const param of (spec as { params?: { name: string; value?: unknown }[] }).params ?? []) {
+          if (param.name === FOCUS_PARAM) param.value = focus;
+        }
         this.tooltip.set(null);
         this.embedded?.finalize();
         this.embedded = null;
@@ -415,6 +484,7 @@ export class ChartPanel {
           return;
         }
         this.embedded = result;
+        this.applyFocus(untracked(this.focusName));
         if (this.state() === 'loading' && this.hasData()) this.settle('ready');
       } catch (err) {
         if (this.destroyed) return;
@@ -437,6 +507,14 @@ export class ChartPanel {
   /** The chart with each fixed series color resolved to a real color. */
   private resolvedColors(chart: ReturnType<typeof measureChartSpec>): ReturnType<typeof measureChartSpec> {
     return { ...chart, series: chart.series.map((s) => (s.color ? { ...s, color: this.resolveColor(s.color) } : s)) };
+  }
+
+  /**
+   * How many series the palette must tell apart: the chart's own count, or the whole categorical
+   * role when its series take their places from the page legend.
+   */
+  private paletteSize(chart: ReturnType<typeof measureChartSpec>): number {
+    return chart.series.some((s) => s.slot != null) ? SERIES_TOKENS.length : chart.series.length;
   }
 
   /**
@@ -473,13 +551,13 @@ export class ChartPanel {
       this.tooltip.set(null);
       return;
     }
-    const theme = this.theme(chart.series.length);
+    const theme = this.theme(this.paletteSize(chart));
     const bars = chart.type === 'bar' || chart.type === 'stacked';
     const rows: TooltipRow[] = [];
     chart.series.forEach((s, i) => {
       const text = row[tooltipValueField(i)];
       if (text == null || text === '') return;
-      const style = seriesStyle(i, theme, this.resolveColor(s.color));
+      const style = seriesStyle(s.slot ?? i, theme, this.resolveColor(s.color));
       rows.push({ name: s.name, value: String(text), color: style.color, path: SHAPE_PATHS[bars ? 'square' : style.shape] });
     });
     // Beside the pointer, on whichever side has room in the window.
@@ -539,6 +617,13 @@ export class ChartPanel {
     if (this.state() === 'loading' && this.view() !== 'chart') this.settle('ready');
   }
 
+  /** The header toggle of a card that shows more than one measure. */
+  protected onShownView(event: Event): void {
+    const value = (event as EcologyChange).detail?.value;
+    if (typeof value !== 'string' || value === this.shownView() || !this.views()[Number(value)]) return;
+    this.shownView.set(value);
+  }
+
   protected onView(event: Event): void {
     const value = (event as EcologyChange).detail?.value;
     if (value === 'chart' || value === 'table') {
@@ -551,6 +636,7 @@ export class ChartPanel {
   protected downloadCsv(): void {
     const text = toCsv(this.columns(), this.rows());
     const name = csvFileName([this.programName(), this.current().title, this.picked()]);
+    // The file is named for the view on screen: the daily chart's title, not the card's.
     const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;

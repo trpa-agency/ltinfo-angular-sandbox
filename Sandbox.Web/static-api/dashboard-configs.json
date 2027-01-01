@@ -1171,8 +1171,9 @@
   "DashboardConfig": {
    "measures": [
     {
-     "title": "Annual average nitrogen dioxide",
+     "title": "Nitrogen dioxide at Stateline",
      "sub": "Annual average NO2 at the Stateline station, in parts per billion, against the California annual standard.",
+     "view": "Yearly average",
      "layer": 46,
      "where": "Indicator = 'NO2 - ANNUAL AVG.'",
      "x": "Year",
@@ -1183,12 +1184,13 @@
       "value": 30,
       "label": "California standard"
      },
-     "span": "span-6",
+     "span": "span-12",
      "heading": "Nitrogen dioxide (NO2)"
     },
     {
      "title": "Peak 1-hour nitrogen dioxide",
      "sub": "Highest and 98th percentile 1-hour NO2 at Stateline, in parts per billion. Choose a statistic.",
+     "view": "Yearly peak",
      "layer": 46,
      "where": "Pollutant = 'NO2' AND Indicator <> 'NO2 - ANNUAL AVG.'",
      "x": "Year",
@@ -1201,6 +1203,7 @@
     {
      "title": "Daily maximum nitrogen dioxide",
      "sub": "Daily 1-hour maximum NO2 at Stateline.",
+     "view": "Daily",
      "layer": 17,
      "where": "variable LIKE 'N_2 - 1 hr max%'",
      "x": "date",
@@ -1214,6 +1217,7 @@
     {
      "title": "Ozone by station",
      "sub": "Yearly ozone (O3) statistic at each monitoring station, in parts per million. Some older records are in parts per billion. Choose a statistic.",
+     "view": "Yearly",
      "layer": 46,
      "where": "Pollutant = 'O3'",
      "x": "Year",
@@ -1233,6 +1237,7 @@
     {
      "title": "Daily ozone by station",
      "sub": "Daily maximum ozone (O3) at each monitoring station since 2017, in parts per billion. Choose the 8-hour or the 1-hour maximum.",
+     "view": "Daily",
      "layer": 17,
      "where": "variable LIKE 'O3%'",
      "x": "date",
@@ -1264,6 +1269,7 @@
     {
      "title": "Fine particulate matter by station",
      "sub": "Yearly fine particulate matter (PM2.5) statistic at each monitoring station, in micrograms per cubic meter. Choose a statistic.",
+     "view": "Yearly",
      "layer": 46,
      "where": "Pollutant = 'PM2.5'",
      "x": "Year",
@@ -1283,6 +1289,7 @@
     {
      "title": "Daily fine particulate matter by station",
      "sub": "Daily fine particulate matter (PM2.5) at each monitoring station since 2017, in micrograms per cubic meter. The source table files 2024 under the 24-hour maximum.",
+     "view": "Daily",
      "layer": 17,
      "where": "variable LIKE 'PM 2.5%' OR variable LIKE 'PM2.5%'",
      "x": "date",
@@ -1315,6 +1322,7 @@
     {
      "title": "Particulate matter by station",
      "sub": "Yearly particulate matter (PM10) statistic at each monitoring station, in micrograms per cubic meter. Choose a statistic.",
+     "view": "Yearly",
      "layer": 46,
      "where": "Pollutant = 'PM10'",
      "x": "Year",
@@ -1334,6 +1342,7 @@
     {
      "title": "Daily particulate matter by station",
      "sub": "Daily particulate matter (PM10) at each monitoring station since 2017, in micrograms per cubic meter. The source table files 2024 under the 24-hour maximum.",
+     "view": "Daily",
      "layer": 17,
      "where": "variable LIKE 'PM 10%' OR variable LIKE 'PM10%'",
      "x": "date",
@@ -1366,6 +1375,7 @@
     {
      "title": "Carbon monoxide by station",
      "sub": "Yearly carbon monoxide (CO) statistic at each monitoring station, in parts per million. Choose a statistic.",
+     "view": "Yearly",
      "layer": 46,
      "where": "Pollutant = 'CO'",
      "x": "Year",
@@ -1385,6 +1395,7 @@
     {
      "title": "Daily carbon monoxide by station",
      "sub": "Daily maximum carbon monoxide (CO) at the Stateline station since 2017, in parts per million. Choose the 8-hour or the 1-hour maximum.",
+     "view": "Daily",
      "layer": 17,
      "where": "variable LIKE 'CO%'",
      "x": "date",
@@ -1441,6 +1452,164 @@
     "site": "Site",
     "where": "Pollutant IN ('O3', 'PM2.5', 'PM10', 'CO', 'NO2')",
     "unit": "station"
+   },
+   "pageLegend": {
+    "label": "Station",
+    "items": [
+     {
+      "name": "Stateline",
+      "site": "STL",
+      "match": [
+       "STL",
+       "Stateline TRPA"
+      ]
+     },
+     {
+      "name": "South Lake Tahoe",
+      "site": "SLT",
+      "match": [
+       "SLT",
+       "South Lake Tahoe Sandy Way"
+      ]
+     },
+     {
+      "name": "Tahoe City",
+      "site": "TC",
+      "match": [
+       "TC"
+      ]
+     },
+     {
+      "name": "Incline Village",
+      "site": "IV",
+      "match": [
+       "IV",
+       "Incline Village/Crystal Bay"
+      ]
+     },
+     {
+      "name": "DL Bliss State Park",
+      "site": "BSP",
+      "match": [
+       "BSP"
+      ]
+     },
+     {
+      "name": "Lake Tahoe Community College",
+      "site": "LTC",
+      "match": [
+       "LTC",
+       "Lake Tahoe CC"
+      ]
+     },
+     {
+      "name": "Cave Rock",
+      "past": true
+     },
+     {
+      "name": "Kings Beach",
+      "past": true
+     },
+     {
+      "name": "Lake Tahoe Basin",
+      "past": true
+     },
+     {
+      "name": "SOLA",
+      "past": true
+     },
+     {
+      "name": "South Lake Tahoe Airport",
+      "past": true
+     },
+     {
+      "name": "South Lake Tahoe Tahoe Blvd",
+      "past": true
+     },
+     {
+      "name": "Stateline Harveys",
+      "past": true
+     },
+     {
+      "name": "Stateline Horizon",
+      "past": true
+     }
+    ]
+   },
+   "siteProfile": {
+    "facts": [
+     {
+      "label": "Station ID",
+      "from": "code"
+     }
+    ],
+    "section": {
+     "type": "readings",
+     "title": "Latest yearly readings",
+     "layer": 46,
+     "join": {
+      "from": "code",
+      "to": "Site",
+      "values": {
+       "STL": "Stateline TRPA",
+       "SLT": "South Lake Tahoe Sandy Way",
+       "TC": "Tahoe City",
+       "IV": "Incline Village/Crystal Bay",
+       "BSP": "DL Bliss State Park",
+       "LTC": "Lake Tahoe CC"
+      }
+     },
+     "by": "Indicator",
+     "year": "Year",
+     "value": "Value",
+     "standard": "Threshold_Value",
+     "rows": [
+      {
+       "label": "Ozone",
+       "note": "highest 1-hour",
+       "is": "O3 - HIGH 1 HR",
+       "unit": "ppb",
+       "rescale": {
+        "below": 1,
+        "by": 1000
+       },
+       "jump": "Ozone (O3)"
+      },
+      {
+       "label": "PM2.5",
+       "note": "annual average",
+       "is": "PM2.5 - ANNUAL AVG.",
+       "unit": "µg/m³",
+       "decimals": 1,
+       "jump": "Particulate matter 2.5 (PM2.5)"
+      },
+      {
+       "label": "PM10",
+       "note": "annual average",
+       "is": "PM10 - ANNUAL AVG.",
+       "unit": "µg/m³",
+       "decimals": 1,
+       "jump": "Particulate matter 10 (PM10)"
+      },
+      {
+       "label": "Carbon monoxide",
+       "note": "highest 8-hour average",
+       "is": "CO - HIGH 8 HR",
+       "unit": "ppm",
+       "decimals": 1,
+       "jump": "Carbon monoxide (CO)"
+      },
+      {
+       "label": "Nitrogen dioxide",
+       "note": "annual average",
+       "is": "NO2 - ANNUAL AVG.",
+       "unit": "ppb",
+       "decimals": 1,
+       "standardValue": 30,
+       "jump": "Nitrogen dioxide (NO2)"
+      }
+     ]
+    }
    }
   }
  },

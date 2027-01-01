@@ -532,5 +532,80 @@
         "suffix": " MPN per 100 mL"
       }
     ]
+  },
+  "67": {
+    "facts": [
+      {
+        "label": "Station ID",
+        "from": "code"
+      }
+    ],
+    "section": {
+      "type": "readings",
+      "title": "Latest yearly readings",
+      "layer": 46,
+      "join": {
+        "from": "code",
+        "to": "Site",
+        "values": {
+          "STL": "Stateline TRPA",
+          "SLT": "South Lake Tahoe Sandy Way",
+          "TC": "Tahoe City",
+          "IV": "Incline Village/Crystal Bay",
+          "BSP": "DL Bliss State Park",
+          "LTC": "Lake Tahoe CC"
+        }
+      },
+      "by": "Indicator",
+      "year": "Year",
+      "value": "Value",
+      "standard": "Threshold_Value",
+      "rows": [
+        {
+          "label": "Ozone",
+          "note": "highest 1-hour",
+          "is": "O3 - HIGH 1 HR",
+          "unit": "ppb",
+          "rescale": {
+            "below": 1,
+            "by": 1000
+          },
+          "jump": "Ozone (O3)"
+        },
+        {
+          "label": "PM2.5",
+          "note": "annual average",
+          "is": "PM2.5 - ANNUAL AVG.",
+          "unit": "µg/m³",
+          "decimals": 1,
+          "jump": "Particulate matter 2.5 (PM2.5)"
+        },
+        {
+          "label": "PM10",
+          "note": "annual average",
+          "is": "PM10 - ANNUAL AVG.",
+          "unit": "µg/m³",
+          "decimals": 1,
+          "jump": "Particulate matter 10 (PM10)"
+        },
+        {
+          "label": "Carbon monoxide",
+          "note": "highest 8-hour average",
+          "is": "CO - HIGH 8 HR",
+          "unit": "ppm",
+          "decimals": 1,
+          "jump": "Carbon monoxide (CO)"
+        },
+        {
+          "label": "Nitrogen dioxide",
+          "note": "annual average",
+          "is": "NO2 - ANNUAL AVG.",
+          "unit": "ppb",
+          "decimals": 1,
+          "standardValue": 30,
+          "jump": "Nitrogen dioxide (NO2)"
+        }
+      ]
+    }
   }
 }

@@ -7,9 +7,34 @@
   clips (esa-card does). It sits at the top of the card body, and .panel__view keeps
   enough height under it for the whole list in either view.
 -->
-<esa-card [title]="current().title">
+<esa-card [title]="cardTitle()">
+  <!-- A card of more than one measure (Yearly and Daily): the toggle that picks which. It sits in
+       the header beside the title, and under the title on a phone, where the two do not fit a row. -->
+  @if (viewChoices().length > 1 && !phone()) {
+    <div slot="actions" class="panel__views" role="group" [attr.aria-label]="'Show ' + cardTitle()">
+      <esa-button-toggle
+        size="sm"
+        [options]="viewChoices()"
+        [value]="shownView()"
+        (change)="onShownView($event)"
+      ></esa-button-toggle>
+    </div>
+  }
+  @if (viewChoices().length > 1 && phone()) {
+    <div class="panel__views panel__views--below" role="group" [attr.aria-label]="'Show ' + cardTitle()">
+      <esa-button-toggle
+        size="sm"
+        [options]="viewChoices()"
+        [value]="shownView()"
+        (change)="onShownView($event)"
+      ></esa-button-toggle>
+    </div>
+  }
   @if (current().sub; as sub) {
     <p class="panel__sub typography-body-sm">{{ sub }}</p>
+  }
+  @if (focusNote(); as note) {
+    <p class="panel__note typography-body-sm" role="status">{{ note }}</p>
   }
 
   @if (hasData()) {
@@ -87,7 +112,7 @@
         </div>
       }
       @default {
-        <div class="panel__loading" role="status">
+        <div class="panel__loading" [class.panel__loading--held]="viewChoices().length > 1" role="status">
           <span class="panel__spinner" aria-hidden="true"></span>
           <span class="typography-body-sm">Loading {{ current().title }}</span>
         </div>
@@ -97,15 +122,17 @@
 
   <div class="panel__foot">
     @if (hasData()) {
+      <!-- Chart or Table says what it is, so it carries no label above it; the group names it for a screen reader. -->
       <div class="panel__actions">
-        <esa-button-toggle
-          size="sm"
-          label="View"
-          [options]="viewOptions"
-          [value]="view()"
-          (change)="onView($event)"
-        ></esa-button-toggle>
-        <esa-button size="sm" variant="secondary" appearance="outline" (click)="downloadCsv()">
+        <div class="panel__as" role="group" [attr.aria-label]="'View ' + current().title + ' as'">
+          <esa-button-toggle
+            size="sm"
+            [options]="viewOptions"
+            [value]="view()"
+            (change)="onView($event)"
+          ></esa-button-toggle>
+        </div>
+        <esa-button class="panel__csv" size="sm" variant="ghost" (click)="downloadCsv()">
           Download CSV
         </esa-button>
       </div>

@@ -3,7 +3,8 @@
 // it is in.
 //
 //   app-band                a titled section of the page
-//   app-measurements-block  one chart panel per measure, paired by panelSpans
+//   app-measurements-block  one chart card per measure (or per set of views), paired by panelSpans
+//   app-page-legend         one legend for every chart of the page, when the program has one
 //   app-sites-block         the map and site list, for a program that has sites or areas
 //   app-per-year-block      the "sites monitored each year" chart, when it is configured
 //   app-embeds-block        pages hosted elsewhere, each in a frame, when the program has any
@@ -41,6 +42,7 @@ import { SitesPanel } from '../sites-panel/sites-panel';
 import { TileTracker } from '../summary-tiles/tile-tracker';
 import { PHONE_QUERY, TOUCH_QUERY, WIDE_SCREEN_QUERY, mediaSignal } from '../../lib/media';
 import { OutlineMark } from '../../shared/page-outline';
+import { PageLegend } from './page-legend';
 import { EMPTY_TEXT, ProgramData, SITES_PER_YEAR_KEY, measureKey } from './program-data';
 import { FOLD_PARTS_FROM, splitStory } from './program-text';
 
@@ -84,28 +86,37 @@ export class Band {
 @Component({
   selector: 'app-measurements-block',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ChartPanel, EsaCard, EsaEmptyState, OutlineMark],
+  imports: [ChartPanel, EsaCard, EsaEmptyState, OutlineMark, PageLegend],
   template: `
-    @if (data().measures.length > 0) {
-      <div class="measures">
-        @for (measure of data().measures; track $index) {
-          @if (measure.heading) {
-            <h4
-              class="measures__heading typography-label-md-strong"
-              [appOutline]="measure.heading"
-              [outlineLevel]="2"
-            >
-              {{ measure.heading }}
-            </h4>
-          }
-          <app-chart-panel
-            [class]="data().spans[$index]"
-            [measure]="measure"
-            [programName]="programName()"
-            (loaded)="tracker().chartLoaded($event)"
-            (settled)="tracker().chartSettled(key($index), $event)"
-          />
+    @if (data().cards.length > 0) {
+      <div class="measures-wrap">
+        @if (data().legend; as legend) {
+          <app-page-legend class="measures__legend" [config]="legend" [focus]="focus()" (pick)="focusChange.emit($event)" />
         }
+        <div class="measures">
+          @for (card of data().cards; track card.first) {
+            @let measure = data().measures[card.first];
+            @if (measure.heading) {
+              <h4
+                class="measures__heading typography-label-md-strong"
+                [appOutline]="measure.heading"
+                [outlineLevel]="2"
+              >
+                {{ measure.heading }}
+              </h4>
+            }
+            <app-chart-panel
+              [class]="data().spans[$index]"
+              [measure]="measure"
+              [views]="views()[$index]"
+              [legend]="data().legend"
+              [focus]="focus()"
+              [programName]="programName()"
+              (loaded)="tracker().chartLoaded($event)"
+              (settled)="tracker().chartSettled(key(card.first), $event)"
+            />
+          }
+        </div>
       </div>
     } @else {
       <esa-card>
@@ -125,6 +136,16 @@ export class MeasurementsBlock {
   readonly data = input.required<ProgramData>();
   readonly programName = input.required<string>();
   readonly tracker = input.required<TileTracker>();
+  /** The page legend item in focus, or null; every chart under the legend follows it. */
+  readonly focus = input<string | null>(null);
+  /** An item was picked on the legend: its name. */
+  readonly focusChange = output<string>();
+
+  /** The measures each card shows, by card; empty for a card of one measure. */
+  protected readonly views = computed(() => {
+    const { cards, measures } = this.data();
+    return cards.map((card) => (card.views.length > 1 ? card.views.map((index) => measures[index]) : []));
+  });
 
   protected readonly empty = EMPTY_TEXT.measurements;
   protected readonly key = measureKey;
@@ -170,6 +191,8 @@ export class MeasurementsBlock {
       <app-sites-panel
         [config]="map.config"
         [tall]="tall()"
+        [select]="first() ? select() : null"
+        (subjectChange)="first() && subjectChange.emit($event)"
         (loaded)="first() && tracker().sitesLoaded($event)"
         (settled)="first() && tracker().sitesSettled($event)"
       />
@@ -182,6 +205,10 @@ export class SitesBlock {
   readonly tracker = input.required<TileTracker>();
   /** A taller map, for the map template. */
   readonly tall = input(false, { transform: booleanAttribute });
+  /** The site the page has in focus, by its code or name, for the program's own map to select; null for none. */
+  readonly select = input<string | null>(null);
+  /** The program's own map opened a site's profile, or closed it (null). */
+  readonly subjectChange = output<{ code: string; name: string } | null>();
 
   /** Too narrow for the map names in a row. */
   protected readonly phone = mediaSignal(PHONE_QUERY);

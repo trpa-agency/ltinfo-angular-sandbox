@@ -682,7 +682,7 @@ test.describe('The three templates', () => {
     await expectPanelsSettled(page, charts, maps);
   });
 
-  test('program 67 uses the charts template: the charts lead, then the map', async ({ page }) => {
+  test('program 67 uses the charts template: its map leads, because its chart legend is tied to it', async ({ page }) => {
     test.setTimeout(PANEL_TIMEOUT_MS * 2);
     const { id, name, chartPanels: charts, sitesPanels: maps } = seed.pollutants;
     await openProgram(page, id, name);
@@ -692,21 +692,23 @@ test.describe('The three templates', () => {
     await expect(page.locator('app-map-template, app-content-template')).toHaveCount(0);
     await expect(layoutRadio(page, 'charts')).toHaveAttribute('aria-checked', 'true');
 
-    // Order: measurements, sites, about, photos. Two photos, so the second has a Photos section.
+    // Order: sites, measurements, about, photos. A charts page leads with its charts, but this
+    // one has a page legend of stations (pageLegend), so the map the legend is tied to comes
+    // first. Two photos, so the second has a Photos section.
     expect(
       await sections(page).evaluateAll((list) => list.map((el) => el.getAttribute('data-section'))),
-    ).toEqual(['measurements', 'sites', 'about', 'photos']);
+    ).toEqual(['sites', 'measurements', 'about', 'photos']);
 
-    // The lead: the measurement charts come first; the map and the per-year chart follow.
+    // The lead: the map. Every chart follows in Measurements, the per-year chart last.
     const lead = sections(page).first();
-    await expect(lead.locator('app-chart-panel')).toHaveCount(charts - 1);
-    await expect(sections(page).nth(1).locator('app-sites-panel')).toHaveCount(maps);
-    await expect(sections(page).nth(1).locator('app-chart-panel')).toHaveCount(1);
+    await expect(lead.locator('app-sites-panel')).toHaveCount(maps);
+    await expect(lead.locator('app-chart-panel')).toHaveCount(0);
+    await expect(sections(page).nth(1).locator('app-chart-panel')).toHaveCount(charts);
     const headerBox = (await header(page).boundingBox())!;
     const firstChartBox = (await chartPanels(page).first().boundingBox())!;
     const mapBox = (await sitesPanels(page).first().boundingBox())!;
-    expect(firstChartBox.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
-    expect(firstChartBox.y).toBeLessThan(mapBox.y);
+    expect(mapBox.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
+    expect(mapBox.y).toBeLessThan(firstChartBox.y);
 
     await expectPanelsSettled(page, charts, maps);
   });

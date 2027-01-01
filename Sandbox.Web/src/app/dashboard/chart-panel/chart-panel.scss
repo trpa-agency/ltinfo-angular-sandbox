@@ -17,6 +17,31 @@
   color: var(--color-content-default-secondary);
 }
 
+// Said when the page's focus is on a station this chart does not draw.
+.panel__note {
+  margin: calc(-1 * var(--spacing-200)) 0 var(--spacing-400);
+  color: var(--color-content-default-secondary);
+  font-style: italic;
+}
+
+// The Yearly or Daily toggle, in the card header.
+.panel__views {
+  display: flex;
+  align-items: center;
+}
+
+// On a phone it opens the card's body instead, on a row of its own.
+.panel__views--below {
+  margin-bottom: var(--spacing-300);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+// A card that changes view keeps its height while the other view's rows arrive.
+.panel__loading--held {
+  min-height: 22rem;
+}
+
 // The pick, above the chart it changes.
 .panel__tools {
   display: flex;
@@ -37,16 +62,16 @@
 .panel__foot {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-300) var(--spacing-400);
-  margin-top: var(--spacing-400);
+  gap: var(--spacing-200) var(--spacing-400);
+  margin-top: var(--spacing-300);
 }
 
 .panel__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--spacing-200);
 }
 

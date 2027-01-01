@@ -27,7 +27,7 @@ The database is the **SQL Server installed on this machine** (database `LTInfoSa
 powershell -File Build\Deploy.ps1
 ```
 
-It builds the database, builds the release images, starts the site, waits until it is healthy, and runs the 305 automated tests against it. About six minutes. The site is then at http://localhost:8080 and stays up, restarting with Docker.
+It builds the database, builds the release images, starts the site, waits until it is healthy, and runs the 340 automated tests against it. About six minutes. The site is then at http://localhost:8080 and stays up, restarting with Docker.
 
 The deploy puts the seed rows back first so the tests start from known data. Add `-KeepData` to leave your rows alone and skip the tests.
 
@@ -233,6 +233,16 @@ GitHub Pages serves files only, so the Pages copy has no API and no database. Th
 2. Build: `docker build --target pages-out --build-arg BASE_HREF=/<repo>/ --output dist/pages .` from `Sandbox.Web`. The base path is the repository name, because a project site lives at `https://<owner>.github.io/<repo>/`.
 3. Check it: `node Sandbox.Web/scripts/serve-pages.mjs`, then open http://127.0.0.1:4340/ltinfo-angular-sandbox/. It serves files the way Pages does, with no rewrites.
 4. Publish: push to a GitHub repository with Settings > Pages > Source set to GitHub Actions. `.github/workflows/pages.yml` builds and deploys on every push to `main`.
+
+### The passphrase gate
+
+The Pages copy is public and carries working notes, so every address of it asks for a shared passphrase first (since Dec. 31, 2026). It is the same setup as the apps in development at TRPA Tools (`assets/qa-gate.js` in `trpa-agency/tools`), in LT Info colors. The Docker app on localhost has no gate, so the tests do not meet it.
+
+- **How it works:** `scripts/build-pages.mjs` copies `scripts/pages-gate.js` into the build as `gate.js` and loads it first in `<head>` of `index.html`, before it makes the copies for each address, so deep links and `404.html` are covered too. The script hides the page behind a sign-in card, hashes the salt plus what was typed with SHA-256, and compares it with `HASH`. A match is kept in the browser (localStorage, `ltinfo-sandbox-gate`) for 30 days.
+- **The passphrase** is shared with reviewers directly and is not written in the repo. Only its hash is.
+- **To change it:** from `Sandbox.Web`, run `node scripts/gate-hash.mjs "new passphrase"` and paste the output into `HASH` in `scripts/pages-gate.js`. Everyone is asked again on their next visit.
+- **To lock a browser again:** `sandboxGate.lock()` in the console.
+- **It is not security.** The repo is public and the files are served whether or not the card is up. It keeps a draft out of casual view and nothing more, so the note above about staff names and working notes still holds.
 
 How it fits together: `angular.json` has a `pages` configuration that swaps `src/environments/environment.ts` for `environment.pages.ts` (which sets `staticApi`) and serves `static-api/` as `api/`. `SandboxApiService` then asks for `api/<route>.json` relative to the base path instead of `/api/<route>`. Pages has no SPA fallback, so `scripts/build-pages.mjs` writes a copy of `index.html` at every program and category address, plus `404.html` for anything else.
 
