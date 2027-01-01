@@ -55,11 +55,22 @@ test.describe('On this page, on a wide screen', () => {
     const section = page.locator('section[aria-labelledby="plan-timeline"]');
     await expect(section).toBeFocused();
     await expect(page).toHaveURL(/\/project-plan#section-timeline$/);
-    const navRow = (await page.locator('.app-nav').boundingBox())!;
+    // Where the section comes to rest: under the nav row, and close under it. Both are read
+    // afresh on each look, and the look waits for the page to settle, for two reasons seen in
+    // traces of this jump on Dec. 31, 2026. The nav row only reaches the top once the site header
+    // above it has scrolled away, so read once just after the click it is some 45 px too low.
+    // And when the page is still growing at the click, the section is put back without a smooth
+    // scroll, which for about a sixth of a second leaves it up to 240 px above the nav row.
+    const clearance = async (): Promise<number> => {
+      const navRow = (await page.locator('.app-nav').boundingBox())!;
+      return (await section.boundingBox())!.y - (navRow.y + navRow.height);
+    };
     await expect
-      .poll(async () => Math.abs((await section.boundingBox())!.y - (navRow.y + navRow.height)))
-      .toBeLessThan(40);
-    expect((await section.boundingBox())!.y).toBeGreaterThanOrEqual(navRow.y + navRow.height);
+      .poll(async () => {
+        const gap = await clearance();
+        return gap >= 0 && gap < 40;
+      })
+      .toBe(true);
   });
 });
 
