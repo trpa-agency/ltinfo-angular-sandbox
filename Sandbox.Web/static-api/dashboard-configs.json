@@ -5931,10 +5931,10 @@
     },
     {
      "title": "Mid-lake surface temperature",
-     "sub": "Daily mean surface temperature at mid-lake, degrees Fahrenheit, January 2024 to January 2025.",
+     "sub": "Seven-day average of the daily mean surface temperature at four mid-lake buoys, degrees Fahrenheit, since January 2024. A new day is added each morning. No readings are on file for Jan. 13 to Feb. 28, 2025.",
      "json": "data/climate/lake-temperature.json",
-     "sourceHref": "https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.b_Lake_Temp.html",
-     "sourceLabel": "Climate Resilience Dashboard",
+     "sourceHref": "https://tahoe.ucdavis.edu/lake-conditions",
+     "sourceLabel": "UC Davis Tahoe Environmental Research Center, mid-lake buoys",
      "x": "Date",
      "xType": "date",
      "xLabel": "Date",

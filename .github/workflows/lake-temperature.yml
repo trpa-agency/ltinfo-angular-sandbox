@@ -1,0 +1,62 @@
+# Adds yesterday's mid-lake surface temperature to the file the Lake Conditions page charts.
+#
+# tools/pull-lake-temperature.py asks the UC Davis TERC lake data service for the four mid-lake
+# buoys, one at a time, and appends the daily mean to
+# Sandbox.Web/public/data/climate/lake-temperature.json. The service keeps only the recent
+# record, so the file is the record: a day missed here may not be there to ask for later.
+#
+# A push made with the workflow's own token does not start other workflows, so when the file
+# changes this starts the Pages build itself.
+#
+# The run fails when the service does not answer, and GitHub emails whoever last edited this
+# file. One failed day is made up on the next run; the script asks from the last day on file.
+#
+# A schedule only runs from the default branch, and GitHub turns it off after 60 days with no
+# activity in the repository (Actions > Lake temperature > Enable workflow turns it back on).
+
+name: Lake temperature
+
+on:
+  schedule:
+    # 13:25 UTC, early morning at Tahoe: the UTC day before is over and its readings are in.
+    - cron: '25 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: lake-temperature
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ask TERC for the days since the last one on file
+        run: python3 -I -u tools/pull-lake-temperature.py
+      - name: Commit the file when it changed
+        id: commit
+        run: |
+          file=Sandbox.Web/public/data/climate/lake-temperature.json
+          if git diff --quiet -- "$file"; then
+            echo "No new days."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          through=$(python3 -I -c "import json,sys; print(max(r['Date'] for r in json.load(open(sys.argv[1], encoding='utf-8'))['rows'] if r.get('Daily mean') is not None))" "$file")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$file"
+          git commit -m "Lake temperature: daily buoy means through $through"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Start the Pages build
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
