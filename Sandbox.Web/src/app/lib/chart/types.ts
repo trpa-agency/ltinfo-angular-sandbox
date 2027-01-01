@@ -22,6 +22,11 @@ export interface ChartSeries {
   points: ChartPoint[];
   /** A fixed color for this series, as any CSS color or var() token; the theme's order otherwise. */
   color?: string;
+  /**
+   * The series' place on the page legend (lib/page-legend.ts), from 0: it takes the color, shape,
+   * and dash of that place in every chart of the page, not of its place in this chart.
+   */
+  slot?: number;
 }
 
 export interface ChartThreshold {
@@ -56,6 +61,8 @@ export interface ChartSpec {
    */
   gaps?: boolean;
   series: ChartSeries[];
+  /** false draws no legend: the page's own legend names the series (lib/page-legend.ts). */
+  legend?: boolean;
   /**
    * A population pyramid: some series are drawn as negative values, to the left of zero, and the
    * value axis and tooltips show every value as positive.

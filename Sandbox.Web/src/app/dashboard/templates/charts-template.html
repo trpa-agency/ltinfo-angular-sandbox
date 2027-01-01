@@ -13,13 +13,30 @@
   <app-filter-bar [filters]="data().filters" [chosen]="chosen()" (choose)="choose($event)" />
 }
 
+<!-- A page whose legend is tied to its map leads with the map: the reader picks a station there,
+     and every chart below brings it forward. -->
+@if (mapFirst()) {
+  <app-band lead data-section="sites" title="Sites">
+    <app-sites-block [data]="data()" [tracker]="tracker" [select]="focusSite()" (subjectChange)="onMapSubject($event)" />
+  </app-band>
+}
+
 <!-- The lead: the measurement charts, straight under the header. -->
-<app-band lead data-section="measurements" title="Measurements">
+<app-band [lead]="!mapFirst()" data-section="measurements" title="Measurements">
   <app-measurements-block
     [data]="data()"
     [programName]="program().MonitoringProgramName"
     [tracker]="tracker"
+    [focus]="focus()"
+    (focusChange)="onFocus($event)"
   />
+  @if (mapFirst()) {
+    <app-per-year-block
+      [data]="data()"
+      [programName]="program().MonitoringProgramName"
+      [tracker]="tracker"
+    />
+  }
 </app-band>
 
 <!-- Pages hosted elsewhere, each in a frame; only for a program that has any. -->
@@ -30,9 +47,9 @@
 }
 
 <!-- Only for a program with sites or areas to map: one with none has no Sites section. -->
-@if (data().sites) {
+@if (data().sites && !mapFirst()) {
   <app-band data-section="sites" title="Sites">
-    <app-sites-block [data]="data()" [tracker]="tracker" />
+    <app-sites-block [data]="data()" [tracker]="tracker" [select]="focusSite()" (subjectChange)="onMapSubject($event)" />
     <app-per-year-block
       [data]="data()"
       [programName]="program().MonitoringProgramName"

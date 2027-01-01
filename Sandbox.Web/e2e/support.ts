@@ -60,9 +60,39 @@ export const seed = {
     isFeatured: true,
     template: 'charts',
     photos: 2,
-    /** Twelve measures, plus the stations-monitored-each-year chart. */
-    chartPanels: 13,
+    /** Twelve measures in the settings. */
+    measures: 12,
+    /**
+     * Seven chart cards: one for each of the five pollutants with yearly and daily records (the
+     * two share a card, behind a toggle), the emissions chart, and the stations-monitored-each-year
+     * chart.
+     */
+    chartPanels: 7,
     sitesPanels: 1,
+    /** The views each pollutant's card offers, by the card's title, in the order of its toggle. */
+    views: {
+      'Nitrogen dioxide at Stateline': ['Yearly average', 'Yearly peak', 'Daily'],
+      'Ozone by station': ['Yearly', 'Daily'],
+      'Fine particulate matter by station': ['Yearly', 'Daily'],
+      'Particulate matter by station': ['Yearly', 'Daily'],
+      'Carbon monoxide by station': ['Yearly', 'Daily'],
+    },
+    /**
+     * The page legend: the six stations on the map, then the eight the yearly table still holds
+     * a record for. Each has one color in every chart of the page.
+     */
+    stations: ['Stateline', 'South Lake Tahoe', 'Tahoe City', 'Incline Village', 'DL Bliss State Park', 'Lake Tahoe Community College'],
+    pastStations: 8,
+    /**
+     * A station with a record in both ozone charts, the readings its profile shows, and the one
+     * pollutant card it has no record in.
+     */
+    station: {
+      name: 'Tahoe City',
+      code: 'TC',
+      readings: ['Ozone', 'PM2.5', 'Carbon monoxide'],
+      missingFrom: 'Particulate matter by station',
+    },
     /** A word only this program's name holds, for the search tests. */
     search: 'criteria',
     /** Another program of the same category, for the tests that move between them. */
@@ -81,17 +111,17 @@ export const seed = {
       'Oxides of nitrogen (NOX)',
     ],
     /** The first chart, which the header's headline tile and the home page tile read. */
-    leadChart: 'Annual average nitrogen dioxide',
+    leadChart: 'Nitrogen dioxide at Stateline',
     headlineLabel: 'NO2 (ppb)',
     /**
-     * The daily charts that offer a statistic, with the choices as the page names them. The
+     * The cards whose Daily view offers a statistic, with the choices as the page names them. The
      * source table files each under several spellings, which the `merge` setting reads as one.
      */
     dailyChoices: {
-      'Daily ozone by station': ['1-hour maximum', '8-hour maximum'],
-      'Daily fine particulate matter by station': ['24-hour average', '24-hour maximum'],
-      'Daily particulate matter by station': ['24-hour average', '24-hour maximum'],
-      'Daily carbon monoxide by station': ['1-hour maximum', '8-hour maximum'],
+      'Ozone by station': ['1-hour maximum', '8-hour maximum'],
+      'Fine particulate matter by station': ['24-hour average', '24-hour maximum'],
+      'Particulate matter by station': ['24-hour average', '24-hour maximum'],
+      'Carbon monoxide by station': ['1-hour maximum', '8-hour maximum'],
     },
     oldIds: [41, 46, 45, 26, 73, 42],
   },
@@ -469,7 +499,11 @@ interface ConsoleFixtures {
    * it off to check what the public sees.
    */
   staff: boolean;
-  /** Console errors a test expects. Anything else fails the test. */
+  /**
+   * Console errors a test expects. Anything else fails the test. In test.use, give one pattern
+   * (join alternatives with |): Playwright reads a two-item array whose second item is an object
+   * as a value and its options, so two patterns would arrive here as one, and not as a list.
+   */
   allowedConsoleErrors: RegExp[];
   /** Every console error and uncaught exception the page has raised so far. */
   consoleErrors: string[];

@@ -58,6 +58,32 @@
   grid-column: span 12;
 }
 
+// ---- app-page-legend ----
+// The chart grid under a page legend. The legend stays in view under the nav row while its
+// charts scroll, and leaves with the last of them.
+.measures-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-400);
+  min-width: 0;
+}
+
+.measures__legend {
+  position: sticky;
+  top: var(--app-nav-height, 3rem);
+  z-index: 5;
+  // It covers the charts that pass under it: the page's own surface, out to the card gutters.
+  margin: 0 calc(-1 * var(--spacing-200));
+  padding: var(--spacing-200);
+  background: var(--color-background-default, #fff);
+  border-bottom: 1px solid var(--color-border-default-subtle);
+}
+
+// A chart group jumped to lands below the nav row and the legend.
+.measures-wrap .measures__heading {
+  scroll-margin-top: calc(var(--app-nav-height, 3rem) + var(--page-legend-height, 0px) + var(--spacing-300));
+}
+
 // A heading that starts a group of charts (Measure.heading): a full row above its first chart.
 .measures > .measures__heading {
   margin: var(--spacing-300) 0 0;

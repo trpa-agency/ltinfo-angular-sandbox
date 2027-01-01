@@ -172,7 +172,9 @@ def demographics():
 
 def climate():
     """The Climate Resilience Dashboard charts whose numbers no map service table publishes: lake
-    level, mid-lake surface temperature, the PurpleAir air quality index, and snow and rain shares."""
+    level, the PurpleAir air quality index, and snow and rain shares. Mid-lake surface temperature
+    started here too (its values through Jan. 12, 2025 are that chart's), but its file is now kept
+    by tools/pull-lake-temperature.py, which adds a day at a time, so it is not written here."""
     os.makedirs(CLIMATE, exist_ok=True)
     put = lambda name, title, file, rows, note=None: write(name, title, CRD + file, rows, note, CLIMATE)
     day = lambda x: str(x)[:10]
@@ -181,10 +183,6 @@ def climate():
     rows = [{"Date": day(x), "Water level": r(y), "Legal high water": h, "Natural rim": n}
             for x, y, h, n in zip(level["x"], level["y"], high["y"], rim["y"]) if y is not None]
     put("lake-level", "Lake Tahoe water level, weekly mean, feet above sea level", "1.3.a_Lake_Level.html", rows)
-
-    temp = traces(CRD + "1.3.b_Lake_Temp.html")[0]
-    rows = [{"Date": day(x), "Temperature": r(y, 1)} for x, y in zip(temp["x"], temp["y"]) if y is not None]
-    put("lake-temperature", "Lake Tahoe mid-lake surface temperature, daily, degrees Fahrenheit", "1.3.b_Lake_Temp.html", rows)
 
     aqi = traces(CRD + "1.2.a_Purple_Air_v2.html")[0]
     rows = [{"Date": day(x), "Air quality index": r(y, 1)} for x, y in zip(aqi["x"], aqi["y"]) if y is not None]

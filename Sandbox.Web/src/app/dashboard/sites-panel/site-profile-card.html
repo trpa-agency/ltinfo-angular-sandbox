@@ -327,6 +327,41 @@
       </section>
     }
 
+    <!-- Criteria Pollutants: the station's latest value of each pollutant against its standard.
+         Each name jumps to that pollutant's charts, where this station is the one highlighted. -->
+    @if (readingsTitle() && (readingRows().length || readingsLoading())) {
+      <section class="profile__section" [attr.aria-labelledby]="headingId + '-readings'" [attr.aria-busy]="readingsLoading()">
+        <h5 class="profile__section-title typography-label-sm-strong" [id]="headingId + '-readings'">{{ readingsTitle() }}</h5>
+        @if (readingsLoading()) {
+          <p class="profile__note typography-body-sm" role="status">Loading readings</p>
+        }
+        <ul class="profile__readings typography-body-sm">
+          @for (reading of readingRows(); track reading.label) {
+            <li class="profile__reading" [attr.data-over]="reading.over">
+              <span class="profile__reading-name">
+                @if (reading.canJump) {
+                  <button type="button" class="profile__jump" (click)="jumpTo(reading.jump)">
+                    {{ reading.label }}<span class="visually-hidden">: go to its charts</span>
+                  </button>
+                } @else {
+                  {{ reading.label }}
+                }
+                @if (reading.note) {
+                  <span class="profile__reading-note">{{ reading.note }}</span>
+                }
+              </span>
+              <span class="profile__reading-value">
+                <strong>{{ reading.value }}</strong> in {{ reading.year }}
+              </span>
+              @if (reading.against) {
+                <span class="profile__reading-against" [class.is-over]="reading.over">{{ reading.against }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
     @if (latest().length) {
       <section class="profile__section" [attr.aria-labelledby]="headingId + '-section'">
         <h5 class="profile__section-title typography-label-sm-strong" [id]="headingId + '-section'">{{ latestTitle() }}</h5>

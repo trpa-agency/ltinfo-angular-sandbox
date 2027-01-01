@@ -70,6 +70,11 @@ export interface ProfileJoin {
   to: string;
   /** "prefix" when the record field starts with the value and a space (LTIMP SiteName "10336698 THIRD CK"). */
   match?: 'equal' | 'prefix';
+  /**
+   * What the record layer calls a site when it is not what the map calls it, by the site's own
+   * value: { "STL": "Stateline TRPA" }. A site not listed is looked for by its own value.
+   */
+  values?: Record<string, string>;
 }
 
 /** One yearly record of a site: where it lives and how to read and describe it. */
@@ -173,7 +178,54 @@ export interface YearCardsSection {
   scores?: { label: string; field: string; decimals?: number }[];
 }
 
-export type ProfileSection = IndicatorsSection | StatusStripSection | LatestSection | YearCardsSection;
+/** One line of a Readings section: one thing the site measures, found by a value of the section's `by` field. */
+export interface ReadingConfig {
+  /** What the reading is: "Ozone". */
+  label: string;
+  /** The statistic, said small beside the label: "highest 1-hour", "annual average". */
+  note?: string;
+  /** The value of the section's `by` field that marks this reading's rows: "O3 - HIGH 1 HR". */
+  is: string;
+  unit?: string;
+  decimals?: number;
+  /** A fixed standard, for a reading whose rows carry none. */
+  standardValue?: number;
+  /**
+   * For a record kept in two units: a value (or a standard) below `below` is multiplied by `by`.
+   * The yearly ozone record is in parts per million through 2023 and in parts per billion after,
+   * so { below: 1, by: 1000 } reads all of it as parts per billion.
+   */
+  rescale?: { below: number; by: number };
+  /** The heading of the chart group on the page that shows this reading's record; the line links to it. */
+  jump?: string;
+}
+
+/**
+ * Criteria Pollutants: the latest value of each thing a station measures, each against its
+ * standard, from one table that holds them all as rows (one row per statistic, station, and
+ * year). One request for the station; each line is the latest year that has a value.
+ */
+export interface ReadingsSection {
+  type: 'readings';
+  title: string;
+  layer: number;
+  /** The map service the layer is in; LTInfo_Monitoring when omitted. */
+  service?: string;
+  /** How the station finds its rows: { from: "code", to: "Site", values: { ... } }. */
+  join: ProfileJoin;
+  /** The field that names what a row measures ("Indicator"). */
+  by: string;
+  year: string;
+  value: string;
+  /**
+   * A field that carries the standard on each row ("Threshold_Value"). A reading is set against
+   * the standard of its most recent row that has one.
+   */
+  standard?: string;
+  rows: ReadingConfig[];
+}
+
+export type ProfileSection = IndicatorsSection | StatusStripSection | LatestSection | YearCardsSection | ReadingsSection;
 
 /** DashboardConfig.siteProfile: everything per program that the site profile reads. */
 export interface SiteProfileConfig {
@@ -453,6 +505,13 @@ export function joinValue(from: string, subject: ProfileSubject): unknown {
   return subject.props[from];
 }
 
+/** What the record layer calls the subject: the join's own name for it when it lists one, else the site's value. */
+export function joinTarget(join: ProfileJoin, subject: ProfileSubject): unknown {
+  const value = joinValue(join.from, subject);
+  if (isBlank(value)) return value;
+  return join.values?.[String(value).trim()] ?? value;
+}
+
 function andWhere(base: string, clause: string): string {
   const trimmed = base.trim();
   return trimmed ? `(${trimmed}) AND (${clause})` : clause;
@@ -461,8 +520,8 @@ function andWhere(base: string, clause: string): string {
 /** The where clause for one site's rows, or null when the subject lacks the value the join needs. */
 export function subjectWhere(record: ResolvedRecord, subject: ProfileSubject): string | null {
   if (record.keyBy.kind === 'join') {
-    const { from, to, match } = record.keyBy.join;
-    const value = joinValue(from, subject);
+    const { to, match } = record.keyBy.join;
+    const value = joinTarget(record.keyBy.join, subject);
     if (isBlank(value)) return null;
     if (match === 'prefix') {
       const pattern = `${String(value).trim()} %`.replace(/'/g, "''");
@@ -1328,6 +1387,87 @@ export function latestSample(result: RecordResult): [string, string, string] | n
   const value = numberOf(row[result.record.value]);
   if (value == null) return null;
   return [result.record.short || result.record.label, withUnit(value, result.record.unit, result.record.decimals), formatDay(row[result.record.year])];
+}
+
+/* ---------- The Readings section ---------- */
+
+/** One line of a Readings section, ready to show. */
+export interface Reading {
+  label: string;
+  note: string;
+  /** The value with its unit: "4.8 µg/m³". */
+  value: string;
+  year: number;
+  /** "Below the standard of 9 µg/m³", or empty when the reading has no standard. */
+  against: string;
+  /** Above the standard, or null when there is none to be above. */
+  over: boolean | null;
+  /** The heading of the chart group to jump to, or null. */
+  jump: string | null;
+}
+
+/** The where clause for the station's readings, or null when the subject lacks the value the join needs. */
+export function readingsWhere(section: ReadingsSection, subject: ProfileSubject): string | null {
+  const value = joinTarget(section.join, subject);
+  if (isBlank(value)) return null;
+  const site = `${section.join.to} = ${sqlLiteral(typeof value === 'number' ? value : String(value).trim())}`;
+  const kinds = section.rows.map((row) => sqlLiteral(row.is)).join(', ');
+  return andWhere(site, `${section.by} IN (${kinds})`);
+}
+
+/** One request: the station's rows for the readings listed, oldest first. */
+export function readingsParams(section: ReadingsSection, where: string): QueryParams {
+  const fields = [section.by, section.year, section.value, section.standard].filter((f): f is string => !!f);
+  return { where, outFields: fields.join(','), orderByFields: section.year, returnGeometry: false };
+}
+
+/** Each reading's latest year that has a value, in the order the settings list them; one with no value is left out. */
+export function readings(section: ReadingsSection, rows: Row[]): Reading[] {
+  const out: Reading[] = [];
+  for (const cfg of section.rows) {
+    let latest: Row | null = null;
+    let latestYear = -Infinity;
+    // The standard of the latest row, or of the most recent row of this reading that carries one:
+    // the newest rows of a table often arrive without it.
+    let onRows: number | null = null;
+    let onRowsYear = -Infinity;
+    for (const row of rows) {
+      if (text(row[section.by]) !== cfg.is) continue;
+      const year = numberOf(row[section.year]);
+      if (year == null) continue;
+      const held = section.standard ? numberOf(row[section.standard]) : null;
+      if (held != null && year >= onRowsYear) {
+        onRows = held;
+        onRowsYear = year;
+      }
+      if (numberOf(row[section.value]) == null || year < latestYear) continue;
+      latest = row;
+      latestYear = year;
+    }
+    if (!latest) continue;
+    const scaled = (n: number): number => (cfg.rescale && Math.abs(n) < cfg.rescale.below ? n * cfg.rescale.by : n);
+    const value = scaled(numberOf(latest[section.value]) as number);
+    const standard = onRows ?? cfg.standardValue ?? null;
+    const limit = standard == null ? null : scaled(standard);
+    const place = limit == null ? '' : value > limit ? 'Above' : value < limit ? 'Below' : 'At';
+    out.push({
+      label: cfg.label,
+      note: cfg.note ?? '',
+      value: withUnit(value, cfg.unit, cfg.decimals),
+      year: latestYear,
+      against: limit == null ? '' : `${place} the standard of ${withUnit(limit, cfg.unit, cfg.decimals)}`,
+      over: limit == null ? null : value > limit,
+      jump: cfg.jump ?? null,
+    });
+  }
+  return out;
+}
+
+/** The station's readings from the map service: one request. Null when the section cannot find the station. */
+export async function loadReadings(fetchFn: FetchLike, section: ReadingsSection, subject: ProfileSubject): Promise<Reading[] | null> {
+  const where = readingsWhere(section, subject);
+  if (where == null) return null;
+  return readings(section, await fetchRows(fetchFn, section.layer, readingsParams(section, where), 2000, section.service ?? SERVICE));
 }
 
 /** The color used for a site with no status color. */

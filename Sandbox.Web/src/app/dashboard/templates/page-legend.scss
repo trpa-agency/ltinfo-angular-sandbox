@@ -1,0 +1,126 @@
+// The page legend (page-legend.ts): one row of stations for every chart of the page.
+// Where it sits, and that it stays in view, is the chart block's business (blocks.scss).
+
+:host {
+  display: block;
+}
+
+// One flow: the current stations, the past ones, then the line that says what a pick does.
+// The groups and their lists lay out as part of that flow, so a wide window needs few rows.
+.plegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.plegend__group,
+.plegend__items,
+.plegend__items > li {
+  display: contents;
+}
+
+.plegend__label {
+  margin-right: var(--spacing-100);
+  color: var(--color-content-default-secondary);
+  white-space: nowrap;
+}
+
+.plegend__group + .plegend__group .plegend__label {
+  margin-left: var(--spacing-300);
+}
+
+.plegend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  min-height: 1.5rem;
+  padding: 0 var(--spacing-200);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-background-elevation-raised, #fff);
+  color: var(--color-content-default);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.plegend__item:hover {
+  border-color: var(--color-content-default-secondary);
+}
+
+.plegend__item[aria-pressed='true'] {
+  border-color: var(--color-content-default);
+  box-shadow: inset 0 0 0 1px var(--color-content-default);
+  font-weight: 500;
+}
+
+// Another item is in focus: this one steps back, as its line does in the charts. The name
+// keeps its contrast; only the mark fades.
+.plegend__item.is-faded .plegend__mark {
+  opacity: 0.35;
+}
+
+.plegend__mark {
+  flex: none;
+}
+
+.plegend__hint {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--color-content-default-secondary);
+}
+
+.plegend__clear {
+  margin-left: var(--spacing-100);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-content-link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+// A finger needs more to hit; a phone shows each group as one row that scrolls sideways, so the
+// legend does not take the screen from the chart under it.
+@media (pointer: coarse) {
+  .plegend__item {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .plegend__group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-100);
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .plegend__group + .plegend__group .plegend__label {
+    margin-left: 0;
+  }
+
+  .plegend__items {
+    display: flex;
+    gap: var(--spacing-100);
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 var(--spacing-050);
+    overflow-x: auto;
+    list-style: none;
+  }
+
+  .plegend__items > li {
+    display: block;
+    flex: none;
+  }
+
+  // The short form of the hint: the legend stays in view, so it takes as little of a phone as it can.
+  .plegend__more {
+    display: none;
+  }
+}

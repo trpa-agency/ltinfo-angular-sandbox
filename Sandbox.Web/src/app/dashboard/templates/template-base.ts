@@ -1,9 +1,10 @@
-import { Directive, computed, inject, input, signal } from '@angular/core';
+import { Directive, computed, inject, input, linkedSignal, signal } from '@angular/core';
 
 import type { DashboardConfig, MonitoringProgramDetail } from '../../api/models';
 import { SavedHeadlinesStore } from '../summary-tiles/saved-headlines';
 import { TileTracker } from '../summary-tiles/tile-tracker';
 import type { FilterState } from '../../lib/page-filters';
+import { focusForSite, siteForFocus } from '../../lib/page-legend';
 import { ProgramData, programData } from './program-data';
 import { leadParagraph, paragraphs } from './program-text';
 
@@ -43,6 +44,33 @@ export abstract class TemplateBase {
     delete next[change.field];
     if (change.label) next[change.field] = change.label;
     this.chosen.set(next);
+  }
+
+  /**
+   * The page legend item in focus (a station), or null: its line stays in every chart and the
+   * others fade, and its site is the one selected on the map. One choice for the page, made on the
+   * map, in the site list, or on the legend. It starts empty again on another program.
+   */
+  protected readonly focus = linkedSignal<string, string | null>({ source: this.name, computation: () => null });
+
+  /** The map site of the item in focus, for the map to select; null when the item is not on the map. */
+  protected readonly focusSite = computed(() => siteForFocus(this.data().legend, this.focus()));
+
+  /** A pick on the legend: the item comes into focus, and a second pick of it lets go. */
+  protected onFocus(name: string | null): void {
+    this.focus.set(name && name !== this.focus() ? name : null);
+  }
+
+  /**
+   * The map's profile opened on a site, or closed. A site on the legend comes into focus. A
+   * closed profile lets go of a focus that came from the map, and leaves one that did not (a
+   * past station, which the map does not draw).
+   */
+  protected onMapSubject(site: { code: string; name: string } | null): void {
+    const legend = this.data().legend;
+    if (!legend) return;
+    if (site) this.focus.set(focusForSite(legend, site));
+    else if (siteForFocus(legend, this.focus()) != null) this.focus.set(null);
   }
 
   /** Folds the panel outputs into the summary tiles; the first measure gives the headline. */

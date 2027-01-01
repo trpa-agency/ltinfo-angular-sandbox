@@ -48,6 +48,7 @@ import {
   plural,
   siteGroups,
   siteListItems,
+  siteOwnColor,
   siteStatus,
   sitesCsv,
   sitesLayerSpec,
@@ -152,6 +153,16 @@ export class SitesPanel {
   readonly loaded = output<SitesSummary>();
   /** Fires when the panel reaches ready, empty, or error. */
   readonly settled = output<PanelState>();
+  /**
+   * A site the page wants selected, by its code or its name (a pick on the page legend), or null
+   * for none. The map flies to it and its profile opens, without taking focus. Going back to null
+   * closes the profile that this opened, and leaves one the reader opened on another site.
+   */
+  readonly select = input<string | null>(null);
+  /** The profile opened on a site or area (its code and name), or closed (null). */
+  readonly subjectChange = output<{ code: string; name: string } | null>();
+  /** The last value of select that was acted on. */
+  private selected: string | null = null;
 
   protected readonly title = computed(() => sitesPanelTitle(this.config()));
   protected readonly unit = computed(() => sitesPanelUnit(this.config()));
@@ -282,6 +293,19 @@ export class SitesPanel {
       this.placement();
       untracked(() => this.placeCard());
     });
+    // The page hears which site's profile is open, so the charts can follow the map.
+    effect(() => {
+      const subject = this.subject();
+      untracked(() => this.subjectChange.emit(subject ? { code: subject.code, name: subject.name } : null));
+    });
+    // The map follows the page: a site picked on the page legend is selected here once the sites are in.
+    effect(() => {
+      const want = this.select();
+      const ready = this.state() === 'ready';
+      untracked(() => {
+        if (ready) this.applySelect(want);
+      });
+    });
     inject(DestroyRef).onDestroy(() => {
       observer?.disconnect();
       this.run++;
@@ -304,6 +328,24 @@ export class SitesPanel {
     this.openProfile(key, 'map');
   }
 
+  private applySelect(want: string | null): void {
+    const before = this.selected;
+    this.selected = want;
+    const open = this.subject();
+    const isOpen = (value: string | null): boolean => !!value && !!open && (open.code === value || open.name === value);
+    if (!want) {
+      if (isOpen(before)) this.endProfile(false);
+      return;
+    }
+    if (isOpen(want)) return;
+    for (const site of this.sitesByKey.values()) {
+      if (site.code === want || site.name === want) {
+        this.openProfile(site.key, 'page');
+        return;
+      }
+    }
+  }
+
   /** The map reports a closed card; the profile no longer floats, so there is nothing to do. */
   protected onCardClosed(): void {}
 
@@ -322,19 +364,20 @@ export class SitesPanel {
     if (site) {
       // A site of a second set is called what its own layer calls it: a camera, not a station.
       const unit = (site.source == null ? undefined : cfg.moreSites?.[site.source]?.unit) || this.unit();
-      return siteSubject(site, this.siteColors[siteStatus(site)] || INACTIVE_COLOR, unit);
+      const color = siteOwnColor(site, this.config().siteColors) || this.siteColors[siteStatus(site)] || INACTIVE_COLOR;
+      return siteSubject(site, color, unit);
     }
     const feature = this.areasByKey.get(key);
     if (feature && cfg.mapLayer) return areaSubject(cfg.mapLayer, feature, key, cfg.color);
     return null;
   }
 
-  private openProfile(key: string, from: 'list' | 'map'): void {
+  private openProfile(key: string, from: 'list' | 'map' | 'page'): void {
     const subject = this.subjectFor(key);
     this.selectedKey.set(key);
     const map = this.map();
     if (!subject) {
-      map?.focusFeature(key);
+      map?.focusFeature(key, null, undefined, from !== 'page');
       return;
     }
     const active = document.activeElement;
@@ -342,8 +385,10 @@ export class SitesPanel {
       from === 'list' && active instanceof HTMLElement
         ? active
         : this.mapColumn().nativeElement.querySelector<HTMLElement>('.leaflet-container');
-    // From the list the map flies to the site; from the map it is already in view and marked.
-    if (from === 'list') map?.focusFeature(key);
+    // From the list or the page the map flies to the site; from the map it is already in view and marked.
+    // A pick on the page legend is made down among the charts: the page stays where it is.
+    if (from !== 'map') map?.focusFeature(key, null, undefined, from === 'list');
+    if (from === 'page') this.list()?.reveal(key);
     this.subjectMore.set(this.sitesByKey.get(key)?.source ?? null);
     this.subject.set(subject);
     this.placeCard();
@@ -352,8 +397,9 @@ export class SitesPanel {
         const docked = this.placement() === 'dock';
         // Opened from the list (a keyboard path), focus follows the profile. Opened by a click on
         // the map, focus stays put; a docked profile scrolls into view instead.
+        // Opened from the page legend, the reader is looking at the charts: nothing moves.
         if (from === 'list') this.profileCard()?.focus(docked);
-        else if (docked) this.card().nativeElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        else if (from === 'map' && docked) this.card().nativeElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         this.rail()?.nativeElement.scrollTo({ top: 0 });
       },
       { injector: this.injector },
@@ -571,8 +617,8 @@ export class SitesPanel {
     const order = Object.keys(colors);
     this.siteColors = colors;
     for (const site of sites) this.sitesByKey.set(site.key, site);
-    this.layers.set({ program: sitesLayerSpec(fields, sites, colors, cfg.program), overlays });
-    this.items.set(siteListItems(sites, colors));
+    this.layers.set({ program: sitesLayerSpec(fields, sites, colors, cfg.program, undefined, cfg.siteColors), overlays });
+    this.items.set(siteListItems(sites, colors, undefined, cfg.siteColors));
     this.groups.set(siteGroups(sites, order));
     this.csv = () => ({ fileName: `${slugify(cfg.program)}-sites.csv`, text: sitesCsv(sites, order) });
     this.loaded.emit(sitesSummary(cfg, sites));

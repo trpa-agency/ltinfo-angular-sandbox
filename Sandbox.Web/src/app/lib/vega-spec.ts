@@ -79,6 +79,15 @@ export const LINE_DASHES: readonly (readonly number[])[] = [
 /** A line series draws its points only up to this many values, as the SVG chart did. */
 export const MAX_POINTS_PER_SERIES = 40;
 
+/**
+ * The name of the parameter that holds the series in focus: '' for none. A chart of several
+ * series fades every other one; the panel sets it on the drawn view, so a change of focus does
+ * not draw the chart again.
+ */
+export const FOCUS_PARAM = 'focus';
+/** How much of a series shows while another one is in focus. */
+export const FADED_OPACITY = 0.14;
+
 /** In the "wide" dataset: the field with the display text of the x value. */
 export const TOOLTIP_LABEL_FIELD = 'label';
 /** In the "wide" dataset: the field with the formatted value of series i (0-based). */
@@ -308,7 +317,13 @@ export function vegaLiteSpec(spec: ChartSpec, theme: VegaTheme, options: VegaSpe
     [xTitle],
   );
   const multi = names.length > 1;
-  const styles = names.map((_, i) => seriesStyle(i, theme, spec.series[i]?.color));
+  // A series with a place on the page legend takes that place's style, whatever its place here.
+  const styles = names.map((_, i) => seriesStyle(spec.series[i]?.slot ?? i, theme, spec.series[i]?.color));
+  // The series in focus stays; the others fade. Nothing fades while the focus is empty.
+  const focusOpacity: Json | null =
+    names.length > 1
+      ? { condition: { test: `${FOCUS_PARAM} === '' || datum.s === ${FOCUS_PARAM}`, value: 1 }, value: FADED_OPACITY }
+      : null;
 
   // Positions along the category axis, and what each is called. A bar chart has no empty
   // stretch of axis to show a gap in, so each gap gets one placeholder band of its own.
@@ -412,7 +427,7 @@ export function vegaLiteSpec(spec: ChartSpec, theme: VegaTheme, options: VegaSpe
 
   // Scales shared by every layer.
   const colorScale = { domain: names, range: styles.map((s) => s.color) };
-  const seriesLegend = multi ? legend(names, plotWidth, theme, !isBar) : null;
+  const seriesLegend = multi && spec.legend !== false ? legend(names, plotWidth, theme, !isBar) : null;
   const color: Json = multi
     ? { field: 's', type: 'nominal', scale: colorScale, legend: seriesLegend }
     : { value: styles[0]?.color ?? DEFAULT_VEGA_THEME.seriesColors[0] };
@@ -511,6 +526,7 @@ export function vegaLiteSpec(spec: ChartSpec, theme: VegaTheme, options: VegaSpe
     const grouped = multi && !stacked;
     const inner = 0.08;
     const encoding: Json = { [catChannel]: category, [valChannel]: value, color };
+    if (focusOpacity) encoding['opacity'] = focusOpacity;
     if (grouped) {
       // A group fills 76 percent of its band; the rest is the gap between groups.
       encoding[offsetChannel] = {
@@ -546,6 +562,7 @@ export function vegaLiteSpec(spec: ChartSpec, theme: VegaTheme, options: VegaSpe
     }
   } else {
     const line: Json = { [catChannel]: category, [valChannel]: value, color };
+    if (focusOpacity) line['opacity'] = focusOpacity;
     if (multi && !dense) {
       // The legend shows each series as its colored shape; the dash is read on the line itself.
       // Keyed on the series order, not its name, so this scale stays out of the shared legend.
@@ -562,6 +579,7 @@ export function vegaLiteSpec(spec: ChartSpec, theme: VegaTheme, options: VegaSpe
     });
     if (!dense || multi) {
       const point: Json = { [catChannel]: category, [valChannel]: value, color };
+      if (focusOpacity) point['opacity'] = focusOpacity;
       if (multi) {
         point['shape'] = {
           field: 's',
@@ -572,7 +590,7 @@ export function vegaLiteSpec(spec: ChartSpec, theme: VegaTheme, options: VegaSpe
       }
       layers.push({
         ...(dense ? { transform: [{ filter: 'datum.m === 1' }] } : {}),
-        mark: { type: 'point', filled: true, opacity: 1, size: dense ? 64 : 46, stroke: theme.surfaceColor, strokeWidth: 1 },
+        mark: { type: 'point', filled: true, ...(focusOpacity ? {} : { opacity: 1 }), size: dense ? 64 : 46, stroke: theme.surfaceColor, strokeWidth: 1 },
         encoding: point,
       });
     }
@@ -659,6 +677,7 @@ export function vegaLiteSpec(spec: ChartSpec, theme: VegaTheme, options: VegaSpe
     autosize: { type: 'fit-x', contains: 'padding' },
     padding: { left: 0, right: 4, top: 6, bottom: 0 },
     background: 'transparent',
+    ...(focusOpacity ? { params: [{ name: FOCUS_PARAM, value: '' }] } : {}),
     datasets: { long, wide },
     data: { name: 'long' },
     layer: layers,

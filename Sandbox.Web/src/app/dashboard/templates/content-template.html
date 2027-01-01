@@ -42,6 +42,8 @@
         [data]="data()"
         [programName]="program().MonitoringProgramName"
         [tracker]="tracker"
+        [focus]="focus()"
+        (focusChange)="onFocus($event)"
       />
     }
     @if (data().perYear) {
@@ -62,6 +64,6 @@
 
 @if (data().sites) {
   <app-band data-section="sites" title="Sites">
-    <app-sites-block [data]="data()" [tracker]="tracker" />
+    <app-sites-block [data]="data()" [tracker]="tracker" [select]="focusSite()" (subjectChange)="onMapSubject($event)" />
   </app-band>
 }

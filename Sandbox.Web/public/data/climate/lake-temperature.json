@@ -1,6 +1,7 @@
 {
- "title": "Lake Tahoe mid-lake surface temperature, daily, degrees Fahrenheit",
- "source": "https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.b_Lake_Temp.html",
+ "title": "Lake Tahoe mid-lake surface temperature, seven-day average of the daily mean, degrees Fahrenheit",
+ "source": "https://tahoe.ucdavis.edu/lake-conditions",
+ "note": "Rows with a Daily mean are read from the UC Davis TERC mid-lake buoys (tb1 to tb4, 0.5 m depth) by tools/pull-lake-temperature.py: Daily mean is the mean of the buoys over the UTC day, Buoys is how many reported, and Temperature is the mean of the daily means in the seven days ending on that date. Rows without one are the seven-day averages of the Climate Resilience Dashboard chart (https://trpa-agency.github.io/ClimateResilienceDashboard/html/1.3.b_Lake_Temp.html), made the same way.",
  "rows": [
   {
    "Date": "2024-01-19",
@@ -1441,6 +1442,4032 @@
   {
    "Date": "2025-01-12",
    "Temperature": 43.1
+  },
+  {
+   "Date": "2025-03-01",
+   "Daily mean": 42.21,
+   "Buoys": 4,
+   "Temperature": null
+  },
+  {
+   "Date": "2025-03-02",
+   "Daily mean": 41.89,
+   "Buoys": 4,
+   "Temperature": null
+  },
+  {
+   "Date": "2025-03-03",
+   "Daily mean": 41.7,
+   "Buoys": 4,
+   "Temperature": null
+  },
+  {
+   "Date": "2025-03-04",
+   "Daily mean": 41.72,
+   "Buoys": 4,
+   "Temperature": 41.9
+  },
+  {
+   "Date": "2025-03-05",
+   "Daily mean": 41.74,
+   "Buoys": 4,
+   "Temperature": 41.9
+  },
+  {
+   "Date": "2025-03-06",
+   "Daily mean": 41.52,
+   "Buoys": 4,
+   "Temperature": 41.8
+  },
+  {
+   "Date": "2025-03-07",
+   "Daily mean": 41.44,
+   "Buoys": 4,
+   "Temperature": 41.7
+  },
+  {
+   "Date": "2025-03-08",
+   "Daily mean": 41.74,
+   "Buoys": 4,
+   "Temperature": 41.7
+  },
+  {
+   "Date": "2025-03-09",
+   "Daily mean": 42.32,
+   "Buoys": 4,
+   "Temperature": 41.7
+  },
+  {
+   "Date": "2025-03-10",
+   "Daily mean": 42.16,
+   "Buoys": 4,
+   "Temperature": 41.8
+  },
+  {
+   "Date": "2025-03-11",
+   "Daily mean": 42.5,
+   "Buoys": 4,
+   "Temperature": 41.9
+  },
+  {
+   "Date": "2025-03-12",
+   "Daily mean": 41.76,
+   "Buoys": 4,
+   "Temperature": 41.9
+  },
+  {
+   "Date": "2025-03-13",
+   "Daily mean": 41.41,
+   "Buoys": 4,
+   "Temperature": 41.9
+  },
+  {
+   "Date": "2025-03-14",
+   "Daily mean": 41.31,
+   "Buoys": 4,
+   "Temperature": 41.9
+  },
+  {
+   "Date": "2025-03-15",
+   "Daily mean": 41.27,
+   "Buoys": 4,
+   "Temperature": 41.8
+  },
+  {
+   "Date": "2025-03-16",
+   "Daily mean": 41.28,
+   "Buoys": 4,
+   "Temperature": 41.7
+  },
+  {
+   "Date": "2025-03-17",
+   "Daily mean": 41.23,
+   "Buoys": 4,
+   "Temperature": 41.5
+  },
+  {
+   "Date": "2025-03-18",
+   "Daily mean": 41.41,
+   "Buoys": 4,
+   "Temperature": 41.4
+  },
+  {
+   "Date": "2025-03-19",
+   "Daily mean": 41.81,
+   "Buoys": 4,
+   "Temperature": 41.4
+  },
+  {
+   "Date": "2025-03-20",
+   "Daily mean": 41.46,
+   "Buoys": 4,
+   "Temperature": 41.4
+  },
+  {
+   "Date": "2025-03-21",
+   "Daily mean": 41.39,
+   "Buoys": 4,
+   "Temperature": 41.4
+  },
+  {
+   "Date": "2025-03-22",
+   "Daily mean": 41.6,
+   "Buoys": 4,
+   "Temperature": 41.5
+  },
+  {
+   "Date": "2025-03-23",
+   "Daily mean": 42.37,
+   "Buoys": 4,
+   "Temperature": 41.6
+  },
+  {
+   "Date": "2025-03-24",
+   "Daily mean": 43.38,
+   "Buoys": 4,
+   "Temperature": 41.9
+  },
+  {
+   "Date": "2025-03-25",
+   "Daily mean": 43.84,
+   "Buoys": 4,
+   "Temperature": 42.3
+  },
+  {
+   "Date": "2025-03-26",
+   "Daily mean": 45.14,
+   "Buoys": 4,
+   "Temperature": 42.7
+  },
+  {
+   "Date": "2025-03-27",
+   "Daily mean": 42.49,
+   "Buoys": 4,
+   "Temperature": 42.9
+  },
+  {
+   "Date": "2025-03-28",
+   "Daily mean": 41.86,
+   "Buoys": 4,
+   "Temperature": 43.0
+  },
+  {
+   "Date": "2025-03-29",
+   "Daily mean": 42.12,
+   "Buoys": 4,
+   "Temperature": 43.0
+  },
+  {
+   "Date": "2025-03-30",
+   "Daily mean": 42.05,
+   "Buoys": 4,
+   "Temperature": 43.0
+  },
+  {
+   "Date": "2025-03-31",
+   "Daily mean": 41.56,
+   "Buoys": 4,
+   "Temperature": 42.7
+  },
+  {
+   "Date": "2025-04-01",
+   "Daily mean": 41.34,
+   "Buoys": 4,
+   "Temperature": 42.4
+  },
+  {
+   "Date": "2025-04-02",
+   "Daily mean": 41.48,
+   "Buoys": 4,
+   "Temperature": 41.8
+  },
+  {
+   "Date": "2025-04-03",
+   "Daily mean": 42.13,
+   "Buoys": 4,
+   "Temperature": 41.8
+  },
+  {
+   "Date": "2025-04-04",
+   "Daily mean": 41.88,
+   "Buoys": 4,
+   "Temperature": 41.8
+  },
+  {
+   "Date": "2025-04-05",
+   "Daily mean": 42.19,
+   "Buoys": 4,
+   "Temperature": 41.8
+  },
+  {
+   "Date": "2025-04-06",
+   "Daily mean": 42.93,
+   "Buoys": 4,
+   "Temperature": 41.9
+  },
+  {
+   "Date": "2025-04-07",
+   "Daily mean": 42.32,
+   "Buoys": 4,
+   "Temperature": 42.0
+  },
+  {
+   "Date": "2025-04-08",
+   "Daily mean": 42.23,
+   "Buoys": 4,
+   "Temperature": 42.2
+  },
+  {
+   "Date": "2025-04-09",
+   "Daily mean": 42.89,
+   "Buoys": 4,
+   "Temperature": 42.4
+  },
+  {
+   "Date": "2025-04-10",
+   "Daily mean": 44.4,
+   "Buoys": 4,
+   "Temperature": 42.7
+  },
+  {
+   "Date": "2025-04-11",
+   "Daily mean": 44.37,
+   "Buoys": 4,
+   "Temperature": 43.0
+  },
+  {
+   "Date": "2025-04-12",
+   "Daily mean": 43.87,
+   "Buoys": 4,
+   "Temperature": 43.3
+  },
+  {
+   "Date": "2025-04-13",
+   "Daily mean": 44.12,
+   "Buoys": 4,
+   "Temperature": 43.5
+  },
+  {
+   "Date": "2025-04-14",
+   "Daily mean": 44.32,
+   "Buoys": 4,
+   "Temperature": 43.7
+  },
+  {
+   "Date": "2025-04-15",
+   "Daily mean": 45.79,
+   "Buoys": 4,
+   "Temperature": 44.3
+  },
+  {
+   "Date": "2025-04-16",
+   "Daily mean": 45.95,
+   "Buoys": 4,
+   "Temperature": 44.7
+  },
+  {
+   "Date": "2025-04-17",
+   "Daily mean": 46.07,
+   "Buoys": 4,
+   "Temperature": 44.9
+  },
+  {
+   "Date": "2025-04-18",
+   "Daily mean": 45.25,
+   "Buoys": 4,
+   "Temperature": 45.1
+  },
+  {
+   "Date": "2025-04-19",
+   "Daily mean": 45.11,
+   "Buoys": 4,
+   "Temperature": 45.2
+  },
+  {
+   "Date": "2025-04-20",
+   "Daily mean": 45.6,
+   "Buoys": 4,
+   "Temperature": 45.4
+  },
+  {
+   "Date": "2025-04-21",
+   "Daily mean": 46.06,
+   "Buoys": 4,
+   "Temperature": 45.7
+  },
+  {
+   "Date": "2025-04-22",
+   "Daily mean": 46.78,
+   "Buoys": 4,
+   "Temperature": 45.8
+  },
+  {
+   "Date": "2025-04-23",
+   "Daily mean": 46.13,
+   "Buoys": 4,
+   "Temperature": 45.9
+  },
+  {
+   "Date": "2025-04-24",
+   "Daily mean": 46.39,
+   "Buoys": 4,
+   "Temperature": 45.9
+  },
+  {
+   "Date": "2025-04-25",
+   "Daily mean": 46.67,
+   "Buoys": 4,
+   "Temperature": 46.1
+  },
+  {
+   "Date": "2025-04-26",
+   "Daily mean": 45.94,
+   "Buoys": 4,
+   "Temperature": 46.2
+  },
+  {
+   "Date": "2025-04-27",
+   "Daily mean": 45.55,
+   "Buoys": 4,
+   "Temperature": 46.2
+  },
+  {
+   "Date": "2025-04-28",
+   "Daily mean": 45.77,
+   "Buoys": 4,
+   "Temperature": 46.2
+  },
+  {
+   "Date": "2025-04-29",
+   "Daily mean": 46.76,
+   "Buoys": 4,
+   "Temperature": 46.2
+  },
+  {
+   "Date": "2025-04-30",
+   "Daily mean": 48.21,
+   "Buoys": 4,
+   "Temperature": 46.5
+  },
+  {
+   "Date": "2025-05-01",
+   "Daily mean": 48.84,
+   "Buoys": 4,
+   "Temperature": 46.8
+  },
+  {
+   "Date": "2025-05-02",
+   "Daily mean": 49.93,
+   "Buoys": 4,
+   "Temperature": 47.3
+  },
+  {
+   "Date": "2025-05-03",
+   "Daily mean": 49.42,
+   "Buoys": 4,
+   "Temperature": 47.8
+  },
+  {
+   "Date": "2025-05-04",
+   "Daily mean": 48.74,
+   "Buoys": 4,
+   "Temperature": 48.2
+  },
+  {
+   "Date": "2025-05-05",
+   "Daily mean": 47.54,
+   "Buoys": 4,
+   "Temperature": 48.5
+  },
+  {
+   "Date": "2025-05-06",
+   "Daily mean": 47.56,
+   "Buoys": 4,
+   "Temperature": 48.6
+  },
+  {
+   "Date": "2025-05-07",
+   "Daily mean": 48.68,
+   "Buoys": 4,
+   "Temperature": 48.7
+  },
+  {
+   "Date": "2025-05-08",
+   "Daily mean": 49.71,
+   "Buoys": 4,
+   "Temperature": 48.8
+  },
+  {
+   "Date": "2025-05-09",
+   "Daily mean": 51.83,
+   "Buoys": 4,
+   "Temperature": 49.1
+  },
+  {
+   "Date": "2025-05-10",
+   "Daily mean": 52.57,
+   "Buoys": 4,
+   "Temperature": 49.5
+  },
+  {
+   "Date": "2025-05-11",
+   "Daily mean": 49.93,
+   "Buoys": 4,
+   "Temperature": 49.7
+  },
+  {
+   "Date": "2025-05-12",
+   "Daily mean": 45.16,
+   "Buoys": 4,
+   "Temperature": 49.3
+  },
+  {
+   "Date": "2025-05-13",
+   "Daily mean": 45.99,
+   "Buoys": 4,
+   "Temperature": 49.1
+  },
+  {
+   "Date": "2025-05-14",
+   "Daily mean": 48.63,
+   "Buoys": 4,
+   "Temperature": 49.1
+  },
+  {
+   "Date": "2025-05-15",
+   "Daily mean": 49.54,
+   "Buoys": 4,
+   "Temperature": 49.1
+  },
+  {
+   "Date": "2025-05-16",
+   "Daily mean": 50.45,
+   "Buoys": 4,
+   "Temperature": 48.9
+  },
+  {
+   "Date": "2025-05-17",
+   "Daily mean": 50.43,
+   "Buoys": 4,
+   "Temperature": 48.6
+  },
+  {
+   "Date": "2025-05-18",
+   "Daily mean": 49.07,
+   "Buoys": 4,
+   "Temperature": 48.5
+  },
+  {
+   "Date": "2025-05-19",
+   "Daily mean": 49.98,
+   "Buoys": 4,
+   "Temperature": 49.2
+  },
+  {
+   "Date": "2025-05-20",
+   "Daily mean": 50.38,
+   "Buoys": 4,
+   "Temperature": 49.8
+  },
+  {
+   "Date": "2025-05-21",
+   "Daily mean": 51.3,
+   "Buoys": 4,
+   "Temperature": 50.2
+  },
+  {
+   "Date": "2025-05-22",
+   "Daily mean": 50.85,
+   "Buoys": 4,
+   "Temperature": 50.4
+  },
+  {
+   "Date": "2025-05-23",
+   "Daily mean": 49.81,
+   "Buoys": 4,
+   "Temperature": 50.3
+  },
+  {
+   "Date": "2025-05-24",
+   "Daily mean": 51.25,
+   "Buoys": 4,
+   "Temperature": 50.4
+  },
+  {
+   "Date": "2025-05-25",
+   "Daily mean": 52.41,
+   "Buoys": 4,
+   "Temperature": 50.9
+  },
+  {
+   "Date": "2025-05-26",
+   "Daily mean": 51.55,
+   "Buoys": 4,
+   "Temperature": 51.1
+  },
+  {
+   "Date": "2025-05-27",
+   "Daily mean": 52.76,
+   "Buoys": 4,
+   "Temperature": 51.4
+  },
+  {
+   "Date": "2025-05-28",
+   "Daily mean": 54.82,
+   "Buoys": 4,
+   "Temperature": 51.9
+  },
+  {
+   "Date": "2025-05-29",
+   "Daily mean": 54.57,
+   "Buoys": 4,
+   "Temperature": 52.5
+  },
+  {
+   "Date": "2025-05-30",
+   "Daily mean": 56.67,
+   "Buoys": 4,
+   "Temperature": 53.4
+  },
+  {
+   "Date": "2025-05-31",
+   "Daily mean": 58.48,
+   "Buoys": 4,
+   "Temperature": 54.5
+  },
+  {
+   "Date": "2025-06-01",
+   "Daily mean": 57.76,
+   "Buoys": 4,
+   "Temperature": 55.2
+  },
+  {
+   "Date": "2025-06-02",
+   "Daily mean": 56.92,
+   "Buoys": 4,
+   "Temperature": 56.0
+  },
+  {
+   "Date": "2025-06-03",
+   "Daily mean": 58.16,
+   "Buoys": 4,
+   "Temperature": 56.8
+  },
+  {
+   "Date": "2025-06-04",
+   "Daily mean": 57.96,
+   "Buoys": 4,
+   "Temperature": 57.2
+  },
+  {
+   "Date": "2025-06-05",
+   "Daily mean": 58.86,
+   "Buoys": 4,
+   "Temperature": 57.8
+  },
+  {
+   "Date": "2025-06-06",
+   "Daily mean": 59.34,
+   "Buoys": 4,
+   "Temperature": 58.2
+  },
+  {
+   "Date": "2025-06-07",
+   "Daily mean": 60.29,
+   "Buoys": 4,
+   "Temperature": 58.5
+  },
+  {
+   "Date": "2025-06-08",
+   "Daily mean": 61.07,
+   "Buoys": 4,
+   "Temperature": 58.9
+  },
+  {
+   "Date": "2025-06-09",
+   "Daily mean": 60.85,
+   "Buoys": 4,
+   "Temperature": 59.5
+  },
+  {
+   "Date": "2025-06-10",
+   "Daily mean": 62.64,
+   "Buoys": 4,
+   "Temperature": 60.1
+  },
+  {
+   "Date": "2025-06-11",
+   "Daily mean": 61.81,
+   "Buoys": 4,
+   "Temperature": 60.7
+  },
+  {
+   "Date": "2025-06-12",
+   "Daily mean": 60.85,
+   "Buoys": 4,
+   "Temperature": 61.0
+  },
+  {
+   "Date": "2025-06-13",
+   "Daily mean": 60.61,
+   "Buoys": 4,
+   "Temperature": 61.2
+  },
+  {
+   "Date": "2025-06-14",
+   "Daily mean": 59.34,
+   "Buoys": 4,
+   "Temperature": 61.0
+  },
+  {
+   "Date": "2025-06-15",
+   "Daily mean": 60.62,
+   "Buoys": 4,
+   "Temperature": 61.0
+  },
+  {
+   "Date": "2025-06-16",
+   "Daily mean": 60.3,
+   "Buoys": 4,
+   "Temperature": 60.9
+  },
+  {
+   "Date": "2025-06-17",
+   "Daily mean": 60.11,
+   "Buoys": 4,
+   "Temperature": 60.5
+  },
+  {
+   "Date": "2025-06-18",
+   "Daily mean": 62.05,
+   "Buoys": 4,
+   "Temperature": 60.6
+  },
+  {
+   "Date": "2025-06-19",
+   "Daily mean": 61.72,
+   "Buoys": 4,
+   "Temperature": 60.7
+  },
+  {
+   "Date": "2025-06-20",
+   "Daily mean": 59.68,
+   "Buoys": 4,
+   "Temperature": 60.5
+  },
+  {
+   "Date": "2025-06-21",
+   "Daily mean": 58.36,
+   "Buoys": 4,
+   "Temperature": 60.4
+  },
+  {
+   "Date": "2025-06-22",
+   "Daily mean": 58.49,
+   "Buoys": 4,
+   "Temperature": 60.1
+  },
+  {
+   "Date": "2025-06-23",
+   "Daily mean": 58.98,
+   "Buoys": 4,
+   "Temperature": 59.9
+  },
+  {
+   "Date": "2025-06-24",
+   "Daily mean": 59.4,
+   "Buoys": 4,
+   "Temperature": 59.8
+  },
+  {
+   "Date": "2025-06-25",
+   "Daily mean": 60.15,
+   "Buoys": 4,
+   "Temperature": 59.5
+  },
+  {
+   "Date": "2025-06-26",
+   "Daily mean": 60.32,
+   "Buoys": 4,
+   "Temperature": 59.3
+  },
+  {
+   "Date": "2025-06-27",
+   "Daily mean": 60.9,
+   "Buoys": 4,
+   "Temperature": 59.5
+  },
+  {
+   "Date": "2025-06-28",
+   "Daily mean": 61.72,
+   "Buoys": 4,
+   "Temperature": 60.0
+  },
+  {
+   "Date": "2025-06-29",
+   "Daily mean": 62.49,
+   "Buoys": 4,
+   "Temperature": 60.6
+  },
+  {
+   "Date": "2025-06-30",
+   "Daily mean": 63.26,
+   "Buoys": 4,
+   "Temperature": 61.2
+  },
+  {
+   "Date": "2025-07-01",
+   "Daily mean": 63.2,
+   "Buoys": 4,
+   "Temperature": 61.7
+  },
+  {
+   "Date": "2025-07-02",
+   "Daily mean": 62.85,
+   "Buoys": 4,
+   "Temperature": 62.1
+  },
+  {
+   "Date": "2025-07-03",
+   "Daily mean": 63.44,
+   "Buoys": 4,
+   "Temperature": 62.6
+  },
+  {
+   "Date": "2025-07-04",
+   "Daily mean": 61.97,
+   "Buoys": 4,
+   "Temperature": 62.7
+  },
+  {
+   "Date": "2025-07-05",
+   "Daily mean": 61.58,
+   "Buoys": 4,
+   "Temperature": 62.7
+  },
+  {
+   "Date": "2025-07-06",
+   "Daily mean": 62.7,
+   "Buoys": 4,
+   "Temperature": 62.7
+  },
+  {
+   "Date": "2025-07-07",
+   "Daily mean": 63.95,
+   "Buoys": 4,
+   "Temperature": 62.8
+  },
+  {
+   "Date": "2025-07-08",
+   "Daily mean": 64.14,
+   "Buoys": 4,
+   "Temperature": 62.9
+  },
+  {
+   "Date": "2025-07-09",
+   "Daily mean": 63.55,
+   "Buoys": 4,
+   "Temperature": 63.0
+  },
+  {
+   "Date": "2025-07-10",
+   "Daily mean": 64.12,
+   "Buoys": 4,
+   "Temperature": 63.1
+  },
+  {
+   "Date": "2025-07-11",
+   "Daily mean": 66.17,
+   "Buoys": 4,
+   "Temperature": 63.7
+  },
+  {
+   "Date": "2025-07-12",
+   "Daily mean": 67.14,
+   "Buoys": 4,
+   "Temperature": 64.5
+  },
+  {
+   "Date": "2025-07-13",
+   "Daily mean": 66.92,
+   "Buoys": 4,
+   "Temperature": 65.1
+  },
+  {
+   "Date": "2025-07-14",
+   "Daily mean": 67.51,
+   "Buoys": 4,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2025-07-15",
+   "Daily mean": 67.21,
+   "Buoys": 4,
+   "Temperature": 66.1
+  },
+  {
+   "Date": "2025-07-16",
+   "Daily mean": 67.09,
+   "Buoys": 4,
+   "Temperature": 66.6
+  },
+  {
+   "Date": "2025-07-17",
+   "Daily mean": 67.05,
+   "Buoys": 4,
+   "Temperature": 67.0
+  },
+  {
+   "Date": "2025-07-18",
+   "Daily mean": 66.87,
+   "Buoys": 4,
+   "Temperature": 67.1
+  },
+  {
+   "Date": "2025-07-19",
+   "Daily mean": 67.0,
+   "Buoys": 4,
+   "Temperature": 67.1
+  },
+  {
+   "Date": "2025-07-20",
+   "Daily mean": 67.33,
+   "Buoys": 4,
+   "Temperature": 67.2
+  },
+  {
+   "Date": "2025-07-21",
+   "Daily mean": 66.48,
+   "Buoys": 4,
+   "Temperature": 67.0
+  },
+  {
+   "Date": "2025-07-22",
+   "Daily mean": 64.81,
+   "Buoys": 4,
+   "Temperature": 66.7
+  },
+  {
+   "Date": "2025-07-23",
+   "Daily mean": 65.29,
+   "Buoys": 4,
+   "Temperature": 66.4
+  },
+  {
+   "Date": "2025-07-24",
+   "Daily mean": 65.51,
+   "Buoys": 4,
+   "Temperature": 66.2
+  },
+  {
+   "Date": "2025-07-25",
+   "Daily mean": 64.79,
+   "Buoys": 4,
+   "Temperature": 65.9
+  },
+  {
+   "Date": "2025-07-26",
+   "Daily mean": 64.78,
+   "Buoys": 4,
+   "Temperature": 65.6
+  },
+  {
+   "Date": "2025-07-27",
+   "Daily mean": 65.07,
+   "Buoys": 4,
+   "Temperature": 65.2
+  },
+  {
+   "Date": "2025-07-28",
+   "Daily mean": 65.7,
+   "Buoys": 4,
+   "Temperature": 65.1
+  },
+  {
+   "Date": "2025-07-29",
+   "Daily mean": 66.3,
+   "Buoys": 4,
+   "Temperature": 65.3
+  },
+  {
+   "Date": "2025-07-30",
+   "Daily mean": 65.87,
+   "Buoys": 4,
+   "Temperature": 65.4
+  },
+  {
+   "Date": "2025-07-31",
+   "Daily mean": 65.93,
+   "Buoys": 4,
+   "Temperature": 65.5
+  },
+  {
+   "Date": "2025-08-01",
+   "Daily mean": 66.16,
+   "Buoys": 4,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2025-08-02",
+   "Daily mean": 66.2,
+   "Buoys": 4,
+   "Temperature": 65.9
+  },
+  {
+   "Date": "2025-08-03",
+   "Daily mean": 66.12,
+   "Buoys": 4,
+   "Temperature": 66.0
+  },
+  {
+   "Date": "2025-08-04",
+   "Daily mean": 65.71,
+   "Buoys": 4,
+   "Temperature": 66.0
+  },
+  {
+   "Date": "2025-08-05",
+   "Daily mean": 65.78,
+   "Buoys": 4,
+   "Temperature": 66.0
+  },
+  {
+   "Date": "2025-08-06",
+   "Daily mean": 65.92,
+   "Buoys": 4,
+   "Temperature": 66.0
+  },
+  {
+   "Date": "2025-08-07",
+   "Daily mean": 65.95,
+   "Buoys": 4,
+   "Temperature": 66.0
+  },
+  {
+   "Date": "2025-08-08",
+   "Daily mean": 66.4,
+   "Buoys": 4,
+   "Temperature": 66.0
+  },
+  {
+   "Date": "2025-08-09",
+   "Daily mean": 67.24,
+   "Buoys": 4,
+   "Temperature": 66.2
+  },
+  {
+   "Date": "2025-08-10",
+   "Daily mean": 67.67,
+   "Buoys": 4,
+   "Temperature": 66.4
+  },
+  {
+   "Date": "2025-08-11",
+   "Daily mean": 68.56,
+   "Buoys": 4,
+   "Temperature": 66.8
+  },
+  {
+   "Date": "2025-08-12",
+   "Daily mean": 68.83,
+   "Buoys": 4,
+   "Temperature": 67.2
+  },
+  {
+   "Date": "2025-08-13",
+   "Daily mean": 68.56,
+   "Buoys": 4,
+   "Temperature": 67.6
+  },
+  {
+   "Date": "2025-08-14",
+   "Daily mean": 68.21,
+   "Buoys": 4,
+   "Temperature": 67.9
+  },
+  {
+   "Date": "2025-08-15",
+   "Daily mean": 67.97,
+   "Buoys": 4,
+   "Temperature": 68.1
+  },
+  {
+   "Date": "2025-08-16",
+   "Daily mean": 67.77,
+   "Buoys": 4,
+   "Temperature": 68.2
+  },
+  {
+   "Date": "2025-08-17",
+   "Daily mean": 67.52,
+   "Buoys": 4,
+   "Temperature": 68.2
+  },
+  {
+   "Date": "2025-08-18",
+   "Daily mean": 67.43,
+   "Buoys": 4,
+   "Temperature": 68.0
+  },
+  {
+   "Date": "2025-08-19",
+   "Daily mean": 67.57,
+   "Buoys": 4,
+   "Temperature": 67.9
+  },
+  {
+   "Date": "2025-08-20",
+   "Daily mean": 67.72,
+   "Buoys": 4,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2025-08-21",
+   "Daily mean": 68.21,
+   "Buoys": 4,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2025-08-22",
+   "Daily mean": 68.87,
+   "Buoys": 4,
+   "Temperature": 67.9
+  },
+  {
+   "Date": "2025-08-23",
+   "Daily mean": 68.83,
+   "Buoys": 4,
+   "Temperature": 68.0
+  },
+  {
+   "Date": "2025-08-24",
+   "Daily mean": 68.08,
+   "Buoys": 4,
+   "Temperature": 68.1
+  },
+  {
+   "Date": "2025-08-25",
+   "Daily mean": 67.98,
+   "Buoys": 4,
+   "Temperature": 68.2
+  },
+  {
+   "Date": "2025-08-26",
+   "Daily mean": 67.61,
+   "Buoys": 4,
+   "Temperature": 68.2
+  },
+  {
+   "Date": "2025-08-27",
+   "Daily mean": 67.38,
+   "Buoys": 4,
+   "Temperature": 68.1
+  },
+  {
+   "Date": "2025-08-28",
+   "Daily mean": 67.49,
+   "Buoys": 4,
+   "Temperature": 68.0
+  },
+  {
+   "Date": "2025-08-29",
+   "Daily mean": 67.64,
+   "Buoys": 4,
+   "Temperature": 67.9
+  },
+  {
+   "Date": "2025-08-30",
+   "Daily mean": 67.68,
+   "Buoys": 4,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2025-08-31",
+   "Daily mean": 68.05,
+   "Buoys": 4,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2025-09-01",
+   "Daily mean": 67.85,
+   "Buoys": 4,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2025-09-02",
+   "Daily mean": 68.03,
+   "Buoys": 4,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2025-09-03",
+   "Daily mean": 67.55,
+   "Buoys": 4,
+   "Temperature": 67.8
+  },
+  {
+   "Date": "2025-09-04",
+   "Daily mean": 68.04,
+   "Buoys": 4,
+   "Temperature": 67.8
+  },
+  {
+   "Date": "2025-09-05",
+   "Daily mean": 67.85,
+   "Buoys": 4,
+   "Temperature": 67.9
+  },
+  {
+   "Date": "2025-09-06",
+   "Daily mean": 67.61,
+   "Buoys": 4,
+   "Temperature": 67.9
+  },
+  {
+   "Date": "2025-09-07",
+   "Daily mean": 67.23,
+   "Buoys": 4,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2025-09-08",
+   "Daily mean": 66.84,
+   "Buoys": 4,
+   "Temperature": 67.6
+  },
+  {
+   "Date": "2025-09-09",
+   "Daily mean": 66.2,
+   "Buoys": 4,
+   "Temperature": 67.3
+  },
+  {
+   "Date": "2025-09-10",
+   "Daily mean": 65.86,
+   "Buoys": 4,
+   "Temperature": 67.1
+  },
+  {
+   "Date": "2025-09-11",
+   "Daily mean": 65.61,
+   "Buoys": 4,
+   "Temperature": 66.7
+  },
+  {
+   "Date": "2025-09-12",
+   "Daily mean": 65.47,
+   "Buoys": 4,
+   "Temperature": 66.4
+  },
+  {
+   "Date": "2025-09-13",
+   "Daily mean": 65.59,
+   "Buoys": 4,
+   "Temperature": 66.1
+  },
+  {
+   "Date": "2025-09-14",
+   "Daily mean": 65.52,
+   "Buoys": 4,
+   "Temperature": 65.9
+  },
+  {
+   "Date": "2025-09-15",
+   "Daily mean": 65.83,
+   "Buoys": 4,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2025-09-16",
+   "Daily mean": 66.04,
+   "Buoys": 4,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2025-09-17",
+   "Daily mean": 65.95,
+   "Buoys": 4,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2025-09-18",
+   "Daily mean": 65.76,
+   "Buoys": 4,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2025-09-19",
+   "Daily mean": 65.34,
+   "Buoys": 4,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2025-09-20",
+   "Daily mean": 65.21,
+   "Buoys": 4,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2025-09-21",
+   "Daily mean": 65.11,
+   "Buoys": 4,
+   "Temperature": 65.6
+  },
+  {
+   "Date": "2025-09-22",
+   "Daily mean": 65.26,
+   "Buoys": 4,
+   "Temperature": 65.5
+  },
+  {
+   "Date": "2025-09-23",
+   "Daily mean": 65.17,
+   "Buoys": 4,
+   "Temperature": 65.4
+  },
+  {
+   "Date": "2025-09-24",
+   "Daily mean": 65.17,
+   "Buoys": 4,
+   "Temperature": 65.3
+  },
+  {
+   "Date": "2025-09-25",
+   "Daily mean": 65.03,
+   "Buoys": 4,
+   "Temperature": 65.2
+  },
+  {
+   "Date": "2025-09-26",
+   "Daily mean": 64.93,
+   "Buoys": 4,
+   "Temperature": 65.1
+  },
+  {
+   "Date": "2025-09-27",
+   "Daily mean": 65.02,
+   "Buoys": 4,
+   "Temperature": 65.1
+  },
+  {
+   "Date": "2025-09-28",
+   "Daily mean": 64.83,
+   "Buoys": 4,
+   "Temperature": 65.1
+  },
+  {
+   "Date": "2025-09-29",
+   "Daily mean": 64.42,
+   "Buoys": 4,
+   "Temperature": 64.9
+  },
+  {
+   "Date": "2025-09-30",
+   "Daily mean": 63.83,
+   "Buoys": 4,
+   "Temperature": 64.7
+  },
+  {
+   "Date": "2025-10-01",
+   "Daily mean": 63.15,
+   "Buoys": 4,
+   "Temperature": 64.5
+  },
+  {
+   "Date": "2025-10-02",
+   "Daily mean": 62.82,
+   "Buoys": 4,
+   "Temperature": 64.1
+  },
+  {
+   "Date": "2025-10-03",
+   "Daily mean": 62.37,
+   "Buoys": 4,
+   "Temperature": 63.8
+  },
+  {
+   "Date": "2025-10-04",
+   "Daily mean": 62.09,
+   "Buoys": 4,
+   "Temperature": 63.4
+  },
+  {
+   "Date": "2025-10-05",
+   "Daily mean": 61.77,
+   "Buoys": 4,
+   "Temperature": 62.9
+  },
+  {
+   "Date": "2025-10-06",
+   "Daily mean": 61.46,
+   "Buoys": 4,
+   "Temperature": 62.5
+  },
+  {
+   "Date": "2025-10-07",
+   "Daily mean": 61.35,
+   "Buoys": 4,
+   "Temperature": 62.1
+  },
+  {
+   "Date": "2025-10-08",
+   "Daily mean": 61.46,
+   "Buoys": 4,
+   "Temperature": 61.9
+  },
+  {
+   "Date": "2025-10-09",
+   "Daily mean": 60.97,
+   "Buoys": 4,
+   "Temperature": 61.6
+  },
+  {
+   "Date": "2025-10-10",
+   "Daily mean": 60.35,
+   "Buoys": 4,
+   "Temperature": 61.4
+  },
+  {
+   "Date": "2025-10-11",
+   "Daily mean": 59.6,
+   "Buoys": 4,
+   "Temperature": 61.0
+  },
+  {
+   "Date": "2025-10-12",
+   "Daily mean": 59.33,
+   "Buoys": 4,
+   "Temperature": 60.6
+  },
+  {
+   "Date": "2025-10-13",
+   "Daily mean": 58.87,
+   "Buoys": 4,
+   "Temperature": 60.3
+  },
+  {
+   "Date": "2025-10-14",
+   "Daily mean": 58.25,
+   "Buoys": 4,
+   "Temperature": 59.8
+  },
+  {
+   "Date": "2025-10-15",
+   "Daily mean": 57.67,
+   "Buoys": 4,
+   "Temperature": 59.3
+  },
+  {
+   "Date": "2025-10-16",
+   "Daily mean": 57.48,
+   "Buoys": 4,
+   "Temperature": 58.8
+  },
+  {
+   "Date": "2025-10-17",
+   "Daily mean": 57.43,
+   "Buoys": 4,
+   "Temperature": 58.4
+  },
+  {
+   "Date": "2025-10-18",
+   "Daily mean": 57.59,
+   "Buoys": 4,
+   "Temperature": 58.1
+  },
+  {
+   "Date": "2025-10-19",
+   "Daily mean": 57.44,
+   "Buoys": 4,
+   "Temperature": 57.8
+  },
+  {
+   "Date": "2025-10-20",
+   "Daily mean": 57.15,
+   "Buoys": 4,
+   "Temperature": 57.6
+  },
+  {
+   "Date": "2025-10-21",
+   "Daily mean": 57.31,
+   "Buoys": 4,
+   "Temperature": 57.4
+  },
+  {
+   "Date": "2025-10-22",
+   "Daily mean": 57.23,
+   "Buoys": 4,
+   "Temperature": 57.4
+  },
+  {
+   "Date": "2025-10-23",
+   "Daily mean": 57.03,
+   "Buoys": 4,
+   "Temperature": 57.3
+  },
+  {
+   "Date": "2025-10-24",
+   "Daily mean": 57.05,
+   "Buoys": 4,
+   "Temperature": 57.3
+  },
+  {
+   "Date": "2025-10-25",
+   "Daily mean": 56.46,
+   "Buoys": 4,
+   "Temperature": 57.1
+  },
+  {
+   "Date": "2025-10-26",
+   "Daily mean": 55.72,
+   "Buoys": 4,
+   "Temperature": 56.9
+  },
+  {
+   "Date": "2025-10-27",
+   "Daily mean": 55.28,
+   "Buoys": 4,
+   "Temperature": 56.6
+  },
+  {
+   "Date": "2025-10-28",
+   "Daily mean": 55.34,
+   "Buoys": 4,
+   "Temperature": 56.3
+  },
+  {
+   "Date": "2025-10-29",
+   "Daily mean": 55.54,
+   "Buoys": 4,
+   "Temperature": 56.1
+  },
+  {
+   "Date": "2025-10-30",
+   "Daily mean": 55.68,
+   "Buoys": 4,
+   "Temperature": 55.9
+  },
+  {
+   "Date": "2025-10-31",
+   "Daily mean": 55.48,
+   "Buoys": 4,
+   "Temperature": 55.6
+  },
+  {
+   "Date": "2025-11-01",
+   "Daily mean": 55.47,
+   "Buoys": 4,
+   "Temperature": 55.5
+  },
+  {
+   "Date": "2025-11-02",
+   "Daily mean": 55.32,
+   "Buoys": 4,
+   "Temperature": 55.4
+  },
+  {
+   "Date": "2025-11-03",
+   "Daily mean": 55.22,
+   "Buoys": 4,
+   "Temperature": 55.4
+  },
+  {
+   "Date": "2025-11-04",
+   "Daily mean": 54.71,
+   "Buoys": 4,
+   "Temperature": 55.3
+  },
+  {
+   "Date": "2025-11-05",
+   "Daily mean": 54.13,
+   "Buoys": 4,
+   "Temperature": 55.1
+  },
+  {
+   "Date": "2025-11-06",
+   "Daily mean": 53.75,
+   "Buoys": 4,
+   "Temperature": 54.9
+  },
+  {
+   "Date": "2025-11-07",
+   "Daily mean": 53.6,
+   "Buoys": 4,
+   "Temperature": 54.6
+  },
+  {
+   "Date": "2025-11-08",
+   "Daily mean": 53.56,
+   "Buoys": 4,
+   "Temperature": 54.3
+  },
+  {
+   "Date": "2025-11-09",
+   "Daily mean": 53.7,
+   "Buoys": 4,
+   "Temperature": 54.1
+  },
+  {
+   "Date": "2025-11-10",
+   "Daily mean": 53.66,
+   "Buoys": 4,
+   "Temperature": 53.9
+  },
+  {
+   "Date": "2025-11-11",
+   "Daily mean": 53.61,
+   "Buoys": 4,
+   "Temperature": 53.7
+  },
+  {
+   "Date": "2025-11-12",
+   "Daily mean": 53.3,
+   "Buoys": 4,
+   "Temperature": 53.6
+  },
+  {
+   "Date": "2025-11-13",
+   "Daily mean": 52.96,
+   "Buoys": 4,
+   "Temperature": 53.5
+  },
+  {
+   "Date": "2025-11-14",
+   "Daily mean": 52.7,
+   "Buoys": 4,
+   "Temperature": 53.4
+  },
+  {
+   "Date": "2025-11-15",
+   "Daily mean": 52.73,
+   "Buoys": 4,
+   "Temperature": 53.2
+  },
+  {
+   "Date": "2025-11-16",
+   "Daily mean": 52.58,
+   "Buoys": 4,
+   "Temperature": 53.1
+  },
+  {
+   "Date": "2025-11-17",
+   "Daily mean": 52.24,
+   "Buoys": 4,
+   "Temperature": 52.9
+  },
+  {
+   "Date": "2025-11-18",
+   "Daily mean": 51.91,
+   "Buoys": 4,
+   "Temperature": 52.6
+  },
+  {
+   "Date": "2025-11-19",
+   "Daily mean": 51.89,
+   "Buoys": 4,
+   "Temperature": 52.4
+  },
+  {
+   "Date": "2025-11-20",
+   "Daily mean": 51.51,
+   "Buoys": 4,
+   "Temperature": 52.2
+  },
+  {
+   "Date": "2025-11-21",
+   "Daily mean": 51.22,
+   "Buoys": 4,
+   "Temperature": 52.0
+  },
+  {
+   "Date": "2025-11-22",
+   "Daily mean": 50.98,
+   "Buoys": 4,
+   "Temperature": 51.8
+  },
+  {
+   "Date": "2025-11-23",
+   "Daily mean": 50.94,
+   "Buoys": 4,
+   "Temperature": 51.5
+  },
+  {
+   "Date": "2025-11-24",
+   "Daily mean": 50.98,
+   "Buoys": 4,
+   "Temperature": 51.3
+  },
+  {
+   "Date": "2025-11-25",
+   "Daily mean": 50.89,
+   "Buoys": 4,
+   "Temperature": 51.2
+  },
+  {
+   "Date": "2025-11-26",
+   "Daily mean": 50.91,
+   "Buoys": 4,
+   "Temperature": 51.1
+  },
+  {
+   "Date": "2025-11-27",
+   "Daily mean": 50.8,
+   "Buoys": 4,
+   "Temperature": 51.0
+  },
+  {
+   "Date": "2025-11-28",
+   "Daily mean": 50.57,
+   "Buoys": 4,
+   "Temperature": 50.9
+  },
+  {
+   "Date": "2025-11-29",
+   "Daily mean": 50.46,
+   "Buoys": 4,
+   "Temperature": 50.8
+  },
+  {
+   "Date": "2025-11-30",
+   "Daily mean": 50.2,
+   "Buoys": 4,
+   "Temperature": 50.7
+  },
+  {
+   "Date": "2025-12-01",
+   "Daily mean": 50.03,
+   "Buoys": 4,
+   "Temperature": 50.6
+  },
+  {
+   "Date": "2025-12-02",
+   "Daily mean": 49.97,
+   "Buoys": 4,
+   "Temperature": 50.4
+  },
+  {
+   "Date": "2025-12-03",
+   "Daily mean": 49.65,
+   "Buoys": 4,
+   "Temperature": 50.2
+  },
+  {
+   "Date": "2025-12-04",
+   "Daily mean": 49.46,
+   "Buoys": 4,
+   "Temperature": 50.0
+  },
+  {
+   "Date": "2025-12-05",
+   "Daily mean": 49.47,
+   "Buoys": 4,
+   "Temperature": 49.9
+  },
+  {
+   "Date": "2025-12-06",
+   "Daily mean": 49.41,
+   "Buoys": 4,
+   "Temperature": 49.7
+  },
+  {
+   "Date": "2025-12-07",
+   "Daily mean": 49.32,
+   "Buoys": 4,
+   "Temperature": 49.6
+  },
+  {
+   "Date": "2025-12-08",
+   "Daily mean": 49.26,
+   "Buoys": 4,
+   "Temperature": 49.5
+  },
+  {
+   "Date": "2025-12-09",
+   "Daily mean": 49.25,
+   "Buoys": 4,
+   "Temperature": 49.4
+  },
+  {
+   "Date": "2025-12-10",
+   "Daily mean": 49.27,
+   "Buoys": 4,
+   "Temperature": 49.3
+  },
+  {
+   "Date": "2025-12-11",
+   "Daily mean": 49.17,
+   "Buoys": 4,
+   "Temperature": 49.3
+  },
+  {
+   "Date": "2025-12-12",
+   "Daily mean": 49.05,
+   "Buoys": 4,
+   "Temperature": 49.2
+  },
+  {
+   "Date": "2025-12-13",
+   "Daily mean": 48.95,
+   "Buoys": 4,
+   "Temperature": 49.2
+  },
+  {
+   "Date": "2025-12-14",
+   "Daily mean": 48.91,
+   "Buoys": 4,
+   "Temperature": 49.1
+  },
+  {
+   "Date": "2025-12-15",
+   "Daily mean": 48.93,
+   "Buoys": 4,
+   "Temperature": 49.1
+  },
+  {
+   "Date": "2025-12-16",
+   "Daily mean": 48.85,
+   "Buoys": 4,
+   "Temperature": 49.0
+  },
+  {
+   "Date": "2025-12-17",
+   "Daily mean": 48.65,
+   "Buoys": 4,
+   "Temperature": 48.9
+  },
+  {
+   "Date": "2025-12-18",
+   "Daily mean": 48.37,
+   "Buoys": 4,
+   "Temperature": 48.8
+  },
+  {
+   "Date": "2025-12-19",
+   "Daily mean": 48.07,
+   "Buoys": 4,
+   "Temperature": 48.7
+  },
+  {
+   "Date": "2025-12-20",
+   "Daily mean": 47.79,
+   "Buoys": 4,
+   "Temperature": 48.5
+  },
+  {
+   "Date": "2025-12-21",
+   "Daily mean": 47.89,
+   "Buoys": 4,
+   "Temperature": 48.4
+  },
+  {
+   "Date": "2025-12-22",
+   "Daily mean": 47.51,
+   "Buoys": 4,
+   "Temperature": 48.2
+  },
+  {
+   "Date": "2025-12-23",
+   "Daily mean": 47.52,
+   "Buoys": 4,
+   "Temperature": 48.0
+  },
+  {
+   "Date": "2025-12-24",
+   "Daily mean": 47.17,
+   "Buoys": 4,
+   "Temperature": 47.8
+  },
+  {
+   "Date": "2025-12-25",
+   "Daily mean": 46.56,
+   "Buoys": 4,
+   "Temperature": 47.5
+  },
+  {
+   "Date": "2025-12-26",
+   "Daily mean": 46.44,
+   "Buoys": 4,
+   "Temperature": 47.3
+  },
+  {
+   "Date": "2025-12-27",
+   "Daily mean": 46.47,
+   "Buoys": 4,
+   "Temperature": 47.1
+  },
+  {
+   "Date": "2025-12-28",
+   "Daily mean": 46.15,
+   "Buoys": 4,
+   "Temperature": 46.8
+  },
+  {
+   "Date": "2025-12-29",
+   "Daily mean": 45.91,
+   "Buoys": 4,
+   "Temperature": 46.6
+  },
+  {
+   "Date": "2025-12-30",
+   "Daily mean": 46.02,
+   "Buoys": 4,
+   "Temperature": 46.4
+  },
+  {
+   "Date": "2025-12-31",
+   "Daily mean": 46.13,
+   "Buoys": 4,
+   "Temperature": 46.2
+  },
+  {
+   "Date": "2026-01-01",
+   "Daily mean": 46.08,
+   "Buoys": 4,
+   "Temperature": 46.2
+  },
+  {
+   "Date": "2026-01-02",
+   "Daily mean": 45.93,
+   "Buoys": 4,
+   "Temperature": 46.1
+  },
+  {
+   "Date": "2026-01-03",
+   "Daily mean": 45.55,
+   "Buoys": 4,
+   "Temperature": 46.0
+  },
+  {
+   "Date": "2026-01-04",
+   "Daily mean": 45.19,
+   "Buoys": 4,
+   "Temperature": 45.8
+  },
+  {
+   "Date": "2026-01-05",
+   "Daily mean": 45.11,
+   "Buoys": 4,
+   "Temperature": 45.7
+  },
+  {
+   "Date": "2026-01-06",
+   "Daily mean": 45.2,
+   "Buoys": 4,
+   "Temperature": 45.6
+  },
+  {
+   "Date": "2026-01-07",
+   "Daily mean": 45.19,
+   "Buoys": 4,
+   "Temperature": 45.5
+  },
+  {
+   "Date": "2026-01-08",
+   "Daily mean": 44.95,
+   "Buoys": 4,
+   "Temperature": 45.3
+  },
+  {
+   "Date": "2026-01-09",
+   "Daily mean": 44.69,
+   "Buoys": 4,
+   "Temperature": 45.1
+  },
+  {
+   "Date": "2026-01-10",
+   "Daily mean": 44.59,
+   "Buoys": 4,
+   "Temperature": 45.0
+  },
+  {
+   "Date": "2026-01-11",
+   "Daily mean": 44.64,
+   "Buoys": 4,
+   "Temperature": 44.9
+  },
+  {
+   "Date": "2026-01-12",
+   "Daily mean": 44.64,
+   "Buoys": 4,
+   "Temperature": 44.8
+  },
+  {
+   "Date": "2026-01-13",
+   "Daily mean": 44.73,
+   "Buoys": 4,
+   "Temperature": 44.8
+  },
+  {
+   "Date": "2026-01-14",
+   "Daily mean": 44.8,
+   "Buoys": 4,
+   "Temperature": 44.7
+  },
+  {
+   "Date": "2026-01-15",
+   "Daily mean": 44.7,
+   "Buoys": 4,
+   "Temperature": 44.7
+  },
+  {
+   "Date": "2026-01-16",
+   "Daily mean": 44.48,
+   "Buoys": 4,
+   "Temperature": 44.7
+  },
+  {
+   "Date": "2026-01-17",
+   "Daily mean": 44.5,
+   "Buoys": 4,
+   "Temperature": 44.6
+  },
+  {
+   "Date": "2026-01-18",
+   "Daily mean": 44.66,
+   "Buoys": 4,
+   "Temperature": 44.6
+  },
+  {
+   "Date": "2026-01-19",
+   "Daily mean": 44.64,
+   "Buoys": 4,
+   "Temperature": 44.6
+  },
+  {
+   "Date": "2026-01-20",
+   "Daily mean": 44.47,
+   "Buoys": 4,
+   "Temperature": 44.6
+  },
+  {
+   "Date": "2026-01-21",
+   "Daily mean": 44.45,
+   "Buoys": 4,
+   "Temperature": 44.6
+  },
+  {
+   "Date": "2026-01-22",
+   "Daily mean": 44.62,
+   "Buoys": 4,
+   "Temperature": 44.5
+  },
+  {
+   "Date": "2026-01-23",
+   "Daily mean": 44.68,
+   "Buoys": 4,
+   "Temperature": 44.6
+  },
+  {
+   "Date": "2026-01-24",
+   "Daily mean": 44.28,
+   "Buoys": 4,
+   "Temperature": 44.5
+  },
+  {
+   "Date": "2026-01-25",
+   "Daily mean": 44.17,
+   "Buoys": 4,
+   "Temperature": 44.5
+  },
+  {
+   "Date": "2026-01-26",
+   "Daily mean": 44.11,
+   "Buoys": 4,
+   "Temperature": 44.4
+  },
+  {
+   "Date": "2026-01-27",
+   "Daily mean": 44.14,
+   "Buoys": 4,
+   "Temperature": 44.4
+  },
+  {
+   "Date": "2026-01-28",
+   "Daily mean": 44.11,
+   "Buoys": 4,
+   "Temperature": 44.3
+  },
+  {
+   "Date": "2026-01-29",
+   "Daily mean": 44.1,
+   "Buoys": 4,
+   "Temperature": 44.2
+  },
+  {
+   "Date": "2026-01-30",
+   "Daily mean": 44.11,
+   "Buoys": 4,
+   "Temperature": 44.1
+  },
+  {
+   "Date": "2026-01-31",
+   "Daily mean": 44.22,
+   "Buoys": 4,
+   "Temperature": 44.1
+  },
+  {
+   "Date": "2026-02-01",
+   "Daily mean": 44.29,
+   "Buoys": 4,
+   "Temperature": 44.2
+  },
+  {
+   "Date": "2026-02-02",
+   "Daily mean": 44.37,
+   "Buoys": 4,
+   "Temperature": 44.2
+  },
+  {
+   "Date": "2026-02-03",
+   "Daily mean": 44.33,
+   "Buoys": 4,
+   "Temperature": 44.2
+  },
+  {
+   "Date": "2026-02-04",
+   "Daily mean": 44.44,
+   "Buoys": 4,
+   "Temperature": 44.3
+  },
+  {
+   "Date": "2026-02-05",
+   "Daily mean": 44.35,
+   "Buoys": 4,
+   "Temperature": 44.3
+  },
+  {
+   "Date": "2026-02-06",
+   "Daily mean": 44.48,
+   "Buoys": 4,
+   "Temperature": 44.4
+  },
+  {
+   "Date": "2026-02-07",
+   "Daily mean": 44.19,
+   "Buoys": 4,
+   "Temperature": 44.4
+  },
+  {
+   "Date": "2026-02-08",
+   "Daily mean": 44.23,
+   "Buoys": 4,
+   "Temperature": 44.3
+  },
+  {
+   "Date": "2026-02-09",
+   "Daily mean": 43.96,
+   "Buoys": 4,
+   "Temperature": 44.3
+  },
+  {
+   "Date": "2026-02-10",
+   "Daily mean": 43.86,
+   "Buoys": 4,
+   "Temperature": 44.2
+  },
+  {
+   "Date": "2026-02-11",
+   "Daily mean": 43.79,
+   "Buoys": 4,
+   "Temperature": 44.1
+  },
+  {
+   "Date": "2026-02-12",
+   "Daily mean": 43.85,
+   "Buoys": 4,
+   "Temperature": 44.1
+  },
+  {
+   "Date": "2026-02-13",
+   "Daily mean": 44.0,
+   "Buoys": 4,
+   "Temperature": 44.0
+  },
+  {
+   "Date": "2026-02-14",
+   "Daily mean": 44.07,
+   "Buoys": 4,
+   "Temperature": 44.0
+  },
+  {
+   "Date": "2026-02-15",
+   "Daily mean": 43.75,
+   "Buoys": 4,
+   "Temperature": 43.9
+  },
+  {
+   "Date": "2026-02-16",
+   "Daily mean": 43.65,
+   "Buoys": 4,
+   "Temperature": 43.9
+  },
+  {
+   "Date": "2026-02-17",
+   "Daily mean": 43.42,
+   "Buoys": 4,
+   "Temperature": 43.8
+  },
+  {
+   "Date": "2026-02-18",
+   "Daily mean": 43.07,
+   "Buoys": 4,
+   "Temperature": 43.7
+  },
+  {
+   "Date": "2026-02-19",
+   "Daily mean": 42.88,
+   "Buoys": 4,
+   "Temperature": 43.5
+  },
+  {
+   "Date": "2026-02-20",
+   "Daily mean": 42.97,
+   "Buoys": 4,
+   "Temperature": 43.4
+  },
+  {
+   "Date": "2026-02-21",
+   "Daily mean": 43.03,
+   "Buoys": 4,
+   "Temperature": 43.3
+  },
+  {
+   "Date": "2026-02-22",
+   "Daily mean": 42.97,
+   "Buoys": 4,
+   "Temperature": 43.1
+  },
+  {
+   "Date": "2026-02-23",
+   "Daily mean": 43.16,
+   "Buoys": 4,
+   "Temperature": 43.1
+  },
+  {
+   "Date": "2026-02-24",
+   "Daily mean": 43.04,
+   "Buoys": 4,
+   "Temperature": 43.0
+  },
+  {
+   "Date": "2026-02-25",
+   "Daily mean": 42.88,
+   "Buoys": 4,
+   "Temperature": 43.0
+  },
+  {
+   "Date": "2026-02-26",
+   "Daily mean": 43.18,
+   "Buoys": 4,
+   "Temperature": 43.0
+  },
+  {
+   "Date": "2026-02-27",
+   "Daily mean": 43.78,
+   "Buoys": 4,
+   "Temperature": 43.1
+  },
+  {
+   "Date": "2026-02-28",
+   "Daily mean": 44.65,
+   "Buoys": 4,
+   "Temperature": 43.4
+  },
+  {
+   "Date": "2026-03-01",
+   "Daily mean": 44.07,
+   "Buoys": 4,
+   "Temperature": 43.5
+  },
+  {
+   "Date": "2026-03-02",
+   "Daily mean": 43.64,
+   "Buoys": 4,
+   "Temperature": 43.6
+  },
+  {
+   "Date": "2026-03-03",
+   "Daily mean": 44.05,
+   "Buoys": 4,
+   "Temperature": 43.8
+  },
+  {
+   "Date": "2026-03-04",
+   "Daily mean": 43.98,
+   "Buoys": 4,
+   "Temperature": 43.9
+  },
+  {
+   "Date": "2026-03-05",
+   "Daily mean": 43.26,
+   "Buoys": 4,
+   "Temperature": 43.9
+  },
+  {
+   "Date": "2026-03-06",
+   "Daily mean": 43.26,
+   "Buoys": 4,
+   "Temperature": 43.8
+  },
+  {
+   "Date": "2026-03-07",
+   "Daily mean": 43.17,
+   "Buoys": 4,
+   "Temperature": 43.6
+  },
+  {
+   "Date": "2026-03-08",
+   "Daily mean": 43.52,
+   "Buoys": 4,
+   "Temperature": 43.6
+  },
+  {
+   "Date": "2026-03-09",
+   "Daily mean": 44.77,
+   "Buoys": 4,
+   "Temperature": 43.7
+  },
+  {
+   "Date": "2026-03-10",
+   "Daily mean": 43.78,
+   "Buoys": 4,
+   "Temperature": 43.7
+  },
+  {
+   "Date": "2026-03-11",
+   "Daily mean": 43.95,
+   "Buoys": 4,
+   "Temperature": 43.7
+  },
+  {
+   "Date": "2026-03-12",
+   "Daily mean": 44.56,
+   "Buoys": 4,
+   "Temperature": 43.9
+  },
+  {
+   "Date": "2026-03-13",
+   "Daily mean": 45.07,
+   "Buoys": 4,
+   "Temperature": 44.1
+  },
+  {
+   "Date": "2026-03-14",
+   "Daily mean": 44.42,
+   "Buoys": 4,
+   "Temperature": 44.3
+  },
+  {
+   "Date": "2026-03-15",
+   "Daily mean": 45.06,
+   "Buoys": 4,
+   "Temperature": 44.5
+  },
+  {
+   "Date": "2026-03-16",
+   "Daily mean": 46.22,
+   "Buoys": 4,
+   "Temperature": 44.7
+  },
+  {
+   "Date": "2026-03-17",
+   "Daily mean": 46.97,
+   "Buoys": 4,
+   "Temperature": 45.2
+  },
+  {
+   "Date": "2026-03-18",
+   "Daily mean": 47.83,
+   "Buoys": 4,
+   "Temperature": 45.7
+  },
+  {
+   "Date": "2026-03-19",
+   "Daily mean": 48.09,
+   "Buoys": 4,
+   "Temperature": 46.2
+  },
+  {
+   "Date": "2026-03-20",
+   "Daily mean": 49.14,
+   "Buoys": 4,
+   "Temperature": 46.8
+  },
+  {
+   "Date": "2026-03-21",
+   "Daily mean": 50.08,
+   "Buoys": 4,
+   "Temperature": 47.6
+  },
+  {
+   "Date": "2026-03-22",
+   "Daily mean": 48.23,
+   "Buoys": 4,
+   "Temperature": 48.1
+  },
+  {
+   "Date": "2026-03-23",
+   "Daily mean": 47.33,
+   "Buoys": 4,
+   "Temperature": 48.2
+  },
+  {
+   "Date": "2026-03-24",
+   "Daily mean": 46.65,
+   "Buoys": 4,
+   "Temperature": 48.2
+  },
+  {
+   "Date": "2026-03-25",
+   "Daily mean": 46.54,
+   "Buoys": 4,
+   "Temperature": 48.0
+  },
+  {
+   "Date": "2026-03-26",
+   "Daily mean": 46.94,
+   "Buoys": 4,
+   "Temperature": 47.8
+  },
+  {
+   "Date": "2026-03-27",
+   "Daily mean": 47.24,
+   "Buoys": 4,
+   "Temperature": 47.6
+  },
+  {
+   "Date": "2026-03-28",
+   "Daily mean": 48.49,
+   "Buoys": 4,
+   "Temperature": 47.3
+  },
+  {
+   "Date": "2026-03-29",
+   "Daily mean": 48.31,
+   "Buoys": 4,
+   "Temperature": 47.4
+  },
+  {
+   "Date": "2026-03-30",
+   "Daily mean": 48.54,
+   "Buoys": 4,
+   "Temperature": 47.5
+  },
+  {
+   "Date": "2026-03-31",
+   "Daily mean": 47.71,
+   "Buoys": 4,
+   "Temperature": 47.7
+  },
+  {
+   "Date": "2026-04-01",
+   "Daily mean": 46.92,
+   "Buoys": 4,
+   "Temperature": 47.7
+  },
+  {
+   "Date": "2026-04-02",
+   "Daily mean": 44.63,
+   "Buoys": 4,
+   "Temperature": 47.4
+  },
+  {
+   "Date": "2026-04-03",
+   "Daily mean": 45.24,
+   "Buoys": 4,
+   "Temperature": 47.1
+  },
+  {
+   "Date": "2026-04-04",
+   "Daily mean": 45.92,
+   "Buoys": 4,
+   "Temperature": 46.8
+  },
+  {
+   "Date": "2026-04-05",
+   "Daily mean": 46.94,
+   "Buoys": 4,
+   "Temperature": 46.6
+  },
+  {
+   "Date": "2026-04-06",
+   "Daily mean": 47.14,
+   "Buoys": 4,
+   "Temperature": 46.4
+  },
+  {
+   "Date": "2026-04-07",
+   "Daily mean": 47.09,
+   "Buoys": 4,
+   "Temperature": 46.3
+  },
+  {
+   "Date": "2026-04-08",
+   "Daily mean": 47.89,
+   "Buoys": 4,
+   "Temperature": 46.4
+  },
+  {
+   "Date": "2026-04-09",
+   "Daily mean": 48.02,
+   "Buoys": 4,
+   "Temperature": 46.9
+  },
+  {
+   "Date": "2026-04-10",
+   "Daily mean": 47.63,
+   "Buoys": 4,
+   "Temperature": 47.2
+  },
+  {
+   "Date": "2026-04-11",
+   "Daily mean": 47.05,
+   "Buoys": 4,
+   "Temperature": 47.4
+  },
+  {
+   "Date": "2026-04-12",
+   "Daily mean": 46.17,
+   "Buoys": 4,
+   "Temperature": 47.3
+  },
+  {
+   "Date": "2026-04-13",
+   "Daily mean": 46.37,
+   "Buoys": 4,
+   "Temperature": 47.2
+  },
+  {
+   "Date": "2026-04-14",
+   "Daily mean": 46.71,
+   "Buoys": 4,
+   "Temperature": 47.1
+  },
+  {
+   "Date": "2026-04-15",
+   "Daily mean": 46.16,
+   "Buoys": 4,
+   "Temperature": 46.9
+  },
+  {
+   "Date": "2026-04-16",
+   "Daily mean": 46.05,
+   "Buoys": 4,
+   "Temperature": 46.6
+  },
+  {
+   "Date": "2026-04-17",
+   "Daily mean": 46.14,
+   "Buoys": 4,
+   "Temperature": 46.4
+  },
+  {
+   "Date": "2026-04-18",
+   "Daily mean": 47.0,
+   "Buoys": 4,
+   "Temperature": 46.4
+  },
+  {
+   "Date": "2026-04-19",
+   "Daily mean": 47.7,
+   "Buoys": 4,
+   "Temperature": 46.6
+  },
+  {
+   "Date": "2026-04-20",
+   "Daily mean": 47.58,
+   "Buoys": 4,
+   "Temperature": 46.8
+  },
+  {
+   "Date": "2026-04-21",
+   "Daily mean": 46.58,
+   "Buoys": 4,
+   "Temperature": 46.7
+  },
+  {
+   "Date": "2026-04-22",
+   "Daily mean": 46.39,
+   "Buoys": 4,
+   "Temperature": 46.8
+  },
+  {
+   "Date": "2026-04-23",
+   "Daily mean": 47.1,
+   "Buoys": 4,
+   "Temperature": 46.9
+  },
+  {
+   "Date": "2026-04-24",
+   "Daily mean": 48.2,
+   "Buoys": 4,
+   "Temperature": 47.2
+  },
+  {
+   "Date": "2026-04-25",
+   "Daily mean": 47.35,
+   "Buoys": 4,
+   "Temperature": 47.3
+  },
+  {
+   "Date": "2026-04-26",
+   "Daily mean": 47.09,
+   "Buoys": 4,
+   "Temperature": 47.2
+  },
+  {
+   "Date": "2026-04-27",
+   "Daily mean": 47.15,
+   "Buoys": 4,
+   "Temperature": 47.1
+  },
+  {
+   "Date": "2026-04-28",
+   "Daily mean": 47.73,
+   "Buoys": 4,
+   "Temperature": 47.3
+  },
+  {
+   "Date": "2026-04-29",
+   "Daily mean": 48.24,
+   "Buoys": 4,
+   "Temperature": 47.6
+  },
+  {
+   "Date": "2026-04-30",
+   "Daily mean": 49.01,
+   "Buoys": 4,
+   "Temperature": 47.8
+  },
+  {
+   "Date": "2026-05-01",
+   "Daily mean": 50.16,
+   "Buoys": 4,
+   "Temperature": 48.1
+  },
+  {
+   "Date": "2026-05-02",
+   "Daily mean": 51.21,
+   "Buoys": 4,
+   "Temperature": 48.7
+  },
+  {
+   "Date": "2026-05-03",
+   "Daily mean": 49.78,
+   "Buoys": 3,
+   "Temperature": 49.0
+  },
+  {
+   "Date": "2026-05-04",
+   "Daily mean": 48.85,
+   "Buoys": 3,
+   "Temperature": 49.3
+  },
+  {
+   "Date": "2026-05-05",
+   "Daily mean": 48.65,
+   "Buoys": 3,
+   "Temperature": 49.4
+  },
+  {
+   "Date": "2026-05-06",
+   "Daily mean": 50.34,
+   "Buoys": 3,
+   "Temperature": 49.7
+  },
+  {
+   "Date": "2026-05-07",
+   "Daily mean": 52.2,
+   "Buoys": 3,
+   "Temperature": 50.2
+  },
+  {
+   "Date": "2026-05-08",
+   "Daily mean": 50.89,
+   "Buoys": 3,
+   "Temperature": 50.3
+  },
+  {
+   "Date": "2026-05-09",
+   "Daily mean": 52.11,
+   "Buoys": 3,
+   "Temperature": 50.4
+  },
+  {
+   "Date": "2026-05-10",
+   "Daily mean": 54.48,
+   "Buoys": 3,
+   "Temperature": 51.1
+  },
+  {
+   "Date": "2026-05-11",
+   "Daily mean": 52.97,
+   "Buoys": 3,
+   "Temperature": 51.7
+  },
+  {
+   "Date": "2026-05-12",
+   "Daily mean": 53.77,
+   "Buoys": 4,
+   "Temperature": 52.4
+  },
+  {
+   "Date": "2026-05-13",
+   "Daily mean": 53.26,
+   "Buoys": 4,
+   "Temperature": 52.8
+  },
+  {
+   "Date": "2026-05-14",
+   "Daily mean": 53.64,
+   "Buoys": 4,
+   "Temperature": 53.0
+  },
+  {
+   "Date": "2026-05-15",
+   "Daily mean": 53.93,
+   "Buoys": 4,
+   "Temperature": 53.5
+  },
+  {
+   "Date": "2026-05-16",
+   "Daily mean": 53.58,
+   "Buoys": 4,
+   "Temperature": 53.7
+  },
+  {
+   "Date": "2026-05-17",
+   "Daily mean": 52.93,
+   "Buoys": 4,
+   "Temperature": 53.4
+  },
+  {
+   "Date": "2026-05-18",
+   "Daily mean": 50.09,
+   "Buoys": 4,
+   "Temperature": 53.0
+  },
+  {
+   "Date": "2026-05-19",
+   "Daily mean": 50.81,
+   "Buoys": 4,
+   "Temperature": 52.6
+  },
+  {
+   "Date": "2026-05-20",
+   "Daily mean": 52.39,
+   "Buoys": 4,
+   "Temperature": 52.5
+  },
+  {
+   "Date": "2026-05-21",
+   "Daily mean": 53.03,
+   "Buoys": 4,
+   "Temperature": 52.4
+  },
+  {
+   "Date": "2026-05-22",
+   "Daily mean": 53.3,
+   "Buoys": 4,
+   "Temperature": 52.3
+  },
+  {
+   "Date": "2026-05-23",
+   "Daily mean": 54.4,
+   "Buoys": 4,
+   "Temperature": 52.4
+  },
+  {
+   "Date": "2026-05-24",
+   "Daily mean": 54.72,
+   "Buoys": 4,
+   "Temperature": 52.7
+  },
+  {
+   "Date": "2026-05-25",
+   "Daily mean": 54.95,
+   "Buoys": 4,
+   "Temperature": 53.4
+  },
+  {
+   "Date": "2026-05-26",
+   "Daily mean": 52.48,
+   "Buoys": 4,
+   "Temperature": 53.6
+  },
+  {
+   "Date": "2026-05-27",
+   "Daily mean": 52.16,
+   "Buoys": 4,
+   "Temperature": 53.6
+  },
+  {
+   "Date": "2026-05-28",
+   "Daily mean": 52.77,
+   "Buoys": 4,
+   "Temperature": 53.5
+  },
+  {
+   "Date": "2026-05-29",
+   "Daily mean": 52.85,
+   "Buoys": 4,
+   "Temperature": 53.5
+  },
+  {
+   "Date": "2026-05-30",
+   "Daily mean": 53.01,
+   "Buoys": 4,
+   "Temperature": 53.3
+  },
+  {
+   "Date": "2026-05-31",
+   "Daily mean": 53.63,
+   "Buoys": 4,
+   "Temperature": 53.1
+  },
+  {
+   "Date": "2026-06-01",
+   "Daily mean": 55.08,
+   "Buoys": 3,
+   "Temperature": 53.1
+  },
+  {
+   "Date": "2026-06-02",
+   "Daily mean": 55.83,
+   "Buoys": 3,
+   "Temperature": 53.6
+  },
+  {
+   "Date": "2026-06-03",
+   "Daily mean": 56.17,
+   "Buoys": 3,
+   "Temperature": 54.2
+  },
+  {
+   "Date": "2026-06-04",
+   "Daily mean": 56.18,
+   "Buoys": 3,
+   "Temperature": 54.7
+  },
+  {
+   "Date": "2026-06-05",
+   "Daily mean": 57.26,
+   "Buoys": 3,
+   "Temperature": 55.3
+  },
+  {
+   "Date": "2026-06-06",
+   "Daily mean": 56.2,
+   "Buoys": 3,
+   "Temperature": 55.8
+  },
+  {
+   "Date": "2026-06-07",
+   "Daily mean": 55.03,
+   "Buoys": 3,
+   "Temperature": 56.0
+  },
+  {
+   "Date": "2026-06-08",
+   "Daily mean": 55.55,
+   "Buoys": 3,
+   "Temperature": 56.0
+  },
+  {
+   "Date": "2026-06-09",
+   "Daily mean": 54.55,
+   "Buoys": 3,
+   "Temperature": 55.8
+  },
+  {
+   "Date": "2026-06-10",
+   "Daily mean": 55.9,
+   "Buoys": 3,
+   "Temperature": 55.8
+  },
+  {
+   "Date": "2026-06-11",
+   "Daily mean": 57.56,
+   "Buoys": 3,
+   "Temperature": 56.0
+  },
+  {
+   "Date": "2026-06-12",
+   "Daily mean": 59.21,
+   "Buoys": 3,
+   "Temperature": 56.3
+  },
+  {
+   "Date": "2026-06-13",
+   "Daily mean": 59.67,
+   "Buoys": 3,
+   "Temperature": 56.8
+  },
+  {
+   "Date": "2026-06-14",
+   "Daily mean": 61.05,
+   "Buoys": 3,
+   "Temperature": 57.6
+  },
+  {
+   "Date": "2026-06-15",
+   "Daily mean": 62.23,
+   "Buoys": 4,
+   "Temperature": 58.6
+  },
+  {
+   "Date": "2026-06-16",
+   "Daily mean": 63.86,
+   "Buoys": 4,
+   "Temperature": 59.9
+  },
+  {
+   "Date": "2026-06-17",
+   "Daily mean": 64.0,
+   "Buoys": 4,
+   "Temperature": 61.1
+  },
+  {
+   "Date": "2026-06-18",
+   "Daily mean": 65.84,
+   "Buoys": 4,
+   "Temperature": 62.3
+  },
+  {
+   "Date": "2026-06-19",
+   "Daily mean": 64.37,
+   "Buoys": 4,
+   "Temperature": 63.0
+  },
+  {
+   "Date": "2026-06-20",
+   "Daily mean": 60.78,
+   "Buoys": 4,
+   "Temperature": 63.2
+  },
+  {
+   "Date": "2026-06-21",
+   "Daily mean": 61.6,
+   "Buoys": 4,
+   "Temperature": 63.2
+  },
+  {
+   "Date": "2026-06-22",
+   "Daily mean": 63.35,
+   "Buoys": 4,
+   "Temperature": 63.4
+  },
+  {
+   "Date": "2026-06-23",
+   "Daily mean": 64.51,
+   "Buoys": 4,
+   "Temperature": 63.5
+  },
+  {
+   "Date": "2026-06-24",
+   "Daily mean": 64.63,
+   "Buoys": 4,
+   "Temperature": 63.6
+  },
+  {
+   "Date": "2026-06-25",
+   "Daily mean": 64.0,
+   "Buoys": 4,
+   "Temperature": 63.3
+  },
+  {
+   "Date": "2026-06-26",
+   "Daily mean": 62.28,
+   "Buoys": 4,
+   "Temperature": 63.0
+  },
+  {
+   "Date": "2026-06-27",
+   "Daily mean": 60.02,
+   "Buoys": 4,
+   "Temperature": 62.9
+  },
+  {
+   "Date": "2026-06-28",
+   "Daily mean": 59.93,
+   "Buoys": 4,
+   "Temperature": 62.7
+  },
+  {
+   "Date": "2026-06-29",
+   "Daily mean": 60.92,
+   "Buoys": 4,
+   "Temperature": 62.3
+  },
+  {
+   "Date": "2026-06-30",
+   "Daily mean": 60.83,
+   "Buoys": 4,
+   "Temperature": 61.8
+  },
+  {
+   "Date": "2026-07-01",
+   "Daily mean": 60.8,
+   "Buoys": 4,
+   "Temperature": 61.3
+  },
+  {
+   "Date": "2026-07-02",
+   "Daily mean": 61.23,
+   "Buoys": 4,
+   "Temperature": 60.9
+  },
+  {
+   "Date": "2026-07-03",
+   "Daily mean": 61.89,
+   "Buoys": 4,
+   "Temperature": 60.8
+  },
+  {
+   "Date": "2026-07-04",
+   "Daily mean": 62.64,
+   "Buoys": 4,
+   "Temperature": 61.2
+  },
+  {
+   "Date": "2026-07-05",
+   "Daily mean": 62.65,
+   "Buoys": 4,
+   "Temperature": 61.6
+  },
+  {
+   "Date": "2026-07-06",
+   "Daily mean": 63.18,
+   "Buoys": 4,
+   "Temperature": 61.9
+  },
+  {
+   "Date": "2026-07-07",
+   "Daily mean": 64.08,
+   "Buoys": 4,
+   "Temperature": 62.4
+  },
+  {
+   "Date": "2026-07-08",
+   "Daily mean": 64.29,
+   "Buoys": 4,
+   "Temperature": 62.9
+  },
+  {
+   "Date": "2026-07-09",
+   "Daily mean": 64.13,
+   "Buoys": 4,
+   "Temperature": 63.3
+  },
+  {
+   "Date": "2026-07-10",
+   "Daily mean": 64.67,
+   "Buoys": 4,
+   "Temperature": 63.7
+  },
+  {
+   "Date": "2026-07-11",
+   "Daily mean": 64.34,
+   "Buoys": 4,
+   "Temperature": 63.9
+  },
+  {
+   "Date": "2026-07-12",
+   "Daily mean": 65.01,
+   "Buoys": 4,
+   "Temperature": 64.2
+  },
+  {
+   "Date": "2026-07-13",
+   "Daily mean": 65.08,
+   "Buoys": 4,
+   "Temperature": 64.5
+  },
+  {
+   "Date": "2026-07-14",
+   "Daily mean": 65.51,
+   "Buoys": 4,
+   "Temperature": 64.7
+  },
+  {
+   "Date": "2026-07-15",
+   "Daily mean": 66.7,
+   "Buoys": 4,
+   "Temperature": 65.1
+  },
+  {
+   "Date": "2026-07-16",
+   "Daily mean": 66.6,
+   "Buoys": 4,
+   "Temperature": 65.4
+  },
+  {
+   "Date": "2026-07-17",
+   "Daily mean": 66.34,
+   "Buoys": 4,
+   "Temperature": 65.7
+  },
+  {
+   "Date": "2026-07-18",
+   "Daily mean": 66.73,
+   "Buoys": 4,
+   "Temperature": 66.0
+  },
+  {
+   "Date": "2026-07-19",
+   "Daily mean": 67.71,
+   "Buoys": 4,
+   "Temperature": 66.4
+  },
+  {
+   "Date": "2026-07-20",
+   "Daily mean": 68.11,
+   "Buoys": 4,
+   "Temperature": 66.8
+  },
+  {
+   "Date": "2026-07-21",
+   "Daily mean": 68.06,
+   "Buoys": 4,
+   "Temperature": 67.2
+  },
+  {
+   "Date": "2026-07-22",
+   "Daily mean": 68.28,
+   "Buoys": 4,
+   "Temperature": 67.4
+  },
+  {
+   "Date": "2026-07-23",
+   "Daily mean": 68.64,
+   "Buoys": 4,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2026-07-24",
+   "Daily mean": 68.87,
+   "Buoys": 4,
+   "Temperature": 68.1
+  },
+  {
+   "Date": "2026-07-25",
+   "Daily mean": 68.62,
+   "Buoys": 4,
+   "Temperature": 68.3
+  },
+  {
+   "Date": "2026-07-26",
+   "Daily mean": 68.26,
+   "Buoys": 4,
+   "Temperature": 68.4
+  },
+  {
+   "Date": "2026-07-27",
+   "Daily mean": 68.12,
+   "Buoys": 4,
+   "Temperature": 68.4
+  },
+  {
+   "Date": "2026-07-28",
+   "Daily mean": 68.29,
+   "Buoys": 4,
+   "Temperature": 68.4
+  },
+  {
+   "Date": "2026-07-29",
+   "Daily mean": 68.31,
+   "Buoys": 4,
+   "Temperature": 68.4
+  },
+  {
+   "Date": "2026-07-30",
+   "Daily mean": 68.39,
+   "Buoys": 4,
+   "Temperature": 68.4
+  },
+  {
+   "Date": "2026-07-31",
+   "Daily mean": 68.5,
+   "Buoys": 4,
+   "Temperature": 68.4
+  },
+  {
+   "Date": "2026-08-01",
+   "Daily mean": 68.65,
+   "Buoys": 4,
+   "Temperature": 68.4
+  },
+  {
+   "Date": "2026-08-02",
+   "Daily mean": 68.95,
+   "Buoys": 4,
+   "Temperature": 68.5
+  },
+  {
+   "Date": "2026-08-03",
+   "Daily mean": 69.11,
+   "Buoys": 4,
+   "Temperature": 68.6
+  },
+  {
+   "Date": "2026-08-04",
+   "Daily mean": 69.79,
+   "Buoys": 4,
+   "Temperature": 68.8
+  },
+  {
+   "Date": "2026-08-05",
+   "Daily mean": 69.62,
+   "Buoys": 4,
+   "Temperature": 69.0
+  },
+  {
+   "Date": "2026-08-06",
+   "Daily mean": 70.2,
+   "Buoys": 4,
+   "Temperature": 69.3
+  },
+  {
+   "Date": "2026-08-07",
+   "Daily mean": 70.26,
+   "Buoys": 4,
+   "Temperature": 69.5
+  },
+  {
+   "Date": "2026-08-08",
+   "Daily mean": 71.2,
+   "Buoys": 4,
+   "Temperature": 69.9
+  },
+  {
+   "Date": "2026-08-09",
+   "Daily mean": 71.57,
+   "Buoys": 4,
+   "Temperature": 70.2
+  },
+  {
+   "Date": "2026-08-10",
+   "Daily mean": 71.03,
+   "Buoys": 4,
+   "Temperature": 70.5
+  },
+  {
+   "Date": "2026-08-11",
+   "Daily mean": 70.7,
+   "Buoys": 4,
+   "Temperature": 70.7
+  },
+  {
+   "Date": "2026-08-12",
+   "Daily mean": 70.38,
+   "Buoys": 4,
+   "Temperature": 70.8
+  },
+  {
+   "Date": "2026-08-13",
+   "Daily mean": 69.85,
+   "Buoys": 4,
+   "Temperature": 70.7
+  },
+  {
+   "Date": "2026-08-14",
+   "Daily mean": 69.33,
+   "Buoys": 3,
+   "Temperature": 70.6
+  },
+  {
+   "Date": "2026-08-15",
+   "Daily mean": 69.32,
+   "Buoys": 3,
+   "Temperature": 70.3
+  },
+  {
+   "Date": "2026-08-16",
+   "Daily mean": 69.27,
+   "Buoys": 3,
+   "Temperature": 70.0
+  },
+  {
+   "Date": "2026-08-17",
+   "Daily mean": 69.48,
+   "Buoys": 3,
+   "Temperature": 69.8
+  },
+  {
+   "Date": "2026-08-18",
+   "Daily mean": 69.32,
+   "Buoys": 3,
+   "Temperature": 69.6
+  },
+  {
+   "Date": "2026-08-19",
+   "Daily mean": 69.75,
+   "Buoys": 3,
+   "Temperature": 69.5
+  },
+  {
+   "Date": "2026-08-20",
+   "Daily mean": 69.46,
+   "Buoys": 3,
+   "Temperature": 69.4
+  },
+  {
+   "Date": "2026-08-21",
+   "Daily mean": 69.52,
+   "Buoys": 3,
+   "Temperature": 69.4
+  },
+  {
+   "Date": "2026-08-22",
+   "Daily mean": 69.16,
+   "Buoys": 3,
+   "Temperature": 69.4
+  },
+  {
+   "Date": "2026-08-23",
+   "Daily mean": 69.06,
+   "Buoys": 3,
+   "Temperature": 69.4
+  },
+  {
+   "Date": "2026-08-24",
+   "Daily mean": 69.2,
+   "Buoys": 3,
+   "Temperature": 69.4
+  },
+  {
+   "Date": "2026-08-25",
+   "Daily mean": 68.94,
+   "Buoys": 3,
+   "Temperature": 69.3
+  },
+  {
+   "Date": "2026-08-26",
+   "Daily mean": 68.76,
+   "Buoys": 3,
+   "Temperature": 69.2
+  },
+  {
+   "Date": "2026-08-27",
+   "Daily mean": 68.69,
+   "Buoys": 3,
+   "Temperature": 69.0
+  },
+  {
+   "Date": "2026-08-28",
+   "Daily mean": 68.28,
+   "Buoys": 3,
+   "Temperature": 68.9
+  },
+  {
+   "Date": "2026-08-29",
+   "Daily mean": 67.95,
+   "Buoys": 3,
+   "Temperature": 68.7
+  },
+  {
+   "Date": "2026-08-30",
+   "Daily mean": 67.71,
+   "Buoys": 3,
+   "Temperature": 68.5
+  },
+  {
+   "Date": "2026-08-31",
+   "Daily mean": 67.84,
+   "Buoys": 3,
+   "Temperature": 68.3
+  },
+  {
+   "Date": "2026-09-01",
+   "Daily mean": 67.16,
+   "Buoys": 3,
+   "Temperature": 68.1
+  },
+  {
+   "Date": "2026-09-02",
+   "Daily mean": 66.17,
+   "Buoys": 3,
+   "Temperature": 67.7
+  },
+  {
+   "Date": "2026-09-03",
+   "Daily mean": 65.39,
+   "Buoys": 3,
+   "Temperature": 67.2
+  },
+  {
+   "Date": "2026-09-04",
+   "Daily mean": 64.53,
+   "Buoys": 3,
+   "Temperature": 66.7
+  },
+  {
+   "Date": "2026-09-05",
+   "Daily mean": 63.86,
+   "Buoys": 3,
+   "Temperature": 66.1
+  },
+  {
+   "Date": "2026-09-06",
+   "Daily mean": 63.37,
+   "Buoys": 3,
+   "Temperature": 65.5
+  },
+  {
+   "Date": "2026-09-07",
+   "Daily mean": 63.14,
+   "Buoys": 3,
+   "Temperature": 64.8
+  },
+  {
+   "Date": "2026-09-08",
+   "Daily mean": 63.48,
+   "Buoys": 3,
+   "Temperature": 64.3
+  },
+  {
+   "Date": "2026-09-09",
+   "Daily mean": 64.14,
+   "Buoys": 3,
+   "Temperature": 64.0
+  },
+  {
+   "Date": "2026-09-10",
+   "Daily mean": 65.02,
+   "Buoys": 3,
+   "Temperature": 63.9
+  },
+  {
+   "Date": "2026-09-11",
+   "Daily mean": 63.81,
+   "Buoys": 3,
+   "Temperature": 63.8
+  },
+  {
+   "Date": "2026-09-12",
+   "Daily mean": 63.41,
+   "Buoys": 3,
+   "Temperature": 63.8
+  },
+  {
+   "Date": "2026-09-13",
+   "Daily mean": 62.72,
+   "Buoys": 3,
+   "Temperature": 63.7
+  },
+  {
+   "Date": "2026-09-14",
+   "Daily mean": 62.67,
+   "Buoys": 3,
+   "Temperature": 63.6
+  },
+  {
+   "Date": "2026-09-15",
+   "Daily mean": 62.87,
+   "Buoys": 3,
+   "Temperature": 63.5
+  },
+  {
+   "Date": "2026-09-16",
+   "Daily mean": 62.19,
+   "Buoys": 3,
+   "Temperature": 63.2
+  },
+  {
+   "Date": "2026-09-17",
+   "Daily mean": 61.89,
+   "Buoys": 3,
+   "Temperature": 62.8
+  },
+  {
+   "Date": "2026-09-18",
+   "Daily mean": 61.7,
+   "Buoys": 3,
+   "Temperature": 62.5
+  },
+  {
+   "Date": "2026-09-19",
+   "Daily mean": 61.94,
+   "Buoys": 3,
+   "Temperature": 62.3
+  },
+  {
+   "Date": "2026-09-20",
+   "Daily mean": 62.01,
+   "Buoys": 3,
+   "Temperature": 62.2
+  },
+  {
+   "Date": "2026-09-21",
+   "Daily mean": 62.17,
+   "Buoys": 3,
+   "Temperature": 62.1
+  },
+  {
+   "Date": "2026-09-22",
+   "Daily mean": 62.07,
+   "Buoys": 3,
+   "Temperature": 62.0
+  },
+  {
+   "Date": "2026-09-23",
+   "Daily mean": 62.39,
+   "Buoys": 3,
+   "Temperature": 62.0
+  },
+  {
+   "Date": "2026-09-24",
+   "Daily mean": 62.4,
+   "Buoys": 3,
+   "Temperature": 62.1
+  },
+  {
+   "Date": "2026-09-25",
+   "Daily mean": 61.73,
+   "Buoys": 3,
+   "Temperature": 62.1
+  },
+  {
+   "Date": "2026-09-26",
+   "Daily mean": 61.39,
+   "Buoys": 3,
+   "Temperature": 62.0
+  },
+  {
+   "Date": "2026-09-27",
+   "Daily mean": 61.23,
+   "Buoys": 3,
+   "Temperature": 61.9
+  },
+  {
+   "Date": "2026-09-28",
+   "Daily mean": 61.06,
+   "Buoys": 3,
+   "Temperature": 61.8
+  },
+  {
+   "Date": "2026-09-29",
+   "Daily mean": 60.98,
+   "Buoys": 3,
+   "Temperature": 61.6
+  },
+  {
+   "Date": "2026-09-30",
+   "Daily mean": 61.18,
+   "Buoys": 4,
+   "Temperature": 61.4
+  },
+  {
+   "Date": "2026-10-01",
+   "Daily mean": 61.64,
+   "Buoys": 4,
+   "Temperature": 61.3
+  },
+  {
+   "Date": "2026-10-02",
+   "Daily mean": 61.93,
+   "Buoys": 4,
+   "Temperature": 61.3
+  },
+  {
+   "Date": "2026-10-03",
+   "Daily mean": 61.7,
+   "Buoys": 4,
+   "Temperature": 61.4
+  },
+  {
+   "Date": "2026-10-04",
+   "Daily mean": 62.2,
+   "Buoys": 4,
+   "Temperature": 61.5
+  },
+  {
+   "Date": "2026-10-05",
+   "Daily mean": 62.09,
+   "Buoys": 4,
+   "Temperature": 61.7
+  },
+  {
+   "Date": "2026-10-06",
+   "Daily mean": 62.04,
+   "Buoys": 4,
+   "Temperature": 61.8
+  },
+  {
+   "Date": "2026-10-07",
+   "Daily mean": 62.39,
+   "Buoys": 4,
+   "Temperature": 62.0
+  },
+  {
+   "Date": "2026-10-08",
+   "Daily mean": 62.37,
+   "Buoys": 4,
+   "Temperature": 62.1
+  },
+  {
+   "Date": "2026-10-09",
+   "Daily mean": 62.29,
+   "Buoys": 4,
+   "Temperature": 62.2
+  },
+  {
+   "Date": "2026-10-10",
+   "Daily mean": 61.44,
+   "Buoys": 4,
+   "Temperature": 62.1
+  },
+  {
+   "Date": "2026-10-11",
+   "Daily mean": 60.92,
+   "Buoys": 4,
+   "Temperature": 61.9
+  },
+  {
+   "Date": "2026-10-12",
+   "Daily mean": 60.35,
+   "Buoys": 4,
+   "Temperature": 61.7
+  },
+  {
+   "Date": "2026-10-13",
+   "Daily mean": 59.83,
+   "Buoys": 4,
+   "Temperature": 61.4
+  },
+  {
+   "Date": "2026-10-14",
+   "Daily mean": 59.69,
+   "Buoys": 4,
+   "Temperature": 61.0
+  },
+  {
+   "Date": "2026-10-15",
+   "Daily mean": 59.47,
+   "Buoys": 4,
+   "Temperature": 60.6
+  },
+  {
+   "Date": "2026-10-16",
+   "Daily mean": 59.12,
+   "Buoys": 4,
+   "Temperature": 60.1
+  },
+  {
+   "Date": "2026-10-17",
+   "Daily mean": 59.23,
+   "Buoys": 4,
+   "Temperature": 59.8
+  },
+  {
+   "Date": "2026-10-18",
+   "Daily mean": 59.21,
+   "Buoys": 4,
+   "Temperature": 59.6
+  },
+  {
+   "Date": "2026-10-19",
+   "Daily mean": 58.82,
+   "Buoys": 4,
+   "Temperature": 59.3
+  },
+  {
+   "Date": "2026-10-20",
+   "Daily mean": 58.58,
+   "Buoys": 4,
+   "Temperature": 59.2
+  },
+  {
+   "Date": "2026-10-21",
+   "Daily mean": 58.37,
+   "Buoys": 4,
+   "Temperature": 59.0
+  },
+  {
+   "Date": "2026-10-22",
+   "Daily mean": 58.12,
+   "Buoys": 4,
+   "Temperature": 58.8
+  },
+  {
+   "Date": "2026-10-23",
+   "Daily mean": 57.88,
+   "Buoys": 4,
+   "Temperature": 58.6
+  },
+  {
+   "Date": "2026-10-24",
+   "Daily mean": 57.51,
+   "Buoys": 4,
+   "Temperature": 58.4
+  },
+  {
+   "Date": "2026-10-25",
+   "Daily mean": 57.42,
+   "Buoys": 4,
+   "Temperature": 58.1
+  },
+  {
+   "Date": "2026-10-26",
+   "Daily mean": 57.06,
+   "Buoys": 4,
+   "Temperature": 57.8
+  },
+  {
+   "Date": "2026-10-27",
+   "Daily mean": 56.63,
+   "Buoys": 4,
+   "Temperature": 57.6
+  },
+  {
+   "Date": "2026-10-28",
+   "Daily mean": 56.48,
+   "Buoys": 4,
+   "Temperature": 57.3
+  },
+  {
+   "Date": "2026-10-29",
+   "Daily mean": 56.37,
+   "Buoys": 4,
+   "Temperature": 57.1
+  },
+  {
+   "Date": "2026-10-30",
+   "Daily mean": 56.12,
+   "Buoys": 4,
+   "Temperature": 56.8
+  },
+  {
+   "Date": "2026-10-31",
+   "Daily mean": 55.82,
+   "Buoys": 4,
+   "Temperature": 56.6
+  },
+  {
+   "Date": "2026-11-01",
+   "Daily mean": 55.59,
+   "Buoys": 4,
+   "Temperature": 56.3
+  },
+  {
+   "Date": "2026-11-02",
+   "Daily mean": 55.48,
+   "Buoys": 4,
+   "Temperature": 56.1
+  },
+  {
+   "Date": "2026-11-03",
+   "Daily mean": 55.25,
+   "Buoys": 4,
+   "Temperature": 55.9
+  },
+  {
+   "Date": "2026-11-04",
+   "Daily mean": 55.08,
+   "Buoys": 4,
+   "Temperature": 55.7
+  },
+  {
+   "Date": "2026-11-05",
+   "Daily mean": 54.96,
+   "Buoys": 4,
+   "Temperature": 55.5
+  },
+  {
+   "Date": "2026-11-06",
+   "Daily mean": 54.82,
+   "Buoys": 4,
+   "Temperature": 55.3
+  },
+  {
+   "Date": "2026-11-07",
+   "Daily mean": 54.81,
+   "Buoys": 4,
+   "Temperature": 55.1
+  },
+  {
+   "Date": "2026-11-08",
+   "Daily mean": 54.77,
+   "Buoys": 4,
+   "Temperature": 55.0
+  },
+  {
+   "Date": "2026-11-09",
+   "Daily mean": 54.64,
+   "Buoys": 4,
+   "Temperature": 54.9
+  },
+  {
+   "Date": "2026-11-10",
+   "Daily mean": 54.58,
+   "Buoys": 4,
+   "Temperature": 54.8
+  },
+  {
+   "Date": "2026-11-11",
+   "Daily mean": 54.62,
+   "Buoys": 4,
+   "Temperature": 54.7
+  },
+  {
+   "Date": "2026-11-12",
+   "Daily mean": 54.56,
+   "Buoys": 4,
+   "Temperature": 54.7
+  },
+  {
+   "Date": "2026-11-13",
+   "Daily mean": 54.16,
+   "Buoys": 4,
+   "Temperature": 54.6
+  },
+  {
+   "Date": "2026-11-14",
+   "Daily mean": 53.69,
+   "Buoys": 4,
+   "Temperature": 54.4
+  },
+  {
+   "Date": "2026-11-15",
+   "Daily mean": 53.45,
+   "Buoys": 4,
+   "Temperature": 54.2
+  },
+  {
+   "Date": "2026-11-16",
+   "Daily mean": 53.13,
+   "Buoys": 4,
+   "Temperature": 54.0
+  },
+  {
+   "Date": "2026-11-17",
+   "Daily mean": 52.8,
+   "Buoys": 4,
+   "Temperature": 53.8
+  },
+  {
+   "Date": "2026-11-18",
+   "Daily mean": 52.33,
+   "Buoys": 4,
+   "Temperature": 53.4
+  },
+  {
+   "Date": "2026-11-19",
+   "Daily mean": 51.77,
+   "Buoys": 4,
+   "Temperature": 53.0
+  },
+  {
+   "Date": "2026-11-20",
+   "Daily mean": 51.38,
+   "Buoys": 4,
+   "Temperature": 52.6
+  },
+  {
+   "Date": "2026-11-21",
+   "Daily mean": 51.12,
+   "Buoys": 4,
+   "Temperature": 52.3
+  },
+  {
+   "Date": "2026-11-22",
+   "Daily mean": 50.9,
+   "Buoys": 4,
+   "Temperature": 51.9
+  },
+  {
+   "Date": "2026-11-23",
+   "Daily mean": 50.74,
+   "Buoys": 4,
+   "Temperature": 51.6
+  },
+  {
+   "Date": "2026-11-24",
+   "Daily mean": 50.68,
+   "Buoys": 4,
+   "Temperature": 51.3
+  },
+  {
+   "Date": "2026-11-25",
+   "Daily mean": 50.58,
+   "Buoys": 4,
+   "Temperature": 51.0
+  },
+  {
+   "Date": "2026-11-26",
+   "Daily mean": 50.54,
+   "Buoys": 4,
+   "Temperature": 50.8
+  },
+  {
+   "Date": "2026-11-27",
+   "Daily mean": 50.51,
+   "Buoys": 4,
+   "Temperature": 50.7
+  },
+  {
+   "Date": "2026-11-28",
+   "Daily mean": 50.32,
+   "Buoys": 4,
+   "Temperature": 50.6
+  },
+  {
+   "Date": "2026-11-29",
+   "Daily mean": 50.18,
+   "Buoys": 4,
+   "Temperature": 50.5
+  },
+  {
+   "Date": "2026-11-30",
+   "Daily mean": 49.9,
+   "Buoys": 4,
+   "Temperature": 50.4
+  },
+  {
+   "Date": "2026-12-01",
+   "Daily mean": 49.72,
+   "Buoys": 4,
+   "Temperature": 50.2
+  },
+  {
+   "Date": "2026-12-02",
+   "Daily mean": 49.68,
+   "Buoys": 4,
+   "Temperature": 50.1
+  },
+  {
+   "Date": "2026-12-03",
+   "Daily mean": 49.54,
+   "Buoys": 4,
+   "Temperature": 50.0
+  },
+  {
+   "Date": "2026-12-04",
+   "Daily mean": 49.31,
+   "Buoys": 4,
+   "Temperature": 49.8
+  },
+  {
+   "Date": "2026-12-05",
+   "Daily mean": 48.98,
+   "Buoys": 4,
+   "Temperature": 49.6
+  },
+  {
+   "Date": "2026-12-06",
+   "Daily mean": 48.77,
+   "Buoys": 4,
+   "Temperature": 49.4
+  },
+  {
+   "Date": "2026-12-07",
+   "Daily mean": 48.54,
+   "Buoys": 4,
+   "Temperature": 49.2
+  },
+  {
+   "Date": "2026-12-08",
+   "Daily mean": 48.44,
+   "Buoys": 4,
+   "Temperature": 49.0
+  },
+  {
+   "Date": "2026-12-09",
+   "Daily mean": 48.48,
+   "Buoys": 4,
+   "Temperature": 48.9
+  },
+  {
+   "Date": "2026-12-10",
+   "Daily mean": 48.32,
+   "Buoys": 4,
+   "Temperature": 48.7
+  },
+  {
+   "Date": "2026-12-11",
+   "Daily mean": 48.02,
+   "Buoys": 4,
+   "Temperature": 48.5
+  },
+  {
+   "Date": "2026-12-12",
+   "Daily mean": 47.8,
+   "Buoys": 4,
+   "Temperature": 48.3
+  },
+  {
+   "Date": "2026-12-13",
+   "Daily mean": 47.63,
+   "Buoys": 4,
+   "Temperature": 48.2
+  },
+  {
+   "Date": "2026-12-14",
+   "Daily mean": 47.62,
+   "Buoys": 4,
+   "Temperature": 48.0
+  },
+  {
+   "Date": "2026-12-15",
+   "Daily mean": 47.5,
+   "Buoys": 4,
+   "Temperature": 47.9
+  },
+  {
+   "Date": "2026-12-16",
+   "Daily mean": 47.35,
+   "Buoys": 4,
+   "Temperature": 47.7
+  },
+  {
+   "Date": "2026-12-17",
+   "Daily mean": 47.31,
+   "Buoys": 4,
+   "Temperature": 47.6
+  },
+  {
+   "Date": "2026-12-18",
+   "Daily mean": 47.34,
+   "Buoys": 4,
+   "Temperature": 47.5
+  },
+  {
+   "Date": "2026-12-19",
+   "Daily mean": 47.26,
+   "Buoys": 4,
+   "Temperature": 47.4
+  },
+  {
+   "Date": "2026-12-20",
+   "Daily mean": 46.99,
+   "Buoys": 4,
+   "Temperature": 47.3
+  },
+  {
+   "Date": "2026-12-21",
+   "Daily mean": 46.58,
+   "Buoys": 4,
+   "Temperature": 47.2
+  },
+  {
+   "Date": "2026-12-22",
+   "Daily mean": 46.28,
+   "Buoys": 3,
+   "Temperature": 47.0
+  },
+  {
+   "Date": "2026-12-23",
+   "Daily mean": 46.27,
+   "Buoys": 3,
+   "Temperature": 46.9
+  },
+  {
+   "Date": "2026-12-24",
+   "Daily mean": 46.2,
+   "Buoys": 3,
+   "Temperature": 46.7
+  },
+  {
+   "Date": "2026-12-25",
+   "Daily mean": 45.87,
+   "Buoys": 3,
+   "Temperature": 46.5
+  },
+  {
+   "Date": "2026-12-26",
+   "Daily mean": 45.69,
+   "Buoys": 3,
+   "Temperature": 46.3
+  },
+  {
+   "Date": "2026-12-27",
+   "Daily mean": 45.48,
+   "Buoys": 3,
+   "Temperature": 46.1
+  },
+  {
+   "Date": "2026-12-28",
+   "Daily mean": 45.52,
+   "Buoys": 3,
+   "Temperature": 45.9
+  },
+  {
+   "Date": "2026-12-29",
+   "Daily mean": 45.4,
+   "Buoys": 3,
+   "Temperature": 45.8
+  },
+  {
+   "Date": "2026-12-30",
+   "Daily mean": 45.12,
+   "Buoys": 3,
+   "Temperature": 45.6
+  },
+  {
+   "Date": "2026-12-31",
+   "Daily mean": 44.78,
+   "Buoys": 2,
+   "Temperature": 45.4
   }
  ]
 }
